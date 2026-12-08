@@ -120,7 +120,7 @@ class SyncRequest(BaseModel):
     library_id: Optional[str] = None
     library_type: Optional[str] = "user"
     api_key: Optional[str] = None
-    limit: Optional[int] = 25
+    limit: Optional[int] = None
 
 
 class ProcessRequest(BaseModel):
@@ -619,7 +619,7 @@ def sync_zotero(
             detail="Zotero credentials missing. Please configure Library ID and API Key in Settings or .env."
         )
 
-    result = service.sync_library(db=db, limit=req.limit or 25)
+    result = service.sync_library(db=db, limit=req.limit)
 
     # Verify the write actually persisted by re-reading from a fresh session
     # (guards against a silently-ephemeral / read-only database).

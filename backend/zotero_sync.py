@@ -138,8 +138,8 @@ class ZoteroSyncService:
 
         return None
 
-    def sync_library(self, db: Session, limit: int = 30) -> Dict[str, Any]:
-        """Fetch recent items from Zotero and upsert into database."""
+    def sync_library(self, db: Session, limit: Optional[int] = None) -> Dict[str, Any]:
+        """Fetch ALL items from Zotero (or up to limit) and upsert into database."""
         if not self.client:
             return {
                 "success": False,
@@ -155,8 +155,22 @@ class ZoteroSyncService:
         }
 
         try:
-            # Fetch top-level items sorted by date modified
-            items = self.client.top(limit=limit)
+            # Fetch ALL items (paginated) or up to limit
+            items = []
+            if limit is None:
+                # Paginate through all items using .items() with start parameter
+                start = 0
+                batch_size = 100
+                while True:
+                    batch = self.client.items(start=start, limit=batch_size)
+                    if not batch:
+                        break
+                    items.extend(batch)
+                    if len(batch) < batch_size:
+                        break
+                    start += batch_size
+            else:
+                items = self.client.top(limit=limit)
             stats["total_fetched"] = len(items)
 
             for item in items:
