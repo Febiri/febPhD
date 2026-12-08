@@ -121,6 +121,8 @@ class SyncRequest(BaseModel):
     library_type: Optional[str] = "user"
     api_key: Optional[str] = None
     limit: Optional[int] = None
+    auto_process: bool = True  # Generate both summary & full paper audio after sync
+    process_modes: Optional[List[str]] = ["summary", "full_paper"]  # Modes to process
 
 
 class ProcessRequest(BaseModel):
@@ -604,9 +606,11 @@ def test_gemini_connection(payload: Dict[str, str]):
 @app.post("/api/sync")
 def sync_zotero(
     req: SyncRequest = SyncRequest(),
+    background_tasks: BackgroundTasks = None,
     db: Session = Depends(get_db)
 ):
-    """Triggers a sync with Zotero using credentials from request or environment."""
+    """Triggers a sync with Zotero using credentials from request or environment.
+    If auto_process=True (default), generates both summary and full paper audio for all synced papers."""
     service = ZoteroSyncService(
         library_id=req.library_id,
         library_type=req.library_type,
@@ -691,6 +695,64 @@ def sync_zotero(
             "Local storage is ephemeral, but all papers were saved to Supabase "
             "(service_role REST mirror) and will survive restarts."
         )
+
+    # Auto-process papers in both modes after sync
+    if req.auto_process and result.get("success"):
+        modes = req.process_modes or ["summary", "full_paper"]
+        # Get papers that were newly added or updated (need processing)
+        paper_keys = [p.zotero_item_key for p in db.query(Paper).filter(Paper.zotero_item_key.in_(
+            [item.get("key") for item in (service.client.top(limit=req.limit) if req.limit else service.client.items(start=0, limit=1000)) if item.get("data", {}).get("itemType") not in ["attachment", "note", "annotation"]
+        ])).all()]
+        # Simpler: process all papers that don't have audio yet, or all papers if force
+        papers_to_process = db.query(Paper).filter(
+            (Paper.summary_audio_path.is_(None)) | (Paper.full_audio_path.is_(None))
+        ).all()
+        
+        if papers_to_process and background_tasks:
+            def run_batch_processing():
+                try:
+                    from backend.database import SessionLocal
+                except ImportError:
+                    from database import SessionLocal
+                bg_db = SessionLocal()
+                try:
+                    for paper in papers_to_process:
+                        for mode in modes:
+                            if mode == "summary" and not paper.summary_audio_path:
+                                logger.info(f"Auto-processing paper {paper.id} in summary mode")
+                                asyncio.run(execute_processing_pipeline(
+                                    paper_id=paper.id,
+                                    mode="summary",
+                                    db=bg_db
+                                ))
+                            elif mode == "full_paper" and not paper.full_audio_path:
+                                logger.info(f"Auto-processing paper {paper.id} in full_paper mode")
+                                asyncio.run(execute_processing_pipeline(
+                                    paper_id=paper.id,
+                                    mode="full_paper",
+                                    db=bg_db
+                                ))
+                except Exception as e:
+                    logger.error(f"Auto-processing batch failed: {e}", exc_info=True)
+                finally:
+                    bg_db.close()
+            
+            background_tasks.add_task(run_batch_processing)
+            result["auto_processing"] = {
+                "started": True,
+                "papers_queued": len(papers_to_process),
+                "modes": modes
+            }
+        elif papers_to_process:
+            # Serverless: process synchronously (first paper only to avoid timeout)
+            result["auto_processing"] = {
+                "started": False,
+                "message": "Serverless environment: use /api/process-batch endpoint to process papers",
+                "papers_needing_processing": len(papers_to_process)
+            }
+        else:
+            result["auto_processing"] = {"started": False, "message": "All papers already have audio generated"}
+
     return result
 
 
