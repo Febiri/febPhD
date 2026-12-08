@@ -37,33 +37,22 @@
 <body class="bg-slate-50/60 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
 
   <!-- Navigation Bar -->
-  <header class="border-b border-slate-200/80 bg-white/95 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center font-bold text-base group-hover:bg-brand-600 group-hover:text-white transition">
-            🔬
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-base tracking-tight text-slate-900">Research Gap & Novelty Radar</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-brand-50 text-brand-700 font-bold border border-brand-200">Engine 03</span>
-            </div>
-            <p class="text-[11px] text-slate-500">Validate Research Novelty & Discover SOTA Gaps</p>
-          </div>
-        </a>
-      </div>
+  <header class="border-b border-slate-200 bg-white sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0" title="PhD Corner">
+        <span class="w-9 h-9 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" /></svg>
+        </span>
+        <span class="font-extrabold text-base tracking-tight text-slate-900 whitespace-nowrap group-hover:text-brand-600 transition">Novelty Radar</span>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="/" class="hover:text-brand-600 transition flex items-center gap-1.5">
-          <span>🏠 Home Corner</span>
-        </a>
-        <a href="/conferences" class="hover:text-brand-600 transition">🌐 Conference Scout</a>
-        <a href="/app" class="hover:text-brand-600 transition">📖 Paper Reader</a>
-        <a href="/reviewer" class="hover:text-brand-600 transition">⚖️ Reviewer #2</a>
-        <a href="/grants" class="hover:text-brand-600 transition">💰 Funding Radar</a>
-        <a href="/lab-connector" class="hover:text-brand-600 transition">🚀 Lab Connector</a>
-        <a href="/agent" class="hover:text-brand-600 transition font-semibold text-purple-700">🧠 Digital Twin</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 whitespace-nowrap">
+        <a href="/conferences" class="hover:text-brand-600 transition whitespace-nowrap">Conferences</a>
+        <a href="/app" class="hover:text-brand-600 transition whitespace-nowrap">Reader</a>
+        <a href="/reviewer" class="hover:text-brand-600 transition whitespace-nowrap">Reviewer</a>
+        <a href="/grants" class="hover:text-brand-600 transition whitespace-nowrap">Grants</a>
+        <a href="/lab-connector" class="hover:text-brand-600 transition whitespace-nowrap">Labs</a>
+        <a href="/agent" class="hover:text-brand-600 transition whitespace-nowrap">Digital Twin</a>
       </nav>
     </div>
   </header>
@@ -73,7 +62,7 @@
     <!-- Hero Banner -->
     <div class="text-center max-w-3xl mx-auto mb-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-700 mb-4">
-        <span>⚡ AI Novelty Verification & Gap Discovery</span>
+        <span>AI Novelty Verification &amp; Gap Discovery</span>
         <span>•</span>
         <span>ArXiv & Benchmark Cross-Check</span>
       </div>
@@ -97,7 +86,7 @@
           onclick="switchRadarMode('pdf')"
           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-brand-50 text-brand-700 border border-brand-200"
         >
-          <span>📄 Upload Paper / Proposal PDF</span>
+          <span>Upload Paper / Proposal PDF</span>
           <span class="px-2 py-0.5 rounded-full bg-brand-200/60 text-[10px] uppercase font-mono tracking-wider">Auto-Detect</span>
         </button>
         <button 
@@ -106,7 +95,7 @@
           onclick="switchRadarMode('manual')"
           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100"
         >
-          <span>✍️ Enter Topic Manually</span>
+          <span>Enter Topic Manually</span>
         </button>
       </div>
 
@@ -128,8 +117,8 @@
             class="hidden" 
             onchange="handleRadarFileSelect(this.files)"
           >
-          <div class="w-14 h-14 rounded-2xl bg-white border border-brand-200 shadow-sm flex items-center justify-center text-2xl group-hover:scale-110 transition">
-            📄
+          <div class="w-14 h-14 rounded-2xl bg-white border border-brand-200 shadow-sm flex items-center justify-center text-brand-500 group-hover:scale-110 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
           </div>
           <div>
             <h3 class="text-sm font-bold text-slate-800">
@@ -142,7 +131,7 @@
         <!-- Selected File Status Badge -->
         <div id="radar-file-badge" class="hidden items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
           <div class="flex items-center gap-3">
-            <span class="text-xl">📑</span>
+            <span class="text-slate-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
             <div>
               <p id="radar-file-name" class="text-xs font-bold text-slate-800">proposal.pdf</p>
               <p id="radar-file-size" class="text-[11px] text-slate-500">1.8 MB</p>
@@ -254,7 +243,7 @@
       <!-- Audited PDF Info Banner -->
       <div id="radar-meta-banner" class="hidden p-4 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
         <div class="flex items-center gap-3">
-          <span class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-lg">📄</span>
+          <span class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
           <div>
             <span class="text-[10px] font-mono uppercase text-slate-400 block">Extracted From Document</span>
             <h4 id="radar-meta-title" class="text-sm font-bold text-white">proposal.pdf</h4>
@@ -326,7 +315,7 @@
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-mono font-bold mb-1 border border-brand-200">
-              💬 NOVELTY CO-PILOT
+              NOVELTY CO-PILOT
             </div>
             <h3 class="text-lg font-bold text-slate-900">Gap Deep-Dive & Architecture Workshop</h3>
             <p class="text-xs text-slate-500">Brainstorm concrete mathematical formulations, ablation designs, and baseline datasets with the Novelty Advisor.</p>
@@ -339,16 +328,16 @@
         <!-- Quick Prompt Chips -->
         <div class="flex items-center gap-2 flex-wrap">
           <button onclick="sendQuickRadarPrompt('Propose a concrete mathematical loss function and architecture formulation for Gap 1.')" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-700 transition">
-            📐 Formulate loss function for Gap 1
+            Formulate loss function for Gap 1
           </button>
           <button onclick="sendQuickRadarPrompt('What publicly available datasets on HuggingFace can I evaluate this novel hypothesis on?')" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-700 transition">
-            📊 Recommend evaluation datasets
+            Recommend evaluation datasets
           </button>
           <button onclick="sendQuickRadarPrompt('How can I prove this method outperforms standard Transformers with lower compute?')" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-700 transition">
-            ⚡ Prove compute-efficiency over SOTA
+            Prove compute-efficiency over SOTA
           </button>
           <button onclick="sendQuickRadarPrompt('Which Tier-1 conference tracks (e.g. NeurIPS, ICML, CVPR, ICLR) are the best fit for this idea?')" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-700 transition">
-            🌐 Best Tier-1 conference tracks
+            Best Tier-1 conference tracks
           </button>
         </div>
 
@@ -556,7 +545,7 @@
             <span class="text-[10px] font-mono font-medium text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">${c.organization || 'Research Lab'}</span>
           </div>
           <p class="text-xs text-slate-600 mb-2"><strong class="text-emerald-700">Strength:</strong> ${c.strengths}</p>
-          <p class="text-xs text-rose-700 bg-rose-50/70 p-2 rounded-lg border border-rose-100 font-medium"><strong>⚠️ Limitation:</strong> ${c.deficiency}</p>
+          <p class="text-xs text-rose-700 bg-rose-50/70 p-2 rounded-lg border border-rose-100 font-medium"><strong>Limitation:</strong> ${c.deficiency}</p>
         </div>
       `).join('');
 
@@ -565,7 +554,7 @@
       gapsContainer.innerHTML = (data.unsolved_research_gaps || []).map(g => `
         <div class="p-4 rounded-2xl bg-white border border-brand-200/80 shadow-xs">
           <div class="flex items-center justify-between mb-1">
-            <h4 class="font-bold text-sm text-brand-900">🎯 ${g.title}</h4>
+            <h4 class="font-bold text-sm text-brand-900">${g.title}</h4>
             <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200">${g.impact_level}</span>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">${g.description}</p>

@@ -50,41 +50,70 @@ raw_remote_db = (
     or os.getenv("DATABASE_URL", "").strip()
 )
 
+# A real, durable cloud database (Supabase / PostgreSQL) survives restarts.
+REMOTE_DB_URL = (
+    normalize_database_url(raw_remote_db)
+    if raw_remote_db.startswith(("postgres://", "postgresql://"))
+    else ""
+)
+
+# Storage durability is a first-class concept. Papers written to an ephemeral
+# filesystem (serverless /tmp or a read-only container) are LOST when the
+# process restarts. STORAGE_MODE / IS_PERSISTENT let the API and UI warn the
+# user instead of silently dropping their synced Zotero papers.
+STORAGE_MODE = "unknown"
+IS_PERSISTENT = False
+DATABASE_FILE = None
+
 if IS_SERVERLESS or not is_writable:
-    # On serverless (Vercel, AWS Lambda) or read-only container, only /tmp (or system temp) is writable
+    # On serverless (Vercel, AWS Lambda) or read-only containers, only /tmp
+    # (or the system temp dir) is writable, and it is WIPED between restarts.
     TMP_DIR = Path("/tmp") if (os.name != "nt" or Path("/tmp").exists()) else Path(tempfile.gettempdir())
     AUDIO_DIR = TMP_DIR / "audio"
     PDFS_DIR = TMP_DIR / "pdfs"
     default_db_file = TMP_DIR / "zotero_audio.db"
-    initial_db = BASE_DIR / "zotero_audio.db"
-    if initial_db.exists() and not default_db_file.exists():
-        try:
-            import shutil
-            # copyfile copies contents without copying read-only permission bits
-            shutil.copyfile(initial_db, default_db_file)
+
+    if REMOTE_DB_URL:
+        # Durable cloud database configured -> papers persist across restarts.
+        DATABASE_URL = REMOTE_DB_URL
+        STORAGE_MODE = "postgres"
+        IS_PERSISTENT = True
+    else:
+        # No durable DB configured: seed an ephemeral copy once so the demo
+        # library still loads, but flag the storage as non-durable.
+        initial_db = BASE_DIR / "zotero_audio.db"
+        if initial_db.exists() and not default_db_file.exists():
             try:
-                os.chmod(default_db_file, 0o666)
+                import shutil
+                # copyfile copies contents without copying read-only permission bits
+                shutil.copyfile(initial_db, default_db_file)
+                try:
+                    os.chmod(default_db_file, 0o666)
+                except Exception:
+                    pass
             except Exception:
                 pass
-        except Exception:
-            pass
-
-    # If an external database (Supabase, PostgreSQL, MySQL) is configured, prioritize it!
-    if raw_remote_db and not raw_remote_db.startswith("sqlite"):
-        DATABASE_URL = normalize_database_url(raw_remote_db)
-    else:
         DATABASE_URL = f"sqlite:///{default_db_file.as_posix()}"
+        STORAGE_MODE = "ephemeral-sqlite"
+        IS_PERSISTENT = False
+        DATABASE_FILE = str(default_db_file)
 else:
     AUDIO_DIR = STATIC_DIR / "audio"
     PDFS_DIR = STATIC_DIR / "pdfs"
-    if raw_remote_db and not raw_remote_db.startswith("sqlite"):
-        DATABASE_URL = normalize_database_url(raw_remote_db)
+    if REMOTE_DB_URL:
+        DATABASE_URL = REMOTE_DB_URL
+        STORAGE_MODE = "postgres"
+        IS_PERSISTENT = True
     else:
         sqlite_env = os.getenv("DATABASE_URL", "").strip()
-        if sqlite_env and not sqlite_env.startswith("sqlite:///./"):
+        if sqlite_env.startswith("sqlite:///") and not sqlite_env.startswith("sqlite:///./"):
             DATABASE_URL = sqlite_env
         else:
+            # Canonical, durable local file at the project root.
             DATABASE_URL = f"sqlite:///{BASE_DIR / 'zotero_audio.db'}"
+        STORAGE_MODE = "local-sqlite"
+        IS_PERSISTENT = True
+        DATABASE_FILE = str(BASE_DIR / "zotero_audio.db")
 
 # Ensure directories exist safely without raising uncaught exceptions
 try:

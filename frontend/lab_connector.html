@@ -36,31 +36,22 @@
 <body class="bg-slate-50/60 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
 
   <!-- Top Navigation -->
-  <header class="border-b border-slate-200/80 bg-white/95 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center font-bold text-base group-hover:bg-indigo-600 group-hover:text-white transition">
-            🚀
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-base tracking-tight text-slate-900">Tech Summit & Lab Connector</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold border border-indigo-200">Engine 06</span>
-            </div>
-            <p class="text-[11px] text-slate-500">Matched by Your Research Field & Preferred Location</p>
-          </div>
-        </a>
-      </div>
+  <header class="border-b border-slate-200 bg-white sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0" title="PhD Corner">
+        <span class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 8v-4a1 1 0 011-1h2a1 1 0 011 1v4" /></svg>
+        </span>
+        <span class="font-extrabold text-base tracking-tight text-slate-900 whitespace-nowrap group-hover:text-indigo-600 transition">Lab Connector</span>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="/" class="hover:text-indigo-600 transition">🏠 Home Corner</a>
-        <a href="/conferences" class="hover:text-indigo-600 transition">🌐 Conference Scout</a>
-        <a href="/app" class="hover:text-indigo-600 transition">📖 Paper Reader</a>
-        <a href="/radar" class="hover:text-indigo-600 transition">🔬 Novelty Radar</a>
-        <a href="/reviewer" class="hover:text-indigo-600 transition">⚖️ Reviewer #2</a>
-        <a href="/grants" class="hover:text-indigo-600 transition">💰 Funding Radar</a>
-        <a href="/agent" class="hover:text-indigo-600 transition font-semibold text-purple-700">🧠 Digital Twin</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 whitespace-nowrap">
+        <a href="/conferences" class="hover:text-indigo-600 transition whitespace-nowrap">Conferences</a>
+        <a href="/app" class="hover:text-indigo-600 transition whitespace-nowrap">Reader</a>
+        <a href="/radar" class="hover:text-indigo-600 transition whitespace-nowrap">Radar</a>
+        <a href="/reviewer" class="hover:text-indigo-600 transition whitespace-nowrap">Reviewer</a>
+        <a href="/grants" class="hover:text-indigo-600 transition whitespace-nowrap">Grants</a>
+        <a href="/agent" class="hover:text-indigo-600 transition whitespace-nowrap">Digital Twin</a>
       </nav>
     </div>
   </header>
@@ -70,7 +61,7 @@
     <!-- Hero Banner -->
     <div class="text-center max-w-3xl mx-auto mb-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-semibold text-indigo-700 mb-4">
-        <span>🚀 Fast-Track Post-PhD Career</span>
+        <span>Fast-Track Post-PhD Career</span>
         <span>•</span>
         <span>Google DeepMind • FAIR • MSR</span>
       </div>
@@ -149,8 +140,8 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-slate-100">
         <div class="flex items-center gap-2 overflow-x-auto pb-1" id="type-chips">
           <button onclick="setType('All')" class="type-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm" data-type="All">All Opportunities</button>
-          <button onclick="setType('Research Lab Internship')" class="type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 transition" data-type="Research Lab Internship">💼 Research Internships ($8k-$12k/mo)</button>
-          <button onclick="setType('Global Tech Summit')" class="type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 transition" data-type="Global Tech Summit">🌐 Global Tech Summits & Expos</button>
+          <button onclick="setType('Research Lab Internship')" class="type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 transition" data-type="Research Lab Internship">Research Internships ($8k-$12k/mo)</button>
+          <button onclick="setType('Global Tech Summit')" class="type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 transition" data-type="Global Tech Summit">Global Tech Summits &amp; Expos</button>
         </div>
 
         <button 
@@ -159,7 +150,7 @@
           onclick="searchLiveLabs()"
           class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white font-semibold text-xs shadow-md shadow-indigo-500/20 flex items-center justify-center gap-2 transition active:scale-95 shrink-0"
         >
-          <span>🚀 Match Labs With Live AI Scout</span>
+          <span>Match Labs With Live AI Scout</span>
         </button>
       </div>
 
@@ -349,7 +340,7 @@
       if (!list.length) {
         grid.innerHTML = `
           <div class="col-span-full py-12 text-center text-slate-500">
-            <span class="text-3xl block mb-2">🔍</span>
+            <div class="flex justify-center mb-2 text-slate-300"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg></div>
             <p class="font-medium text-sm">No labs or summits matched your research field and location.</p>
             <button onclick="document.getElementById('lab-work').value=''; document.getElementById('lab-location').value='All'; setType('All');" class="mt-3 text-xs text-indigo-600 font-semibold hover:underline">Reset Filters</button>
           </div>
@@ -360,7 +351,7 @@
       grid.innerHTML = list.map(item => {
         const matchBadge = item.match_reason ? `
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold mb-2">
-            🎯 ${item.match_reason}
+            ${item.match_reason}
           </div>
         ` : '';
 
@@ -373,7 +364,7 @@
                 ${item.type}
               </span>
               <span class="text-[11px] font-mono font-medium text-slate-500 bg-slate-50 px-2.5 py-1 rounded-full border border-slate-200">
-                📍 ${item.location}
+                ${item.location}
               </span>
             </div>
 
@@ -390,15 +381,15 @@
 
             <div class="space-y-1.5 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-2xl border border-slate-100 mb-4">
               <div class="flex items-center gap-2">
-                <span class="font-bold text-slate-700 shrink-0">⏳ Cycle:</span>
+                <span class="font-bold text-slate-700 shrink-0">Cycle:</span>
                 <span class="font-medium text-slate-600">${item.cycle}</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="font-bold text-slate-700 shrink-0">💎 Support:</span>
+                <span class="font-bold text-slate-700 shrink-0">Support:</span>
                 <span class="text-indigo-700 font-semibold">${item.compensation}</span>
               </div>
               <div class="flex items-start gap-2 pt-0.5">
-                <span class="font-bold text-slate-700 shrink-0">🎯 Ideal Profile:</span>
+                <span class="font-bold text-slate-700 shrink-0">Ideal Profile:</span>
                 <span class="text-slate-600">${item.target_profile}</span>
               </div>
             </div>
@@ -421,7 +412,7 @@
               href="/agent?apply_mode=lab&title=${encodeURIComponent(item.title)}&org=${encodeURIComponent(item.organization)}&location=${encodeURIComponent(item.location || '')}&autogen=true"
               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition shadow-xs"
             >
-              <span>🧠 Pitch with Twin</span>
+              <span>Pitch with Twin</span>
             </a>
           </div>
         </div>
@@ -456,7 +447,7 @@
         filterLabs();
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<span>🚀 Match Labs With Live AI Scout</span>`;
+        btn.innerHTML = `<span>Match Labs With Live AI Scout</span>`;
       }
     }
 

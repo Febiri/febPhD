@@ -227,15 +227,22 @@ class GitHubConnectorService:
                 else:
                     return {
                         "connected": False,
-                        "authenticated": False,
-                        "error": f"GitHub API responded with status {resp.status_code}"
+                        "authenticated": bool(self.token),
+                        "username": self.username,
+                        "error": f"GitHub API responded with status {resp.status_code}",
+                        "message": (
+                            "GitHub API rejected the request (rate-limited or blocked). "
+                            "Add a Personal Access Token via GITHUB_TOKEN or Settings to read live repositories."
+                        ),
                     }
         except Exception as e:
             logger.warning(f"GitHub connection check failed: {e}")
             return {
                 "connected": False,
-                "authenticated": False,
-                "error": str(e)
+                "authenticated": bool(self.token),
+                "username": self.username,
+                "error": str(e),
+                "message": "Could not reach the GitHub API from this environment.",
             }
 
     def fetch_live_repositories(self) -> List[Dict[str, Any]]:

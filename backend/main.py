@@ -36,7 +36,7 @@ try:
         ZOTERO_LIBRARY_TYPE, DEFAULT_TTS_VOICE, AVAILABLE_VOICES, IS_SERVERLESS, is_writable,
         DATABASE_URL, normalize_database_url
     )
-    from backend.database import init_db, get_db, Paper
+    from backend.database import init_db, get_db, Paper, STORAGE_INFO, SessionLocal
     from backend.zotero_sync import ZoteroSyncService
     from backend.processor import (
         PDFProcessor, GeminiSummarizer, AudioSynthesizer,
@@ -53,6 +53,10 @@ try:
         TwinAgentService = None
         PortfolioSyncService = None
         GitHubConnectorService = None
+    try:
+        from backend import supabase_store
+    except Exception:
+        supabase_store = None
 except ImportError:
     from config import (
         BASE_DIR, FRONTEND_DIR, STATIC_DIR, AUDIO_DIR, PDFS_DIR,
@@ -60,7 +64,7 @@ except ImportError:
         ZOTERO_LIBRARY_TYPE, DEFAULT_TTS_VOICE, AVAILABLE_VOICES, IS_SERVERLESS, is_writable,
         DATABASE_URL, normalize_database_url
     )
-    from database import init_db, get_db, Paper
+    from database import init_db, get_db, Paper, STORAGE_INFO, SessionLocal
     from zotero_sync import ZoteroSyncService
     from processor import (
         PDFProcessor, GeminiSummarizer, AudioSynthesizer,
@@ -77,6 +81,10 @@ except ImportError:
         TwinAgentService = None
         PortfolioSyncService = None
         GitHubConnectorService = None
+    try:
+        import supabase_store
+    except Exception:
+        supabase_store = None
 
 logger = logging.getLogger("api")
 
@@ -432,10 +440,15 @@ async def execute_processing_pipeline(
 # API Endpoints
 @app.get("/api/health")
 def health_check():
+    storage = _storage_payload()
     return {
         "status": "online",
         "service": "Zotero Audio Mentor",
-        "version": "1.0.0"
+        "version": "1.0.0",
+        "serverless": IS_SERVERLESS,
+        "storage_mode": storage.get("mode"),
+        "storage_durable": storage.get("durable"),
+        "paper_count": storage.get("paper_count"),
     }
 
 
@@ -446,6 +459,44 @@ def get_available_voices():
         "default": DEFAULT_TTS_VOICE,
         "voices": AVAILABLE_VOICES
     }
+
+
+def _storage_payload() -> Dict[str, Any]:
+    """Current storage durability + live paper count, so the API and UI can be
+    honest about whether synced papers will survive a restart."""
+    paper_count = None
+    try:
+        _db = SessionLocal()
+        try:
+            paper_count = _db.query(Paper).count()
+        finally:
+            _db.close()
+    except Exception:
+        paper_count = None
+    info = dict(STORAGE_INFO)
+    info["paper_count"] = paper_count
+    info["serverless"] = IS_SERVERLESS
+    info["warning"] = (
+        None
+        if info.get("durable")
+        else "Ephemeral storage detected: synced papers will disappear when this server restarts. "
+             "Configure SUPABASE_DB_URL (a persistent PostgreSQL/Supabase connection string) to keep your library."
+    )
+    return info
+
+
+@app.get("/api/storage-status")
+def storage_status():
+    """Reports whether the database is durable or ephemeral, with a live count."""
+    return _storage_payload()
+
+
+@app.get("/api/supabase/status")
+def supabase_status():
+    """Reports Supabase REST mirror configuration and live row count."""
+    if supabase_store is None:
+        return {"configured": False, "reason": "supabase_store module unavailable"}
+    return supabase_store.status()
 
 
 @app.get("/api/settings")
@@ -476,6 +527,7 @@ def get_settings():
         "default_voice": DEFAULT_TTS_VOICE,
         "database_type": db_type,
         "is_cloud_database": is_supabase or is_postgres,
+        "storage": _storage_payload(),
         "available_voices": AVAILABLE_VOICES,
     }
 
@@ -568,6 +620,77 @@ def sync_zotero(
         )
 
     result = service.sync_library(db=db, limit=req.limit or 25)
+
+    # Verify the write actually persisted by re-reading from a fresh session
+    # (guards against a silently-ephemeral / read-only database).
+    persisted_count = None
+    try:
+        fresh_db = SessionLocal()
+        try:
+            persisted_count = fresh_db.query(Paper).count()
+        finally:
+            fresh_db.close()
+    except Exception as e:
+        logger.warning(f"Post-sync persistence verification failed: {e}")
+
+    storage = _storage_payload()
+    result["total_papers"] = persisted_count
+    result["storage"] = storage
+
+    # Persist every paper to Supabase. If the primary DB already IS
+    # Supabase/Postgres the local write is already durable; otherwise mirror
+    # the full library over the REST API using the service_role key.
+    supabase_summary = None
+    papers_in_supabase = False
+    if storage.get("mode") == "postgres":
+        papers_in_supabase = True
+        if supabase_store is not None:
+            try:
+                info = supabase_store.status()
+                supabase_summary = {
+                    "enabled": True,
+                    "via": "primary-db",
+                    "total_in_supabase": info.get("count"),
+                    "errors": [],
+                }
+            except Exception:
+                supabase_summary = {"enabled": True, "via": "primary-db"}
+    elif supabase_store is not None and supabase_store.is_configured():
+        try:
+            fresh = SessionLocal()
+            try:
+                rows = [p.to_dict() for p in fresh.query(Paper).all()]
+            finally:
+                fresh.close()
+            supabase_summary = supabase_store.sync_papers(rows)
+            supabase_summary["via"] = "rest-mirror"
+            papers_in_supabase = bool(
+                supabase_summary.get("enabled")
+                and not supabase_summary.get("errors")
+                and (supabase_summary.get("total_in_supabase") or 0)
+                >= len(rows) - (supabase_summary.get("skipped") or 0)
+            )
+        except Exception as e:
+            logger.warning(f"Supabase REST mirror failed: {e}")
+            supabase_summary = {"enabled": True, "via": "rest-mirror", "error": str(e)}
+
+    result["supabase"] = supabase_summary
+    result["saved_to_supabase"] = papers_in_supabase
+    result["durable_storage"] = bool(storage.get("durable")) or papers_in_supabase
+
+    if not result["durable_storage"]:
+        result["storage_warning"] = storage.get("warning")
+        base_msg = result.get("message", "")
+        result["message"] = (
+            f"{base_msg} Warning: this server uses EPHEMERAL storage and no Supabase "
+            "credential is configured — these papers will be lost on restart. "
+            "Set SUPABASE_DB_URL or SUPABASE_SERVICE_KEY to persist them."
+        ).strip()
+    elif papers_in_supabase and not storage.get("durable"):
+        result["storage_warning"] = (
+            "Local storage is ephemeral, but all papers were saved to Supabase "
+            "(service_role REST mirror) and will survive restarts."
+        )
     return result
 
 
@@ -1799,14 +1922,18 @@ def get_twin_dispatch_history():
     return {"history": history, "total": len(history)}
 
 
-@app.get("/api/health")
-def api_health():
-    """Health check endpoint to test runtime status."""
+@app.get("/api/health/detailed")
+def api_health_detailed():
+    """Detailed health check: runtime status, storage durability & DB."""
+    storage = _storage_payload()
     return {
         "status": "healthy",
         "service": "febPhD",
         "serverless": IS_SERVERLESS,
-        "database": "connected"
+        "database": "connected",
+        "storage_mode": storage.get("mode"),
+        "storage_durable": storage.get("durable"),
+        "paper_count": storage.get("paper_count"),
     }
 
 

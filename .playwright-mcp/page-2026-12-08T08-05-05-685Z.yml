@@ -1,0 +1,283 @@
+- generic [active] [ref=f27e1]:
+  - banner [ref=f27e2]:
+    - link "Funding Radar" [ref=f27e4] [cursor=pointer]:
+      - /url: /
+  - main [ref=f27e9]:
+    - generic [ref=f27e10]:
+      - generic [ref=f27e11]:
+        - generic [ref=f27e12]: ✈️ Zero Out-of-Pocket Conference Travel
+        - generic [ref=f27e13]: •
+        - generic [ref=f27e14]: Top PhD Fellowships
+      - heading "You Know Your Research & Where You Want To Go. We Match the Funding & Grants." [level=1] [ref=f27e15]
+      - paragraph [ref=f27e16]: You don't need to know the names of obscure fellowships. Simply tell us what work you're doing and which country or continent you want to visit. Our intelligent matcher surfaces travel grants, full stipends, and diversity awards for you.
+    - generic [ref=f27e17]:
+      - generic [ref=f27e18]:
+        - generic [ref=f27e19]:
+          - generic [ref=f27e20]: 1. What Research Work Are You Doing?
+          - textbox "e.g. Distributed LLMs, Edge AI, Computer Vision, Graph Neural Networks, Robotics..." [ref=f27e22]
+        - generic [ref=f27e25]:
+          - generic [ref=f27e26]: 2. Where Do You Want To Go?
+          - combobox [ref=f27e27]:
+            - option "Global / Anywhere (All Destinations)" [selected]
+            - option "United States & Canada"
+            - option "Europe (UK, Germany, France, Switzerland)"
+            - option "Asia (Japan, Singapore, India)"
+            - option "Africa (Ghana, South Africa, Kenya)"
+      - generic [ref=f27e28]:
+        - generic [ref=f27e29]: "Quick Topics:"
+        - button "Generative AI & LLMs" [ref=f27e30] [cursor=pointer]
+        - button "Computer Vision" [ref=f27e31] [cursor=pointer]
+        - button "Systems & Edge" [ref=f27e32] [cursor=pointer]
+        - button "Cybersecurity" [ref=f27e33] [cursor=pointer]
+        - button "Robotics" [ref=f27e34] [cursor=pointer]
+      - generic [ref=f27e35]:
+        - generic [ref=f27e36]:
+          - button "All Funding Types" [ref=f27e37] [cursor=pointer]
+          - button "✈️ Travel Grants ($1.5k-$3k)" [ref=f27e38] [cursor=pointer]
+          - button "🎓 Full Fellowships ($35k-$50k+)" [ref=f27e39] [cursor=pointer]
+          - button "🌍 Diversity & African Diaspora" [ref=f27e40] [cursor=pointer]
+        - button "🎯 Match With Live AI Scout" [ref=f27e41] [cursor=pointer]
+    - generic [ref=f27e43]:
+      - generic [ref=f27e44]:
+        - generic [ref=f27e45]:
+          - generic [ref=f27e46]:
+            - generic [ref=f27e47]: Prestigious Fellowship
+            - generic [ref=f27e48]: $35,000 - $50,000 stipend + full tuition + Google Research Mentor
+          - heading "Google PhD Fellowship Program" [level=3] [ref=f27e49]
+          - generic [ref=f27e50]: Google Research
+          - paragraph [ref=f27e51]: Recognizes outstanding graduate students doing exceptional research in computer science and related disciplines. Pairs recipients with a dedicated Google Research Scientist mentor.
+          - generic [ref=f27e52]:
+            - generic [ref=f27e53]:
+              - generic [ref=f27e54]: "⏳ Deadline:"
+              - generic [ref=f27e55]: Rolling / Annual (Typically May - June)
+            - generic [ref=f27e56]:
+              - generic [ref=f27e57]: "🎓 Eligibility:"
+              - generic [ref=f27e58]: Full-time PhD students in Computer Science, Machine Learning, Systems, Security
+          - generic [ref=f27e59]:
+            - generic [ref=f27e60]: Full Fellowship
+            - generic [ref=f27e61]: Mentorship
+            - generic [ref=f27e62]: Tier-1 Prestige
+            - generic [ref=f27e63]: Global
+        - generic [ref=f27e64]:
+          - link "Portal" [ref=f27e65] [cursor=pointer]:
+            - /url: https://research.google/outreach/phd-fellowship/
+          - link "🧠 Apply with Twin" [ref=f27e69] [cursor=pointer]:
+            - /url: /agent?apply_mode=grant&title=Google%20PhD%20Fellowship%20Program&org=Google%20Research&award=%2435%2C000%20-%20%2450%2C000%20stipend%20%2B%20full%20tuition%20%2B%20Google%20Research%20Mentor&autogen=true
+      - generic [ref=f27e71]:
+        - generic [ref=f27e72]:
+          - generic [ref=f27e73]:
+            - generic [ref=f27e74]: Prestigious Fellowship
+            - generic [ref=f27e75]: $42,000 annual stipend + tuition fees + 12-week paid research internship
+          - heading "Microsoft Research PhD Fellowship" [level=3] [ref=f27e76]
+          - generic [ref=f27e77]: Microsoft Research
+          - paragraph [ref=f27e78]: Two-year fellowship covering tuition and living expenses, plus an opportunity to conduct an internship at Microsoft Research labs in Redmond, Cambridge, or New York.
+          - generic [ref=f27e79]:
+            - generic [ref=f27e80]:
+              - generic [ref=f27e81]: "⏳ Deadline:"
+              - generic [ref=f27e82]: Annual (Typically June - August)
+            - generic [ref=f27e83]:
+              - generic [ref=f27e84]: "🎓 Eligibility:"
+              - generic [ref=f27e85]: PhD students in 2nd or 3rd year in Computer Science, Electrical Engineering, Mathematics
+          - generic [ref=f27e86]:
+            - generic [ref=f27e87]: Full Fellowship
+            - generic [ref=f27e88]: Internship Guaranteed
+            - generic [ref=f27e89]: Global
+        - generic [ref=f27e90]:
+          - link "Portal" [ref=f27e91] [cursor=pointer]:
+            - /url: https://www.microsoft.com/en-us/research/academic-programs/phd-fellowship/
+          - link "🧠 Apply with Twin" [ref=f27e95] [cursor=pointer]:
+            - /url: /agent?apply_mode=grant&title=Microsoft%20Research%20PhD%20Fellowship&org=Microsoft%20Research&award=%2442%2C000%20annual%20stipend%20%2B%20tuition%20fees%20%2B%2012-week%20paid%20research%20internship&autogen=true
+      - generic [ref=f27e97]:
+        - generic [ref=f27e98]:
+          - generic [ref=f27e99]:
+            - generic [ref=f27e100]: Prestigious Fellowship
+            - generic [ref=f27e101]: Two years of full tuition + $42,000 annual stipend + $2,000 conference travel
+          - heading "Meta Research PhD Fellowship" [level=3] [ref=f27e102]
+          - generic [ref=f27e103]: Meta (Facebook) AI Research
+          - paragraph [ref=f27e104]: Supports promising doctoral students whose research advances cutting-edge technology in artificial intelligence, networking, systems, computer vision, and NLP.
+          - generic [ref=f27e105]:
+            - generic [ref=f27e106]:
+              - generic [ref=f27e107]: "⏳ Deadline:"
+              - generic [ref=f27e108]: Annual (Typically September - October)
+            - generic [ref=f27e109]:
+              - generic [ref=f27e110]: "🎓 Eligibility:"
+              - generic [ref=f27e111]: Enrolled PhD students anywhere in the world working on AI, AR/VR, Systems, Security
+          - generic [ref=f27e112]:
+            - generic [ref=f27e113]: Full Tuition
+            - generic [ref=f27e114]: Stipend
+            - generic [ref=f27e115]: Travel Grant
+            - generic [ref=f27e116]: Global
+        - generic [ref=f27e117]:
+          - link "Portal" [ref=f27e118] [cursor=pointer]:
+            - /url: https://research.facebook.com/fellowship/
+          - link "🧠 Apply with Twin" [ref=f27e122] [cursor=pointer]:
+            - /url: /agent?apply_mode=grant&title=Meta%20Research%20PhD%20Fellowship&org=Meta%20(Facebook)%20AI%20Research&award=Two%20years%20of%20full%20tuition%20%2B%20%2442%2C000%20annual%20stipend%20%2B%20%242%2C000%20conference%20travel&autogen=true
+      - generic [ref=f27e124]:
+        - generic [ref=f27e125]:
+          - generic [ref=f27e126]:
+            - generic [ref=f27e127]: Prestigious Fellowship
+            - generic [ref=f27e128]: $50,000 research grant + GPU computing resources + NVIDIA research mentor
+          - heading "NVIDIA Graduate Fellowship Program" [level=3] [ref=f27e129]
+          - generic [ref=f27e130]: NVIDIA
+          - paragraph [ref=f27e131]: Awards up to $50,000 per recipient plus early access to NVIDIA hardware, SDKs, and deep technical collaboration with NVIDIA research engineers.
+          - generic [ref=f27e132]:
+            - generic [ref=f27e133]:
+              - generic [ref=f27e134]: "⏳ Deadline:"
+              - generic [ref=f27e135]: Annual (Typically September)
+            - generic [ref=f27e136]:
+              - generic [ref=f27e137]: "🎓 Eligibility:"
+              - generic [ref=f27e138]: PhD students who have completed their first year in GPU computing, AI, Vision, Graphics
+          - generic [ref=f27e139]:
+            - generic [ref=f27e140]: Hardware Access
+            - generic [ref=f27e141]: $50k Award
+            - generic [ref=f27e142]: High Performance Computing
+        - generic [ref=f27e143]:
+          - link "Portal" [ref=f27e144] [cursor=pointer]:
+            - /url: https://www.nvidia.com/en-us/research/graduate-fellowships/
+          - link "🧠 Apply with Twin" [ref=f27e148] [cursor=pointer]:
+            - /url: /agent?apply_mode=grant&title=NVIDIA%20Graduate%20Fellowship%20Program&org=NVIDIA&award=%2450%2C000%20research%20grant%20%2B%20GPU%20computing%20resources%20%2B%20NVIDIA%20research%20mentor&autogen=true
+      - generic [ref=f27e150]:
+        - generic [ref=f27e151]:
+          - generic [ref=f27e152]:
+            - generic [ref=f27e153]: Prestigious Fellowship
+            - generic [ref=f27e154]: $40,000 stipend + IBM Research mentor pairing
+          - heading "IBM PhD Fellowship Award" [level=3] [ref=f27e155]
+          - generic [ref=f27e156]: IBM Research
+          - paragraph [ref=f27e157]: Two-year fellowship celebrating doctoral candidates whose technical interests align with IBM research agendas in quantum, hybrid cloud, and trustworthy AI.
+          - generic [ref=f27e158]:
+            - generic [ref=f27e159]:
+              - generic [ref=f27e160]: "⏳ Deadline:"
+              - generic [ref=f27e161]: Annual (Typically October - November)
+            - generic [ref=f27e162]:
+              - generic [ref=f27e163]: "🎓 Eligibility:"
+              - generic [ref=f27e164]: Doctoral candidates nominated by their academic institution in AI, Cloud, Quantum, Security
+          - generic [ref=f27e165]:
+            - generic [ref=f27e166]: Quantum Computing
+            - generic [ref=f27e167]: Trustworthy AI
+            - generic [ref=f27e168]: Global
+        - generic [ref=f27e169]:
+          - link "Portal" [ref=f27e170] [cursor=pointer]:
+            - /url: https://www.ibm.com/academic/initiatives/phd-fellowship
+          - link "🧠 Apply with Twin" [ref=f27e174] [cursor=pointer]:
+            - /url: /agent?apply_mode=grant&title=IBM%20PhD%20Fellowship%20Award&org=IBM%20Research&award=%2440%2C000%20stipend%20%2B%20IBM%20Research%20mentor%20pairing&autogen=true
+      - generic [ref=f27e176]:
+        - generic [ref=f27e177]:
+          - generic [ref=f27e178]:
+            - generic [ref=f27e179]: Conference Travel Grant
+            - generic [ref=f27e180]: $1,500 - $3,000 (Covers flights, hotel accommodation, and registration)
+          - heading "ACM SIGCOMM Student Travel Grants" [level=3] [ref=f27e181]
+          - generic [ref=f27e182]: ACM SIGCOMM
+          - paragraph [ref=f27e183]: Supports student participation at premier networking and communications conferences. Priority given to student authors and underrepresented groups.
+          - generic [ref=f27e184]:
+            - generic [ref=f27e185]:
+              - generic [ref=f27e186]: "⏳ Deadline:"
+              - generic [ref=f27e187]: Annual (Aligned with conference registration, typically June - July)
+            - generic [ref=f27e188]:
+              - generic [ref=f27e189]: "🎓 Eligibility:"
+              - generic [ref=f27e190]: Undergraduate, Master's, or PhD students attending ACM SIGCOMM
+          - generic [ref=f27e191]:
+            - generic [ref=f27e192]: Flight Coverage
+            - generic [ref=f27e193]: Hotel Coverage
+            - generic [ref=f27e194]: Student Author Priority
+        - generic [ref=f27e195]:
+          - link "Portal" [ref=f27e196] [cursor=pointer]:
+            - /url: https://www.sigcomm.org/awards/student-travel-grants
+          - link "🧠 Apply with Twin" [ref=f27e200] [cursor=pointer]:
+            - /url: /agent?apply_mode=grant&title=ACM%20SIGCOMM%20Student%20Travel%20Grants&org=ACM%20SIGCOMM&award=%241%2C500%20-%20%243%2C000%20(Covers%20flights%2C%20hotel%20accommodation%2C%20and%20registration)&autogen=true
+      - generic [ref=f27e202]:
+        - generic [ref=f27e203]:
+          - generic [ref=f27e204]:
+            - generic [ref=f27e205]: Conference Travel Grant
+            - generic [ref=f27e206]: $1,200 - $2,500 travel reimbursement + waived conference registration
+          - heading "NeurIPS Scholar & Student Travel Support" [level=3] [ref=f27e207]
+          - generic [ref=f27e208]: Neural Information Processing Systems Foundation
+          - paragraph [ref=f27e209]: Financial assistance program to enable students from across the globe to travel to and participate in the annual NeurIPS conference.
+          - generic [ref=f27e210]:
+            - generic [ref=f27e211]:
+              - generic [ref=f27e212]: "⏳ Deadline:"
+              - generic [ref=f27e213]: Annual (Typically September - October)
+            - generic [ref=f27e214]:
+              - generic [ref=f27e215]: "🎓 Eligibility:"
+              - generic [ref=f27e216]: Enrolled students and postdocs with accepted papers or workshop contributions
+          - generic [ref=f27e217]:
+            - generic [ref=f27e218]: NeurIPS
+            - generic [ref=f27e219]: Full Registration Waiver
+            - generic [ref=f27e220]: Global Travel
+        - generic [ref=f27e221]:
+          - link "Portal" [ref=f27e222] [cursor=pointer]:
+            - /url: https://neurips.cc/Conferences/2026/TravelSupport
+          - link "🧠 Apply with Twin" [ref=f27e226] [cursor=pointer]:
+            - /url: /agent?apply_mode=grant&title=NeurIPS%20Scholar%20%26%20Student%20Travel%20Support&org=Neural%20Information%20Processing%20Systems%20Foundation&award=%241%2C200%20-%20%242%2C500%20travel%20reimbursement%20%2B%20waived%20conference%20registration&autogen=true
+      - generic [ref=f27e228]:
+        - generic [ref=f27e229]:
+          - generic [ref=f27e230]:
+            - generic [ref=f27e231]: Conference Travel Grant
+            - generic [ref=f27e232]: $1,000 - $2,200 travel stipend + complimentary conference registration
+          - heading "ICML Student Travel & Registration Grants" [level=3] [ref=f27e233]
+          - generic [ref=f27e234]: International Conference on Machine Learning
+          - paragraph [ref=f27e235]: Assists active doctoral researchers in attending ICML to present their research findings and network with world-leading machine learning investigators.
+          - generic [ref=f27e236]:
+            - generic [ref=f27e237]:
+              - generic [ref=f27e238]: "⏳ Deadline:"
+              - generic [ref=f27e239]: Annual (Typically April - May)
+            - generic [ref=f27e240]:
+              - generic [ref=f27e241]: "🎓 Eligibility:"
+              - generic [ref=f27e242]: Graduate students with accepted papers, workshop presentations, or active doctoral research
+          - generic [ref=f27e243]:
+            - generic [ref=f27e244]: Machine Learning
+            - generic [ref=f27e245]: Conference Travel
+            - generic [ref=f27e246]: Author Support
+        - generic [ref=f27e247]:
+          - link "Portal" [ref=f27e248] [cursor=pointer]:
+            - /url: https://icml.cc/Conferences/2026/TravelGrants
+          - link "🧠 Apply with Twin" [ref=f27e252] [cursor=pointer]:
+            - /url: /agent?apply_mode=grant&title=ICML%20Student%20Travel%20%26%20Registration%20Grants&org=International%20Conference%20on%20Machine%20Learning&award=%241%2C000%20-%20%242%2C200%20travel%20stipend%20%2B%20complimentary%20conference%20registration&autogen=true
+      - generic [ref=f27e254]:
+        - generic [ref=f27e255]:
+          - generic [ref=f27e256]:
+            - generic [ref=f27e257]: Diversity & Global Grant
+            - generic [ref=f27e258]: Full travel stipend (flights, lodging, visa support) + conference registration
+          - heading "Black in AI Travel & Registration Grants" [level=3] [ref=f27e259]
+          - generic [ref=f27e260]: Black in AI
+          - paragraph [ref=f27e261]: Transforms diversity in AI by providing comprehensive financial sponsorship for African and Black diaspora researchers to attend premier international conferences.
+          - generic [ref=f27e262]:
+            - generic [ref=f27e263]:
+              - generic [ref=f27e264]: "⏳ Deadline:"
+              - generic [ref=f27e265]: Annual (Coincides with NeurIPS / ICML / CVPR)
+            - generic [ref=f27e266]:
+              - generic [ref=f27e267]: "🎓 Eligibility:"
+              - generic [ref=f27e268]: Black researchers, students, and engineers globally working in artificial intelligence
+          - generic [ref=f27e269]:
+            - generic [ref=f27e270]: Full Flight & Visa
+            - generic [ref=f27e271]: Hotel Coverage
+            - generic [ref=f27e272]: African Diaspora
+            - generic [ref=f27e273]: High Impact
+        - generic [ref=f27e274]:
+          - link "Portal" [ref=f27e275] [cursor=pointer]:
+            - /url: https://blackinai.github.io/
+          - link "🧠 Apply with Twin" [ref=f27e279] [cursor=pointer]:
+            - /url: /agent?apply_mode=grant&title=Black%20in%20AI%20Travel%20%26%20Registration%20Grants&org=Black%20in%20AI&award=Full%20travel%20stipend%20(flights%2C%20lodging%2C%20visa%20support)%20%2B%20conference%20registration&autogen=true
+      - generic [ref=f27e281]:
+        - generic [ref=f27e282]:
+          - generic [ref=f27e283]:
+            - generic [ref=f27e284]: Prestigious Fellowship
+            - generic [ref=f27e285]: $15,000 annually for up to 2 years
+          - heading "ACM SIGHPC Computational & Data Science Fellowship" [level=3] [ref=f27e286]
+          - generic [ref=f27e287]: ACM SIGHPC / Intel
+          - paragraph [ref=f27e288]: Specifically designed to increase diversity of students pursuing graduate degrees in data science, scientific computing, and computational engineering.
+          - generic [ref=f27e289]:
+            - generic [ref=f27e290]:
+              - generic [ref=f27e291]: "⏳ Deadline:"
+              - generic [ref=f27e292]: Annual (Typically April)
+            - generic [ref=f27e293]:
+              - generic [ref=f27e294]: "🎓 Eligibility:"
+              - generic [ref=f27e295]: Graduate students working on high-performance computing, computational simulation, data science
+          - generic [ref=f27e296]:
+            - generic [ref=f27e297]: High-Performance Computing
+            - generic [ref=f27e298]: Data Science
+            - generic [ref=f27e299]: Diversity
+        - generic [ref=f27e300]:
+          - link "Portal" [ref=f27e301] [cursor=pointer]:
+            - /url: https://www.sighpc.org/fellowships
+          - link "🧠 Apply with Twin" [ref=f27e305] [cursor=pointer]:
+            - /url: /agent?apply_mode=grant&title=ACM%20SIGHPC%20Computational%20%26%20Data%20Science%20Fellowship&org=ACM%20SIGHPC%20%2F%20Intel&award=%2415%2C000%20annually%20for%20up%20to%202%20years&autogen=true

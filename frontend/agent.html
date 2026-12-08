@@ -143,33 +143,24 @@
 <body class="bg-slate-50/60 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
 
   <!-- Top Nav -->
-  <header class="border-b border-slate-200/80 bg-white/95 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 via-cyan-500 to-emerald-500 p-0.5 shadow-md flex items-center justify-center transition group-hover:scale-105">
-            <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center text-base">
-              🧠
-            </div>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-base tracking-tight text-slate-900">PhD Digital Twin & Co-Pilot</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-brand-50 text-brand-700 font-bold border border-brand-200">Engine 07</span>
-            </div>
-            <p class="text-[11px] text-slate-500">Autonomous Mark Febiri AI • GitHub & Portfolio Connected</p>
-          </div>
-        </a>
-      </div>
+  <header class="border-b border-slate-200 bg-white sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0" title="PhD Corner">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 via-cyan-500 to-emerald-500 p-0.5 shadow-md flex items-center justify-center transition group-hover:scale-105">
+          <span class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
+            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 7h10a2 2 0 012 2v6a2 2 0 01-2 2H7a2 2 0 01-2-2V9a2 2 0 012-2z" /></svg>
+          </span>
+        </span>
+        <span class="font-extrabold text-base tracking-tight text-slate-900 whitespace-nowrap group-hover:text-brand-600 transition">PhD Digital Twin</span>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-600">
-        <a href="/" class="hover:text-brand-600 transition">🏠 Home Corner</a>
-        <a href="/app" class="hover:text-brand-600 transition">📖 Audio Reader</a>
-        <a href="/conferences" class="hover:text-brand-600 transition">🌐 Conference Scout</a>
-        <a href="/radar" class="hover:text-brand-600 transition">🔬 Novelty Radar</a>
-        <a href="/reviewer" class="hover:text-brand-600 transition">⚖️ Reviewer #2</a>
-        <a href="/grants" class="hover:text-brand-600 transition">💰 Funding Radar</a>
-        <a href="/lab-connector" class="hover:text-brand-600 transition">🚀 Lab Connector</a>
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-600 whitespace-nowrap">
+        <a href="/app" class="hover:text-brand-600 transition whitespace-nowrap">Reader</a>
+        <a href="/conferences" class="hover:text-brand-600 transition whitespace-nowrap">Conferences</a>
+        <a href="/radar" class="hover:text-brand-600 transition whitespace-nowrap">Radar</a>
+        <a href="/reviewer" class="hover:text-brand-600 transition whitespace-nowrap">Reviewer</a>
+        <a href="/grants" class="hover:text-brand-600 transition whitespace-nowrap">Grants</a>
+        <a href="/lab-connector" class="hover:text-brand-600 transition whitespace-nowrap">Labs</a>
       </nav>
     </div>
   </header>
@@ -201,7 +192,7 @@
           <span class="text-emerald-400 font-bold font-mono">100% Synced</span>
         </div>
         <div class="text-[11px] text-slate-300 font-mono truncate flex items-center justify-between">
-          <span>🔗 febmac.vercel.app</span>
+          <span>febmac.vercel.app</span>
           <span class="text-slate-500">CTO Profile</span>
         </div>
         <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-700/60">
@@ -217,7 +208,7 @@
             onclick="syncPortfolio()"
             class="px-2.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-[11px] shadow-sm transition flex items-center justify-center gap-1"
           >
-            <span>🔄 Re-Sync</span>
+            <span>Re-Sync</span>
           </button>
           <button 
             type="button" 
@@ -225,7 +216,7 @@
             onclick="openGitHubModal()"
             class="px-2.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-brand-600 hover:from-purple-500 hover:to-brand-500 text-white font-bold text-[11px] shadow-sm transition flex items-center justify-center gap-1"
           >
-            <span>🔑 GitHub PAT</span>
+            <span>GitHub PAT</span>
           </button>
         </div>
       </div>
@@ -234,19 +225,19 @@
     <!-- Main Navigation Studio Tabs -->
     <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-200 mb-8" id="studio-tabs">
       <button onclick="switchTab('apply')" id="tab-btn-apply" class="studio-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-brand-600 text-white shadow-md shadow-brand-500/20" data-tab="apply">
-        <span>📝 Apply On My Behalf</span>
+        <span>Apply On My Behalf</span>
       </button>
       <button onclick="switchTab('history')" id="tab-btn-history" class="studio-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100" data-tab="history">
-        <span>📜 Dispatch Audit Log</span>
+        <span>Dispatch Audit Log</span>
       </button>
       <button onclick="switchTab('suggestions')" id="tab-btn-suggestions" class="studio-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100" data-tab="suggestions">
-        <span>🎯 Strategic Advisory</span>
+        <span>Strategic Advisory</span>
       </button>
       <button onclick="switchTab('brain')" id="tab-btn-brain" class="studio-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100" data-tab="brain">
-        <span>🧠 Knowledge Brain & Repos</span>
+        <span>Knowledge Brain & Repos</span>
       </button>
       <button onclick="switchTab('chat')" id="tab-btn-chat" class="studio-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100" data-tab="chat">
-        <span>💬 Talk to Your Twin</span>
+        <span>Talk to Your Twin</span>
       </button>
     </div>
 
@@ -263,10 +254,10 @@
           
           <div class="flex items-center gap-2">
             <button type="button" onclick="setApplyMode('grant')" id="mode-grant-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold transition bg-emerald-50 text-emerald-800 border border-emerald-200">
-              💰 Grants & Fellowships
+              Grants & Fellowships
             </button>
             <button type="button" onclick="setApplyMode('lab')" id="mode-lab-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition text-slate-600 hover:bg-slate-100">
-              🚀 Industry Labs & Summits
+              Industry Labs & Summits
             </button>
           </div>
         </div>
@@ -311,7 +302,7 @@
               onclick="prepareAndReviewApplication()"
               class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white font-bold text-sm shadow-md shadow-brand-500/20 flex items-center gap-2 transition active:scale-95"
             >
-              <span>⚡ Autonomous Pre-Fill & Review ("Check & Proceed")</span>
+              <span>Autonomous Pre-Fill & Review ("Check & Proceed")</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
           </div>
@@ -343,14 +334,14 @@
               class="px-4 py-2.5 rounded-xl bg-emerald-700/80 hover:bg-emerald-600 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm border border-emerald-500"
               title="Copy JavaScript Bookmarklet to auto-fill online forms with 1-click in your browser"
             >
-              <span>📋 Copy 1-Click Form Auto-Fill</span>
+              <span>Copy 1-Click Form Auto-Fill</span>
             </button>
             <button 
               type="button" 
               onclick="copyCheckProceedJson(this)"
               class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5 border border-slate-700"
             >
-              <span>📋 Copy JSON</span>
+              <span>Copy JSON</span>
             </button>
           </div>
         </div>
@@ -359,7 +350,7 @@
         <div class="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-xl shadow-slate-200/50 space-y-6">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h4 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-              <span>👤</span> Applicant Dossier & Pre-Entered Information
+              Applicant Dossier & Pre-Entered Information
             </h4>
             <span class="text-xs text-emerald-600 font-semibold font-mono">Editable by Mark</span>
           </div>
@@ -414,7 +405,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5 flex items-center justify-between">
-                <span>📜 Statement of Purpose / Cover Pitch</span>
+                <span>Statement of Purpose / Cover Pitch</span>
                 <button type="button" onclick="copyElementText('cp-sop', this)" class="text-[10px] text-brand-600 font-bold hover:underline">Copy</button>
               </label>
               <textarea id="cp-sop" rows="6" class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 text-xs font-serif leading-relaxed focus:bg-white focus:ring-2 focus:ring-brand-500"></textarea>
@@ -422,7 +413,7 @@
 
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5 flex items-center justify-between">
-                <span>🔬 Scientific Justification & Lab Alignment</span>
+                <span>Scientific Justification & Lab Alignment</span>
                 <button type="button" onclick="copyElementText('cp-alignment', this)" class="text-[10px] text-brand-600 font-bold hover:underline">Copy</button>
               </label>
               <textarea id="cp-alignment" rows="6" class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 text-xs font-serif leading-relaxed focus:bg-white focus:ring-2 focus:ring-brand-500"></textarea>
@@ -441,7 +432,7 @@
               onclick="executeProceedDispatch()"
               class="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2.5 transition transform active:scale-95"
             >
-              <span>✅ Check & Proceed (Dispatch Application)</span>
+              <span>Check & Proceed (Dispatch Application)</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
           </div>
@@ -465,14 +456,14 @@
               onclick="copyFullApplicationDossier(this)"
               class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5 border border-slate-700"
             >
-              <span>📋 Copy Full Dossier</span>
+              <span>Copy Full Dossier</span>
             </button>
             <button 
               type="button" 
               onclick="downloadApplicationDossier()"
               class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-600 hover:from-brand-500 hover:to-cyan-500 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5"
             >
-              <span>⬇️ Download (.md)</span>
+              <span>Download (.md)</span>
             </button>
           </div>
         </div>
@@ -485,10 +476,10 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                  <span>📜</span> Statement of Purpose / Cover Letter
+                  Statement of Purpose / Cover Letter
                 </span>
                 <button type="button" onclick="copyElementText('app-sop-text', this)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                  📋 Copy
+                  Copy
                 </button>
               </div>
               <div id="app-sop-text" class="text-xs text-slate-700 font-serif leading-relaxed bg-slate-50/70 p-4 rounded-2xl border border-slate-100 whitespace-pre-wrap max-h-72 overflow-y-auto"></div>
@@ -500,10 +491,10 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                  <span>🔬</span> Scientific Alignment & Project Fit
+                  Scientific Alignment & Project Fit
                 </span>
                 <button type="button" onclick="copyElementText('app-alignment-text', this)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                  📋 Copy
+                  Copy
                 </button>
               </div>
               <div id="app-alignment-text" class="text-xs text-slate-700 font-serif leading-relaxed bg-slate-50/70 p-4 rounded-2xl border border-slate-100 whitespace-pre-wrap max-h-72 overflow-y-auto"></div>
@@ -515,10 +506,10 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span id="app-card3-title" class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                  <span>💰</span> Itemized Budget Justification
+                  Itemized Budget Justification
                 </span>
                 <button type="button" onclick="copyElementText('app-card3-text', this)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                  📋 Copy
+                  Copy
                 </button>
               </div>
               <div id="app-card3-text" class="text-xs text-slate-700 font-mono leading-relaxed bg-slate-50/70 p-4 rounded-2xl border border-slate-100 whitespace-pre-wrap max-h-72 overflow-y-auto"></div>
@@ -530,10 +521,10 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span id="app-card4-title" class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                  <span>🌟</span> Unique Qualifications & CV Highlights
+                  Unique Qualifications & CV Highlights
                 </span>
                 <button type="button" onclick="copyElementText('app-card4-text', this)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                  📋 Copy
+                  Copy
                 </button>
               </div>
               <div id="app-card4-text" class="text-xs text-slate-700 leading-relaxed bg-slate-50/70 p-4 rounded-2xl border border-slate-100 whitespace-pre-wrap max-h-72 overflow-y-auto"></div>
@@ -555,7 +546,7 @@
           <p class="text-xs text-slate-500">Live records of all applications prepared, checked, and dispatched to committees and GitHub issues.</p>
         </div>
         <button onclick="loadDispatchHistory()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition flex items-center gap-1.5 self-start sm:self-auto">
-          <span>🔄 Refresh History</span>
+          <span>Refresh History</span>
         </button>
       </div>
 
@@ -573,7 +564,7 @@
           <p class="text-xs text-slate-500">Calculated by your Twin based on your publications, DevSpace Systems CTO role, and upcoming funding windows.</p>
         </div>
         <button onclick="loadStrategicSuggestions()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">
-          🔄 Refresh Suggestions
+          Refresh Suggestions
         </button>
       </div>
 
@@ -594,20 +585,20 @@
               <h3 id="brain-name" class="text-xl font-bold text-slate-900">Mark Febiri</h3>
               <p id="brain-title" class="text-xs text-slate-500 font-medium">Co-Founder & CTO at DevSpace Systems</p>
               <div class="flex items-center gap-3 text-xs text-slate-600 mt-1">
-                <span>📍 Vadodara, India & Sunyani, Ghana</span>
+                <span>Vadodara, India & Sunyani, Ghana</span>
                 <span>•</span>
-                <span>📧 Febirimark27@gmail.com</span>
+                <span>Febirimark27@gmail.com</span>
               </div>
             </div>
           </div>
 
           <div class="flex items-center gap-2">
             <a href="https://febmac.vercel.app/" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
-              <span>🌐 Portfolio</span>
+              <span>Portfolio</span>
               <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
             <a href="https://github.com/Febiri" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition flex items-center gap-1.5">
-              <span>💻 GitHub (@Febiri)</span>
+              <span>GitHub (@Febiri)</span>
               <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </div>
@@ -682,8 +673,8 @@
         <!-- Chat Header -->
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-center text-sm font-bold text-brand-700">
-              ⚡
+            <div class="w-8 h-8 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-center text-brand-700">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
             </div>
             <div>
               <h4 class="text-sm font-bold text-slate-900">Mark Febiri Executive Twin</h4>
@@ -706,13 +697,13 @@
         <!-- Prompt Suggestions Chips -->
         <div class="py-2 flex items-center gap-1.5 flex-wrap border-t border-slate-100 shrink-0">
           <button onclick="sendQuickPrompt('What grants should I apply for this month given my bioinformatics and AI profile?')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-medium transition">
-            💰 What grants should I apply for?
+            What grants should I apply for?
           </button>
           <button onclick="sendQuickPrompt('Draft a cold email to the Principal Research Scientist at DeepMind London pitching my Neuro-Symbolic RAG framework.')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-medium transition">
-            🚀 Pitch DeepMind London
+            Pitch DeepMind London
           </button>
           <button onclick="sendQuickPrompt('Write a 200-word research statement connecting ClawBio with foundation models for an IEEE conference travel grant.')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-medium transition">
-            📝 Draft Travel Statement
+            Draft Travel Statement
           </button>
         </div>
 
@@ -744,15 +735,15 @@
       
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center text-lg font-bold">
-            🐙
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z" /></svg>
           </div>
           <div>
             <h3 class="font-extrabold text-slate-900 text-base">GitHub Autonomous Pipeline</h3>
             <p class="text-xs text-slate-500">Programmatic execution pipeline for @Febiri</p>
           </div>
         </div>
-        <button onclick="closeGitHubModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+        <button onclick="closeGitHubModal()" class="text-slate-400 hover:text-slate-600" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
       </div>
 
       <div class="p-3.5 rounded-2xl bg-brand-50/80 border border-brand-200/70 text-xs text-brand-900 leading-relaxed">
@@ -805,8 +796,9 @@
               type="button" 
               onclick="toggleTokenVisibility()"
               class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
+              aria-label="Toggle token visibility"
             >
-              👁️
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
             </button>
           </div>
         </div>
@@ -830,7 +822,7 @@
           onclick="saveGitHubCredentials()"
           class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs shadow-md transition flex items-center gap-1.5"
         >
-          <span>💾 Connect & Verify</span>
+          <span>Connect & Verify</span>
         </button>
       </div>
 
@@ -842,12 +834,12 @@
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 animate-in fade-in duration-200">
       
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">
-          🚀
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
         </div>
         <div>
           <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-mono font-bold border border-emerald-200">
-            ✅ DISPATCH SUCCESSFUL
+            DISPATCH SUCCESSFUL
           </div>
           <h3 class="font-extrabold text-slate-900 text-lg mt-0.5">Application Processed & Logged!</h3>
         </div>
@@ -878,7 +870,7 @@
           onclick="copyBookmarkletScript(this)"
           class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2"
         >
-          <span>📋 Copy 1-Click Form Auto-Fill Bookmarklet</span>
+          <span>Copy 1-Click Form Auto-Fill Bookmarklet</span>
         </button>
 
         <a 
@@ -887,7 +879,7 @@
           target="_blank"
           class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
         >
-          <span>🐙 View Tracking Issue on GitHub ↗</span>
+          <span>View Tracking Issue on GitHub ↗</span>
         </a>
       </div>
 
@@ -1039,17 +1031,17 @@
         });
         const data = await res.json();
         if (data.authenticated) {
-          statusBox.innerHTML = `<span class="text-emerald-700 font-bold">✅ Verified @${data.username}! Scopes: ${data.scopes || 'repo'}</span>`;
+          statusBox.innerHTML = `<span class="text-emerald-700 font-bold">Verified @${data.username}! Scopes: ${data.scopes || 'repo'}</span>`;
           checkGitHubStatus();
           setTimeout(() => closeGitHubModal(), 1200);
         } else {
-          statusBox.innerHTML = `<span class="text-amber-700">⚠️ ${data.message || 'Token could not be verified'}</span>`;
+          statusBox.innerHTML = `<span class="text-amber-700">${data.message || 'Token could not be verified'}</span>`;
         }
       } catch (err) {
         statusBox.innerHTML = `<span class="text-rose-700">Error connecting to GitHub API</span>`;
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<span>💾 Connect & Verify</span>`;
+        btn.innerHTML = `<span>Connect & Verify</span>`;
       }
     }
 
@@ -1068,7 +1060,7 @@
                     <span>${r.name}</span>
                     <span class="text-[10px] text-slate-400">↗</span>
                   </a>
-                  <span class="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600">★ ${r.stargazers_count || 0}</span>
+                  <span class="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600">${r.stargazers_count || 0}</span>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed mb-3 line-clamp-2">${r.description || 'Mark Febiri open-source research and engineering repository.'}</p>
               </div>
@@ -1137,7 +1129,7 @@
         alert('Failed to prepare application packet. Check backend connection.');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<span>⚡ Autonomous Pre-Fill & Review ("Check & Proceed")</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
+        btn.innerHTML = `<span>Autonomous Pre-Fill & Review ("Check & Proceed")</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
       }
     }
 
@@ -1195,7 +1187,7 @@
         alert('Dispatch error. Please check server logs.');
       } finally {
         proceedBtn.disabled = false;
-        proceedBtn.innerHTML = `<span>✅ Check & Proceed (Dispatch Application)</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
+        proceedBtn.innerHTML = `<span>Check & Proceed (Dispatch Application)</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
       }
     }
 
@@ -1220,7 +1212,7 @@
       );
       navigator.clipboard.writeText(script).then(() => {
         const orig = btn.innerHTML;
-        btn.innerHTML = '✅ Copied Script!';
+        btn.innerHTML = 'Copied Script!';
         setTimeout(() => { btn.innerHTML = orig; }, 2000);
       });
     }
@@ -1229,7 +1221,7 @@
       if (!latestPacket) return;
       navigator.clipboard.writeText(JSON.stringify(latestPacket, null, 2)).then(() => {
         const orig = btn.innerHTML;
-        btn.innerHTML = '✅ Copied JSON!';
+        btn.innerHTML = 'Copied JSON!';
         setTimeout(() => { btn.innerHTML = orig; }, 2000);
       });
     }
@@ -1246,7 +1238,7 @@
         if (history.length === 0) {
           container.innerHTML = `
             <div class="p-8 rounded-3xl bg-white border border-slate-200 text-center space-y-2">
-              <span class="text-3xl">📭</span>
+              <div class="flex justify-center text-slate-300"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" /></svg></div>
               <h4 class="font-bold text-slate-800 text-sm">No Dispatched Applications Yet</h4>
               <p class="text-xs text-slate-500">When you prepare an application and click "Check & Proceed", your dispatched logs and GitHub tracking issues will appear here.</p>
             </div>
@@ -1273,7 +1265,7 @@
                 target="_blank"
                 class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-brand-600 text-white font-bold text-xs transition flex items-center gap-1.5"
               >
-                <span>🐙 GitHub Tracking ↗</span>
+                <span>GitHub Tracking ↗</span>
               </a>
             </div>
           </div>
@@ -1293,18 +1285,18 @@
       document.getElementById('app-alignment-text').textContent = data.research_justification || data.project_alignment_pitch || 'Research justification...';
 
       if (mode === 'grant') {
-        document.getElementById('app-card3-title').innerHTML = `<span>💰</span> Itemized Budget Justification`;
+        document.getElementById('app-card3-title').innerHTML = `Itemized Budget Justification`;
         const budgetLines = (data.itemized_budget || []).map(b => `${b.item}: ${b.amount} (${b.notes})`).join('\n');
         document.getElementById('app-card3-text').textContent = budgetLines || 'Budget estimated.';
 
-        document.getElementById('app-card4-title').innerHTML = `<span>🌟</span> Key Qualifications & CV Highlights`;
+        document.getElementById('app-card4-title').innerHTML = `Key Qualifications & CV Highlights`;
         const highlights = (data.cv_alignment_highlights || []).join('\n• ');
         document.getElementById('app-card4-text').textContent = '• ' + highlights;
       } else {
-        document.getElementById('app-card3-title').innerHTML = `<span>📧</span> Cold Outreach Email to PI / Lead`;
+        document.getElementById('app-card3-title').innerHTML = `Cold Outreach Email to PI / Lead`;
         document.getElementById('app-card3-text').textContent = data.cold_outreach_email || 'Email draft generated.';
 
-        document.getElementById('app-card4-title').innerHTML = `<span>🎯</span> Interview Preparation Q&A`;
+        document.getElementById('app-card4-title').innerHTML = `Interview Preparation Q&A`;
         const qa = (data.interview_prep_qa || []).map(q => `Q: ${q.question}\nA: ${q.answer}`).join('\n\n');
         document.getElementById('app-card4-text').textContent = qa;
       }
@@ -1315,7 +1307,7 @@
       const text = el.value || el.textContent;
       navigator.clipboard.writeText(text).then(() => {
         const orig = btn.innerHTML;
-        btn.innerHTML = '✅ Copied!';
+        btn.innerHTML = 'Copied!';
         setTimeout(() => { btn.innerHTML = orig; }, 2000);
       });
     }
@@ -1325,7 +1317,7 @@
       const md = latestDossier.full_application_dossier_markdown || JSON.stringify(latestDossier, null, 2);
       navigator.clipboard.writeText(md).then(() => {
         const orig = btn.innerHTML;
-        btn.innerHTML = '✅ Copied Full Dossier!';
+        btn.innerHTML = 'Copied Full Dossier!';
         setTimeout(() => { btn.innerHTML = orig; }, 2000);
       });
     }
@@ -1357,7 +1349,7 @@
         console.warn('Sync failed:', err);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<span>🔄 Re-Sync</span>`;
+        btn.innerHTML = `<span>Re-Sync</span>`;
       }
     }
 
@@ -1419,7 +1411,7 @@
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({ custom_notes: notes })
         });
-        btn.textContent = '✅ Saved to Twin';
+        btn.textContent = 'Saved to Twin';
         setTimeout(() => { btn.textContent = 'Save Notes to Twin'; }, 2000);
       } catch (err) {
         btn.textContent = 'Error';

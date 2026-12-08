@@ -1,0 +1,384 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - generic [ref=f2e3]:
+      - generic [ref=f2e4]:
+        - link "PhD Corner" [ref=f2e5] [cursor=pointer]:
+          - /url: /
+        - link "🌐 Event Scout" [ref=f2e9] [cursor=pointer]:
+          - /url: /conferences
+          - generic [ref=f2e10]: 🌐
+          - generic [ref=f2e11]: Event Scout
+        - link "🧠 Digital Twin" [ref=f2e12] [cursor=pointer]:
+          - /url: /agent
+          - generic [ref=f2e13]: 🧠
+          - generic [ref=f2e14]: Digital Twin
+        - generic [ref=f2e19]:
+          - generic [ref=f2e20]:
+            - generic [ref=f2e21]: Zotero Audio Mentor
+            - generic [ref=f2e22]: Research Studio
+          - paragraph [ref=f2e23]: Conversational AI Research Briefings & Spoken Mentorship
+      - generic [ref=f2e24]:
+        - generic "Choose Speaking Voice Accent" [ref=f2e25]:
+          - generic [ref=f2e26]: 🇬🇭
+          - combobox [ref=f2e27] [cursor=pointer]:
+            - option "🇬🇭 Abeo (West Africa - Male)" [selected]
+            - option "🇬🇭 Ezinne (West Africa - Female)"
+            - option "🇰🇪 Chilemba (East Africa - Male)"
+            - option "🇰🇪 Asilia (East Africa - Female)"
+            - option "🇿🇦 Luke (South Africa - Male)"
+            - option "🇿🇦 Leah (South Africa - Female)"
+            - option "🇹🇿 Elimu (Tanzania - Male)"
+            - option "🇺🇸 Christopher (US Male)"
+            - option "🇺🇸 Jenny (US Female)"
+            - option "🇬🇧 Ryan (UK Male)"
+        - button "Demo Papers" [ref=f2e28] [cursor=pointer]
+        - button "Upload PDF" [ref=f2e32] [cursor=pointer]
+        - button "Sync Zotero" [ref=f2e36] [cursor=pointer]
+        - button "⌨️ Shortcuts" [ref=f2e40] [cursor=pointer]:
+          - generic [ref=f2e41]: ⌨️
+          - generic [ref=f2e42]: Shortcuts
+        - button "API & Voice Settings" [ref=f2e43] [cursor=pointer]
+  - main [ref=f2e47]:
+    - generic [ref=f2e49]:
+      - generic [ref=f2e50]:
+        - generic [ref=f2e51]:
+          - generic [ref=f2e52]: 📚
+          - generic [ref=f2e53]:
+            - generic [ref=f2e54]:
+              - generic [ref=f2e55]: "15"
+              - generic [ref=f2e56]: Papers
+            - text: In Library
+        - generic [ref=f2e57]:
+          - generic [ref=f2e58]: 🎧
+          - generic [ref=f2e59]:
+            - generic [ref=f2e60]:
+              - generic [ref=f2e61]: "4"
+              - generic [ref=f2e62]: Audio Briefings
+            - text: Ready to Listen
+        - generic [ref=f2e63]:
+          - generic [ref=f2e64]: ⏱️
+          - generic [ref=f2e65]:
+            - generic [ref=f2e66]: 406.7 min
+            - text: Listening Archive
+      - generic [ref=f2e68]:
+        - generic [ref=f2e69]: Edge-TTS Free
+        - generic [ref=f2e72]: ⚡ Gemini Flash
+    - generic [ref=f2e74]:
+      - textbox "Search by title, author, topic..." [ref=f2e78]
+      - generic [ref=f2e79]:
+        - generic [ref=f2e80]:
+          - button "📝 Summary" [ref=f2e81] [cursor=pointer]
+          - button "📖 Read Full Paper" [ref=f2e83] [cursor=pointer]
+        - generic [ref=f2e85]:
+          - button "All" [ref=f2e86] [cursor=pointer]
+          - button "🎧 Audio Ready" [ref=f2e87] [cursor=pointer]
+          - button "⏳ Pending" [ref=f2e88] [cursor=pointer]
+          - button "📄 Has PDF" [ref=f2e89] [cursor=pointer]
+        - generic [ref=f2e90]:
+          - button "Grid View" [ref=f2e91] [cursor=pointer]
+          - button "Table / List View" [ref=f2e94] [cursor=pointer]
+        - button "⚡ Batch Summary" [ref=f2e97] [cursor=pointer]:
+          - generic [ref=f2e98]: ⚡
+          - generic [ref=f2e99]: Batch Summary
+    - generic [ref=f2e101]:
+      - generic [ref=f2e102]:
+        - generic [ref=f2e103]:
+          - generic [ref=f2e104]:
+            - generic [ref=f2e105]:
+              - generic [ref=f2e106]: 📖 Full Paper Ready
+              - generic [ref=f2e107]: PDF
+            - generic [ref=f2e108]: "2018"
+          - heading "Modeling the ACMG/AMP variant classification guidelines as a Bayesian classification framework" [level=3] [ref=f2e109] [cursor=pointer]
+          - paragraph [ref=f2e110]:
+            - generic [ref=f2e111]: ✍️
+            - generic [ref=f2e112]: Sean V. Tavtigian, Marc S. Greenblatt, Steven M. Harrison, Robert L. Nussbaum, Snehit A. Prabhu, Kenneth M. Boucher, Leslie G. Biesecker, ClinGen Sequence Variant Interpretation Working Group (ClinGen SVI)
+          - paragraph [ref=f2e113]: "PURPOSE: We evaluated the American College of Medical Genetics and Genomics/Association for Molecular Pathology (ACMG/AMP) variant pathogenicity guidelines for internal consistency and compatibility with Bayesian statistical reasoning. METHODS: The ACMG/AMP criteria were translated into a naive Bayesian classifier, assuming four levels of evidence and exponentially scaled odds of pathogenicity. We tested this framework with a range of prior probabilities and odds of pathogenicity. RESULTS: We modeled the ACMG/AMP guidelines using biologically plausible assumptions. Most ACMG/AMP combining criteria were compatible. One ACMG/AMP likely pathogenic combination was mathematically equivalent to pathogenic and one ACMG/AMP pathogenic combination was actually likely pathogenic. We modeled combinations that include evidence for and against pathogenicity, showing that our approach scored some combinations as pathogenic or likely pathogenic that ACMG/AMP would designate as variant of uncertain significance (VUS). CONCLUSION: By transforming the ACMG/AMP guidelines into a Bayesian framework, we provide a mathematical foundation for what was a qualitative heuristic. Only 2 of the 18 existing ACMG/AMP evidence combinations were mathematically inconsistent with the overall framework. Mixed combinations of pathogenic and benign evidence could yield a likely pathogenic, likely benign, or VUS result. This quantitative framework validates the approach adopted by the ACMG/AMP, provides opportunities to further refine evidence categories and combining rules, and supports efforts to automate components of variant pathogenicity assessments."
+        - generic [ref=f2e114]:
+          - generic [ref=f2e115]:
+            - button "⚡ Gen Summary" [ref=f2e116] [cursor=pointer]
+            - button "Full Paper" [ref=f2e117] [cursor=pointer]
+          - generic [ref=f2e120]:
+            - button "View Details & Reader →" [ref=f2e121] [cursor=pointer]:
+              - generic [ref=f2e122]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e123] [cursor=pointer]
+      - generic [ref=f2e126]:
+        - generic [ref=f2e127]:
+          - generic [ref=f2e128]:
+            - generic [ref=f2e129]: Pending
+            - generic [ref=f2e131]: "2022"
+          - heading "Calibration of computational tools for missense variant pathogenicity classification and ClinGen recommendations for PP3/BP4 criteria" [level=3] [ref=f2e132] [cursor=pointer]
+          - paragraph [ref=f2e133]:
+            - generic [ref=f2e134]: ✍️
+            - generic [ref=f2e135]: Vikas Pejaver, Alicia B. Byrne, Bing-Jian Feng, Kymberleigh A. Pagel, Sean D. Mooney, Rachel Karchin, Anne O'Donnell-Luria, Steven M. Harrison et al.
+          - paragraph [ref=f2e136]: Recommendations from the American College of Medical Genetics and Genomics and the Association for Molecular Pathology (ACMG/AMP) for interpreting sequence variants specify the use of computational predictors as "supporting" level of evidence for pathogenicity or benignity using criteria PP3 and BP4, respectively. However, score intervals defined by tool developers, and ACMG/AMP recommendations that require the consensus of multiple predictors, lack quantitative support. Previously, we described a probabilistic framework that quantified the strengths of evidence (supporting, moderate, strong, very strong) within ACMG/AMP recommendations. We have extended this framework to computational predictors and introduce a new standard that converts a tool's scores to PP3 and BP4 evidence strengths. Our approach is based on estimating the local positive predictive value and can calibrate any computational tool or other continuous-scale evidence on any variant type. We estimate thresholds (score intervals) corresponding to each strength of evidence for pathogenicity and benignity for thirteen missense variant interpretation tools, using carefully assembled independent data sets. Most tools achieved supporting evidence level for both pathogenic and benign classification using newly established thresholds. Multiple tools reached score thresholds justifying moderate and several reached strong evidence levels. One tool reached very strong evidence level for benign classification on some variants. Based on these findings, we provide recommendations for evidence-based revisions of the PP3 and BP4 ACMG/AMP criteria using individual tools and future assessment of computational methods for clinical interpretation.
+        - generic [ref=f2e137]:
+          - generic [ref=f2e138]:
+            - button "⚡ Gen Summary" [ref=f2e139] [cursor=pointer]
+            - button "📖 Read Full" [ref=f2e140] [cursor=pointer]
+          - generic [ref=f2e141]:
+            - button "View Details & Reader →" [ref=f2e142] [cursor=pointer]:
+              - generic [ref=f2e143]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e144] [cursor=pointer]
+      - generic [ref=f2e147]:
+        - generic [ref=f2e148]:
+          - generic [ref=f2e149]:
+            - generic [ref=f2e150]:
+              - generic [ref=f2e151]: Pending
+              - generic [ref=f2e152]: PDF
+            - generic [ref=f2e153]: "2025"
+          - heading "Benchmarking of variant pathogenicity prediction methods using a population genetics approach" [level=3] [ref=f2e154] [cursor=pointer]
+          - paragraph [ref=f2e155]:
+            - generic [ref=f2e156]: ✍️
+            - generic [ref=f2e157]: Mikhail Gudkov, Loïc Thibaut, Steven Monger, Debjani Das, Congenital Heart Disease Synergy Study group, David S. Winlaw, Sally L. Dunwoodie, Eleni Giannoulatou
+          - paragraph [ref=f2e158]: "Motivation: Variant pathogenicity predictors are essential for identifying new associations between genetic variants and rare diseases. However, despite the availability of numerous predictors, there is no clear consensus on which methods provide the most reliable results. The common practice of training, testing, and benchmarking these predictors using known variant sets from disease or mutagenesis studies raises concerns about ascertainment bias and data circularity."
+        - generic [ref=f2e159]:
+          - generic [ref=f2e160]:
+            - button "⚡ Gen Summary" [ref=f2e161] [cursor=pointer]
+            - button "📖 Read Full" [ref=f2e162] [cursor=pointer]
+          - generic [ref=f2e163]:
+            - button "View Details & Reader →" [ref=f2e164] [cursor=pointer]:
+              - generic [ref=f2e165]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e166] [cursor=pointer]
+      - generic [ref=f2e169]:
+        - generic [ref=f2e170]:
+          - generic [ref=f2e171]:
+            - generic [ref=f2e172]:
+              - generic [ref=f2e173]: Pending
+              - generic [ref=f2e174]: PDF
+            - generic [ref=f2e175]: "2024"
+          - heading "CAGI, the Critical Assessment of Genome Interpretation, establishes progress and prospects for computational genetic variant interpretation methods" [level=3] [ref=f2e176] [cursor=pointer]
+          - paragraph [ref=f2e177]:
+            - generic [ref=f2e178]: ✍️
+            - generic [ref=f2e179]: Unknown Authors
+          - paragraph [ref=f2e180]: Background The Critical Assessment of Genome Interpretation (CAGI) aims to advance the state-of-the-art for computational prediction of genetic variant impact, particularly where relevant to disease. The five complete editions of the CAGI community experiment comprised 50 challenges, in which participants made blind predictions of phenotypes from genetic data, and these were evaluated by independent assessors. Results Performance was particularly strong for clinical pathogenic variants, including some difficult-to-diagnose cases, and extends to interpretation of cancer-related variants. Missense variant interpretation methods were able to estimate biochemical effects with increasing accuracy. Assessment of methods for regulatory variants and complex trait disease risk was less definitive and indicates performance potentially suitable for auxiliary use in the clinic. Conclusions Results show that while current methods are imperfect, they have major utility for research and clinical applications. Emerging methods and increasingly large, robust datasets for training and assessment promise further progress ahead. Supplementary Information The online version contains supplementary material available at 10.1186/s13059-023-03113-6.
+        - generic [ref=f2e181]:
+          - generic [ref=f2e182]:
+            - button "⚡ Gen Summary" [ref=f2e183] [cursor=pointer]
+            - button "📖 Read Full" [ref=f2e184] [cursor=pointer]
+          - generic [ref=f2e185]:
+            - button "View Details & Reader →" [ref=f2e186] [cursor=pointer]:
+              - generic [ref=f2e187]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e188] [cursor=pointer]
+      - generic [ref=f2e191]:
+        - generic [ref=f2e192]:
+          - generic [ref=f2e193]:
+            - generic [ref=f2e194]:
+              - generic [ref=f2e195]: Pending
+              - generic [ref=f2e196]: PDF
+            - generic [ref=f2e197]: "2025"
+          - heading "An augmented transformer model trained on protein family specific variant data leads to improved prediction of variants of uncertain significance" [level=3] [ref=f2e198] [cursor=pointer]
+          - paragraph [ref=f2e199]:
+            - generic [ref=f2e200]: ✍️
+            - generic [ref=f2e201]: Dinesh Joshi, Swatantra Pradhan, Rakshanda Sajeed, Rajgopal Srinivasan, Sadhna Rana
+          - paragraph [ref=f2e202]: Variants of uncertain significance (VUS) represent variants that lack sufficient evidence to be confidently associated with a disease, thus posing a challenge in the interpretation of genetic testing results. Here we report an improved method for predicting the VUS of Arylsulfatase A (ARSA) gene as part of the Critical Assessment of Genome Interpretation challenge (CAGI6). Our method uses a transfer learning approach that leverages a pre-trained protein language model to predict the impact of mutations on the activity of the ARSA enzyme, whose deficiency is known to cause a rare genetic disorder, metachromatic leukodystrophy. Our innovative framework combines zero-shot log odds scores and embeddings from the ESM, an evolutionary scale model as features for training a supervised model on gene variants functionally related to the ARSA gene. The zero-shot log odds score feature captures the generic properties of the proteins learned due to its pre-training on millions of sequences in the UniProt data, while the ESM embeddings for the proteins in the ARSA family capture features specific to the family. We also tested our approach on another enzyme, N-acetyl-glucosaminidase (NAGLU), that belongs to the same superfamily as ARSA. Our results demonstrate that the performance of our family models (augmented ESM models) is either comparable or better than the ESM models. The ARSA model compares favorably with the majority of state-of-the-art predictors on area under precision and recall curve (AUPRC) performance metric. However, the NAGLU model outperforms all pathogenicity predictors evaluated in this study on AUPRC metric. The improved AUPRC has relevance in a diagnostic setting where variant prioritization generally entails identifying a small number of pathogenic variants from a larger number of benign variants. Our results also indicate that genes that have sparse or no experimental variant impact data, the family variant data can serve as a proxy training data for making accurate predictions. Attention analysis of active sites and binding sites in ARSA and NAGLU proteins shed light on probable mechanisms of pathogenicity for positions that are highly attended.
+        - generic [ref=f2e203]:
+          - generic [ref=f2e204]:
+            - button "⚡ Gen Summary" [ref=f2e205] [cursor=pointer]
+            - button "📖 Read Full" [ref=f2e206] [cursor=pointer]
+          - generic [ref=f2e207]:
+            - button "View Details & Reader →" [ref=f2e208] [cursor=pointer]:
+              - generic [ref=f2e209]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e210] [cursor=pointer]
+      - generic [ref=f2e213]:
+        - generic [ref=f2e214]:
+          - generic [ref=f2e215]:
+            - generic [ref=f2e216]: Pending
+            - generic [ref=f2e218]: Recent
+          - 'heading "The Nucleotide Transformer: Building and Evaluating Robust Foundation Models for Human Genomics | bioRxiv" [level=3] [ref=f2e219] [cursor=pointer]'
+          - paragraph [ref=f2e220]:
+            - generic [ref=f2e221]: ✍️
+            - generic [ref=f2e222]: Unknown Authors
+          - paragraph [ref=f2e223]: No abstract preview available for this document.
+        - generic [ref=f2e224]:
+          - generic [ref=f2e225]:
+            - button "⚡ Gen Summary" [ref=f2e226] [cursor=pointer]
+            - button "📖 Read Full" [ref=f2e227] [cursor=pointer]
+          - generic [ref=f2e228]:
+            - button "View Details & Reader →" [ref=f2e229] [cursor=pointer]:
+              - generic [ref=f2e230]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e231] [cursor=pointer]
+      - generic [ref=f2e234]:
+        - generic [ref=f2e235]:
+          - generic [ref=f2e236]:
+            - generic [ref=f2e237]:
+              - generic [ref=f2e238]: Pending
+              - generic [ref=f2e239]: PDF
+            - generic [ref=f2e240]: "2026"
+          - heading "Genome modelling and design across all domains of life with Evo 2" [level=3] [ref=f2e241] [cursor=pointer]
+          - paragraph [ref=f2e242]:
+            - generic [ref=f2e243]: ✍️
+            - generic [ref=f2e244]: Garyk Brixi, Matthew G. Durrant, Jerome Ku, Mohsen Naghipourfar, Michael Poli, Gwanggyu Sun, Greg Brockman, Daniel Chang et al.
+          - paragraph [ref=f2e245]: All of life encodes information with DNA. Although tools for genome sequencing, synthesis and editing have transformed biological research, we still lack sufficient understanding of the immense complexity encoded by genomes to predict the effects of many classes of genomic changes or to intelligently compose new biological systems. Artificial intelligence models that learn information from genomic sequences across diverse organisms have increasingly advanced prediction and design capabilities1,2. Here we introduce Evo 2, a biological foundation model trained on 9 trillion DNA base pairs from a highly curated genomic atlas spanning all domains of life to have a 1 million token context window with single-nucleotide resolution. Evo 2 learns to accurately predict the functional impacts of genetic variation-from noncoding pathogenic mutations to clinically significant BRCA1 variants-without task-specific fine-tuning. Mechanistic interpretability analyses reveal that Evo 2 learns representations associated with biological features, including exon-intron boundaries, transcription factor binding sites, protein structural elements and prophage genomic regions. The generative abilities of Evo 2 produce mitochondrial, prokaryotic and eukaryotic sequences at genome scale with greater naturalness and coherence than previous methods. Evo 2 also generates experimentally validated chromatin accessibility patterns when guided by predictive models3,4 and inference-time search. We have made Evo 2 fully open, including model parameters, training code5, inference code and the OpenGenome2 dataset, to accelerate the exploration and design of biological complexity.
+        - generic [ref=f2e246]:
+          - generic [ref=f2e247]:
+            - button "⚡ Gen Summary" [ref=f2e248] [cursor=pointer]
+            - button "📖 Read Full" [ref=f2e249] [cursor=pointer]
+          - generic [ref=f2e250]:
+            - button "View Details & Reader →" [ref=f2e251] [cursor=pointer]:
+              - generic [ref=f2e252]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e253] [cursor=pointer]
+      - generic [ref=f2e256]:
+        - generic [ref=f2e257]:
+          - generic [ref=f2e258]:
+            - generic [ref=f2e259]: Pending
+            - generic [ref=f2e261]: "2018"
+          - heading "Prevalence of Variant Reclassification Following Hereditary Cancer Genetic Testing" [level=3] [ref=f2e262] [cursor=pointer]
+          - paragraph [ref=f2e263]:
+            - generic [ref=f2e264]: ✍️
+            - generic [ref=f2e265]: Jacqueline Mersch, Nichole Brown, Sara Pirzadeh-Miller, Erin Mundt, Hannah C. Cox, Krystal Brown, Melissa Aston, Lisa Esterling et al.
+          - paragraph [ref=f2e266]: "IMPORTANCE: Variant reclassification is an important component of hereditary cancer genetic testing; however, there are few published data quantifying the prevalence of reclassification. OBJECTIVE: Retrospective cohort study of individuals who had genetic testing from 2006 through 2016 at a single commercial laboratory. DESIGN, SETTING, AND PARTICIPANTS: A retrospective cohort of individuals who had genetic testing between 2006 and 2016 at a single commercial laboratory was assessed. Variants were classified as benign, likely benign, variant of uncertain significance, likely pathogenic, or pathogenic. Retrospective chart reviews were conducted for patients from the University of Texas Southwestern (UTSW) Medical Center. EXPOSURES: Hereditary cancer genetic testing. MAIN OUTCOMES AND MEASURES: Frequency of and time to amended reports; frequency and types of variant reclassification. RESULTS: From 2006 through 2018, 1.45 million individuals (median [interquartile range] age at testing, 49 years [40.69-58.31 years], 95.6% women) had genetic testing, and 56.6% (n = 821 724) had a personal history of cancer. A total of 1.67 million initial tests were reported and 59 955 amended reports were issued due to variant reclassification. Overall, 6.4% (2868 of 44 777) of unique variants were reclassified. Reclassification to a different clinical category was rare among unique variants initially classified as pathogenic or likely pathogenic (0.7%, 61 of 9112) or benign or likely benign (0.2%, 15 of 8995). However, 7.7% (2048 of 26 670) of unique variants of uncertain significance were reclassified: 91.2% (1867 of 2048) were downgraded to benign or likely benign (median time to amended report, 1.17 years), 8.7% (178 of 2048) were upgraded to pathogenic or likely pathogenic variants (median time to amended report, 1.86 years). Because most variants were observed in more than 1 individual, 24.9% (46 890 of 184 327) of all reported variants of uncertain significance were reclassified. CONCLUSIONS AND RELEVANCE: Following hereditary cancer genetic testing at a single commercial laboratory, 24.9% of variants of uncertain significance were reclassified, which included both downgrades and upgrades. Further research is needed to assess generalizability of the findings for other laboratories, as well as the clinical consequences of the reclassification as a component of a genetic testing program."
+        - generic [ref=f2e267]:
+          - generic [ref=f2e268]:
+            - button "⚡ Gen Summary" [ref=f2e269] [cursor=pointer]
+            - button "📖 Read Full" [ref=f2e270] [cursor=pointer]
+          - generic [ref=f2e271]:
+            - button "View Details & Reader →" [ref=f2e272] [cursor=pointer]:
+              - generic [ref=f2e273]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e274] [cursor=pointer]
+      - generic [ref=f2e277]:
+        - generic [ref=f2e278]:
+          - generic [ref=f2e279]:
+            - generic [ref=f2e280]:
+              - generic [ref=f2e281]: 📖 Full Paper Ready
+              - generic [ref=f2e282]: PDF
+            - generic [ref=f2e283]: "2015"
+          - 'heading "Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology" [level=3] [ref=f2e284] [cursor=pointer]'
+          - paragraph [ref=f2e285]:
+            - generic [ref=f2e286]: ✍️
+            - generic [ref=f2e287]: Sue Richards, Nazneen Aziz, Sherri Bale, David Bick, Soma Das, Julie Gastier-Foster, Wayne W. Grody, Madhuri Hegde et al.
+          - paragraph [ref=f2e288]: "Disclaimer: These ACMG Standards and Guidelines were developed primarily as an educational resource for clinical laboratory geneticists to help them provide quality clinical laboratory services. Adherence to these standards and guidelines is voluntary and does not necessarily assure a successful medical outcome. These Standards and Guidelines should not be considered inclusive of all proper procedures and tests or exclusive of other procedures and tests that are reasonably directed to obtaining the same results. In determining the propriety of any specific procedure or test, the clinical laboratory geneticist should apply his or her own professional judgment to the specific circumstances presented by the individual patient or specimen. Clinical laboratory geneticists are encouraged to document in the patient’s record the rationale for the use of a particular procedure or test, whether or not it is in conformance with these Standards and Guidelines. They also are advised to take notice of the date any particular guideline was adopted and to consider other relevant medical and scientific information that becomes available after that date. It also would be prudent to consider whether intellectual property interests may restrict the performance of certain tests and other procedures."
+        - generic [ref=f2e289]:
+          - generic [ref=f2e290]:
+            - button "⚡ Gen Summary" [ref=f2e291] [cursor=pointer]
+            - button "2:39:53" [ref=f2e292] [cursor=pointer]
+          - generic [ref=f2e295]:
+            - button "View Details & Reader →" [ref=f2e296] [cursor=pointer]:
+              - generic [ref=f2e297]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e298] [cursor=pointer]
+      - generic [ref=f2e301]:
+        - generic [ref=f2e302]:
+          - generic [ref=f2e303]:
+            - generic [ref=f2e304]:
+              - generic [ref=f2e305]: ✨ Summary & Full Ready
+              - generic [ref=f2e306]: PDF
+            - generic [ref=f2e307]: "2026"
+          - heading "Genome modeling and design across all domains of life with Evo 2" [level=3] [ref=f2e308] [cursor=pointer]
+          - paragraph [ref=f2e309]:
+            - generic [ref=f2e310]: ✍️
+            - generic [ref=f2e311]: Uploaded Researcher
+          - paragraph [ref=f2e312]: Genome modeling and design across all domains of life with Evo 2 Garyk Brixi∗,1,2,3, Matthew G. Durrant∗,1,2, Jerome Ku∗,1,2, Michael Poli∗,2,3,5, Greg Brockman∗∗,2,6,§, Daniel Chang∗∗,1,2,3, Gabriel A. Gonzalez∗∗,1,2, Samuel H. King∗∗,1,2,3, David B. Li∗∗,1,2,3, Aditi T. Merchant∗∗,1,2,3, Mohsen Naghipourfar∗∗,1,2,7, Eric Nguyen∗∗,2,3, Chiara Ricci-Tam∗∗,1,2, David W. Romero∗∗,2,4, Gwanggyu Sun∗∗,1,2, Ali Taghibakshi∗∗,2,4, Anton Vorontsov∗∗,2,4, Brandon Yang∗∗,2,6, Myra Deng8, Liv Gorton8, Nam Nguyen8, Nicholas K. Wang8, Etowah Adams9, Stephen A. Baccus3, Steven Dillmann3, Stefano Ermon3, Daniel Guo1,3, Rajesh Ilango1, Ken Janik4, Amy X. Lu7, Reshma Mehta6, Mohammad R.K. Mofrad7, Madelena Y. Ng3, Jaspreet Pannu3, Christopher Ré3, Jonathan C. Schmok1, John St. John4, Jeremy Sullivan1, Kevin Zhu7, Greg Zynda4, Daniel Balsam8,10, Patrick Collison1,10, Anthony B. Costa4,10, Tina Hernandez- Boussard3,10, Eric Ho8,10, Ming-Yu Liu4,10, Thomas McGrath8,10, Kimberly Powell4,10, Dave P. Burke‡,1,2,10, Hani Goodarzi‡,1,2,10,11, Patrick D. Hsu‡,†,1,2,7,10, Brian L. Hie‡,†,1,2,3,10 1Arc Institute; 2Core Contributor, Evo 2 Team; 3Stanford University; 4NVIDIA; 5Liquid AI; 6Independent Researche
+        - generic [ref=f2e313]:
+          - generic [ref=f2e314]:
+            - button "7:00" [ref=f2e315] [cursor=pointer]
+            - button "4:02:04" [ref=f2e318] [cursor=pointer]
+          - generic [ref=f2e321]:
+            - button "View Details & Reader →" [ref=f2e322] [cursor=pointer]:
+              - generic [ref=f2e323]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e324] [cursor=pointer]
+      - generic [ref=f2e327]:
+        - generic [ref=f2e328]:
+          - generic [ref=f2e329]:
+            - generic [ref=f2e330]:
+              - generic [ref=f2e331]: ✨ Summary & Full Ready
+              - generic [ref=f2e332]: PDF
+            - generic [ref=f2e333]: "2026"
+          - heading "Mmsum Reviewer Reply 4" [level=3] [ref=f2e334] [cursor=pointer]
+          - paragraph [ref=f2e335]:
+            - generic [ref=f2e336]: ✍️
+            - generic [ref=f2e337]: Uploaded Researcher
+          - paragraph [ref=f2e338]: "Response to Reviewers MMSum Revision Report (Round 4) Revision Report MMSum: A Multimodal Multilingual Summarization Model with Memory-Guided Preprocessing Submitted to SN Computer Science Mark Febiri, Degala Chenchupradeep, Ashu Abdul Department of Computer Science and Engineering, SRM University-AP, India Dear Editor-in-Chief, Associate Editor, and Reviewers, We sincerely thank the Editor-in-Chief, the Associate Editor, and all reviewers for their con- tinued feedback on our manuscript. In the previous round, Reviewers 1, 2, and 4 recommended acceptance, while Reviewers 5 and 7 noted the improvements in our efficiency reporting, evalu- ation scope, and memory-buffer description and identified a focused set of remaining technical and editorial items. We have addressed every remaining point in this fourth-round revision: we reconciled the pre-encoding pruning equations with our sequence-gathering implementation, computed modality-retention statistics across the entire 620-sample summarization test set, added an explicit fallback rule to Algorithm 1 when all memory entries exceed the stability threshold, conducted a controlled ablation isolating the memory buffer from the gating arc"
+        - generic [ref=f2e339]:
+          - generic [ref=f2e340]:
+            - button "4:13" [ref=f2e341] [cursor=pointer]
+            - button "45:49" [ref=f2e344] [cursor=pointer]
+          - generic [ref=f2e347]:
+            - button "View Details & Reader →" [ref=f2e348] [cursor=pointer]:
+              - generic [ref=f2e349]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e350] [cursor=pointer]
+      - generic [ref=f2e353]:
+        - generic [ref=f2e354]:
+          - generic [ref=f2e355]:
+            - generic [ref=f2e356]: ✨ Summary & Full Ready
+            - generic [ref=f2e358]: "2017"
+          - heading "Attention Is All You Need" [level=3] [ref=f2e359] [cursor=pointer]
+          - paragraph [ref=f2e360]:
+            - generic [ref=f2e361]: ✍️
+            - generic [ref=f2e362]: Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin
+          - paragraph [ref=f2e363]: The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train.
+        - generic [ref=f2e364]:
+          - generic [ref=f2e365]:
+            - button "Summary" [ref=f2e366] [cursor=pointer]
+            - button "0:33" [ref=f2e369] [cursor=pointer]
+          - generic [ref=f2e372]:
+            - button "View Details & Reader →" [ref=f2e373] [cursor=pointer]:
+              - generic [ref=f2e374]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e375] [cursor=pointer]
+      - generic [ref=f2e378]:
+        - generic [ref=f2e379]:
+          - generic [ref=f2e380]:
+            - generic [ref=f2e381]: Pending
+            - generic [ref=f2e383]: "2021"
+          - 'heading "LoRA: Low-Rank Adaptation of Large Language Models" [level=3] [ref=f2e384] [cursor=pointer]'
+          - paragraph [ref=f2e385]:
+            - generic [ref=f2e386]: ✍️
+            - generic [ref=f2e387]: Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, Weizhu Chen
+          - paragraph [ref=f2e388]: An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to specific tasks. As we pre-train larger models, full fine-tuning becomes increasingly infeasible. We propose Low-Rank Adaptation (LoRA), which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to fine-tuning of GPT-3 175B with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times.
+        - generic [ref=f2e389]:
+          - generic [ref=f2e390]:
+            - button "⚡ Gen Summary" [ref=f2e391] [cursor=pointer]
+            - button "📖 Read Full" [ref=f2e392] [cursor=pointer]
+          - generic [ref=f2e393]:
+            - button "View Details & Reader →" [ref=f2e394] [cursor=pointer]:
+              - generic [ref=f2e395]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e396] [cursor=pointer]
+      - generic [ref=f2e399]:
+        - generic [ref=f2e400]:
+          - generic [ref=f2e401]:
+            - generic [ref=f2e402]: Pending
+            - generic [ref=f2e404]: "2020"
+          - heading "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" [level=3] [ref=f2e405] [cursor=pointer]
+          - paragraph [ref=f2e406]:
+            - generic [ref=f2e407]: ✍️
+            - generic [ref=f2e408]: Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, Douwe Kiela
+          - paragraph [ref=f2e409]: Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to precisely access and manipulate knowledge is still limited. We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG)—models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever.
+        - generic [ref=f2e410]:
+          - generic [ref=f2e411]:
+            - button "⚡ Gen Summary" [ref=f2e412] [cursor=pointer]
+            - button "📖 Read Full" [ref=f2e413] [cursor=pointer]
+          - generic [ref=f2e414]:
+            - button "View Details & Reader →" [ref=f2e415] [cursor=pointer]:
+              - generic [ref=f2e416]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e417] [cursor=pointer]
+      - generic [ref=f2e420]:
+        - generic [ref=f2e421]:
+          - generic [ref=f2e422]:
+            - generic [ref=f2e423]: Pending
+            - generic [ref=f2e425]: "2023"
+          - 'heading "Direct Preference Optimization: Your Language Model is Secretly a Reward Model" [level=3] [ref=f2e426] [cursor=pointer]'
+          - paragraph [ref=f2e427]:
+            - generic [ref=f2e428]: ✍️
+            - generic [ref=f2e429]: Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, Chelsea Finn
+          - paragraph [ref=f2e430]: While large-scale language models can learn broad general knowledge, controlling their behavior via human feedback is crucial. Existing techniques use Reinforcement Learning from Human Feedback (RLHF), which fits a reward model to a dataset of human preferences and then optimizes a policy via RL algorithms like PPO. However, RLHF is complex and unstable. We propose Direct Preference Optimization (DPO), a mathematically principled algorithm that optimizes policy directly from preference data without training a separate reward model or sampling from the LM during fine-tuning.
+        - generic [ref=f2e431]:
+          - generic [ref=f2e432]:
+            - button "⚡ Gen Summary" [ref=f2e433] [cursor=pointer]
+            - button "📖 Read Full" [ref=f2e434] [cursor=pointer]
+          - generic [ref=f2e435]:
+            - button "View Details & Reader →" [ref=f2e436] [cursor=pointer]:
+              - generic [ref=f2e437]: View Details & Reader
+              - text: →
+            - button "Delete paper" [ref=f2e438] [cursor=pointer]

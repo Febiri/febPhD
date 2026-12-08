@@ -37,31 +37,22 @@
 <body class="bg-slate-50/60 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-rose-500 selection:text-white">
 
   <!-- Top Nav -->
-  <header class="border-b border-slate-200/80 bg-white/95 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center font-bold text-base group-hover:bg-rose-600 group-hover:text-white transition">
-            ⚖️
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-base tracking-tight text-slate-900">Reviewer #2 Simulator</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold border border-rose-200">Engine 04</span>
-            </div>
-            <p class="text-[11px] text-slate-500">Ruthless Pre-Submission Paper Stress-Testing</p>
-          </div>
-        </a>
-      </div>
+  <header class="border-b border-slate-200 bg-white sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0" title="PhD Corner">
+        <span class="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </span>
+        <span class="font-extrabold text-base tracking-tight text-slate-900 whitespace-nowrap group-hover:text-rose-600 transition">Reviewer #2</span>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="/" class="hover:text-rose-600 transition">🏠 Home Corner</a>
-        <a href="/conferences" class="hover:text-rose-600 transition">🌐 Conference Scout</a>
-        <a href="/app" class="hover:text-rose-600 transition">📖 Paper Reader</a>
-        <a href="/radar" class="hover:text-rose-600 transition">🔬 Novelty Radar</a>
-        <a href="/grants" class="hover:text-rose-600 transition">💰 Funding Radar</a>
-        <a href="/lab-connector" class="hover:text-rose-600 transition">🚀 Lab Connector</a>
-        <a href="/agent" class="hover:text-rose-600 transition font-semibold text-purple-700">🧠 Digital Twin</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 whitespace-nowrap">
+        <a href="/app" class="hover:text-rose-600 transition whitespace-nowrap">Reader</a>
+        <a href="/conferences" class="hover:text-rose-600 transition whitespace-nowrap">Conferences</a>
+        <a href="/radar" class="hover:text-rose-600 transition whitespace-nowrap">Radar</a>
+        <a href="/grants" class="hover:text-rose-600 transition whitespace-nowrap">Grants</a>
+        <a href="/lab-connector" class="hover:text-rose-600 transition whitespace-nowrap">Labs</a>
+        <a href="/agent" class="hover:text-rose-600 transition whitespace-nowrap">Digital Twin</a>
       </nav>
     </div>
   </header>
@@ -71,7 +62,7 @@
     <!-- Hero Header -->
     <div class="text-center max-w-3xl mx-auto mb-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 mb-4">
-        <span>⚡ Uncompromising Peer Review & Document Revision</span>
+        <span>Uncompromising Peer Review &amp; Document Revision</span>
         <span>•</span>
         <span>Copy-Paste Solutions</span>
       </div>
@@ -95,7 +86,7 @@
           onclick="switchInputMode('pdf')"
           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-rose-50 text-rose-700 border border-rose-200"
         >
-          <span>📄 Upload Manuscript PDF</span>
+          <span>Upload Manuscript PDF</span>
           <span class="px-2 py-0.5 rounded-full bg-rose-200/60 text-[10px] uppercase font-mono tracking-wider">Full Audit</span>
         </button>
         <button 
@@ -104,7 +95,7 @@
           onclick="switchInputMode('manual')"
           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100"
         >
-          <span>✍️ Paste Abstract Manually</span>
+          <span>Paste Abstract Manually</span>
         </button>
       </div>
 
@@ -126,8 +117,8 @@
             class="hidden" 
             onchange="handleFileSelect(this.files)"
           >
-          <div class="w-14 h-14 rounded-2xl bg-white border border-rose-200 shadow-sm flex items-center justify-center text-2xl group-hover:scale-110 transition">
-            📄
+          <div class="w-14 h-14 rounded-2xl bg-white border border-rose-200 shadow-sm flex items-center justify-center text-rose-500 group-hover:scale-110 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
           </div>
           <div>
             <h3 class="text-sm font-bold text-slate-800">
@@ -140,7 +131,7 @@
         <!-- Selected File Status Badge -->
         <div id="file-status-badge" class="hidden items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
           <div class="flex items-center gap-3">
-            <span class="text-xl">📑</span>
+            <span class="text-slate-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
             <div>
               <p id="file-name-label" class="text-xs font-bold text-slate-800">manuscript.pdf</p>
               <p id="file-size-label" class="text-[11px] text-slate-500">2.4 MB</p>
@@ -264,7 +255,7 @@
       <!-- Audited Document Banner (shows if PDF was analyzed) -->
       <div id="doc-meta-banner" class="hidden p-4 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
         <div class="flex items-center gap-3">
-          <span class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-lg">📄</span>
+          <span class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
           <div>
             <span class="text-[10px] font-mono uppercase text-slate-400 block">Audited Manuscript</span>
             <h4 id="meta-doc-title" class="text-sm font-bold text-white">paper.pdf</h4>
@@ -302,7 +293,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200/60 pb-4">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-mono font-bold mb-1">
-              ✨ COPY-PASTE SOLUTIONS
+              COPY-PASTE SOLUTIONS
             </div>
             <h3 class="text-lg font-bold text-slate-900">Immediate Manuscript Fixes</h3>
             <p class="text-xs text-slate-600">Click any copy button to directly paste these strengthened sections into your paper.</p>
@@ -316,14 +307,14 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                  <span>📝</span> Revised Abstract
+                  Revised Abstract
                 </span>
                 <button 
                   type="button" 
                   onclick="copyTextFromElement('sug-abstract', this)"
                   class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 transition flex items-center gap-1.5"
                 >
-                  <span>📋 Copy</span>
+                  <span>Copy</span>
                 </button>
               </div>
               <p id="sug-abstract" class="text-xs text-slate-700 leading-relaxed font-serif bg-slate-50/70 p-3.5 rounded-xl border border-slate-100"></p>
@@ -335,14 +326,14 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                  <span>💡</span> Strengthened Contributions
+                  Strengthened Contributions
                 </span>
                 <button 
                   type="button" 
                   onclick="copyTextFromElement('sug-contributions', this)"
                   class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 transition flex items-center gap-1.5"
                 >
-                  <span>📋 Copy</span>
+                  <span>Copy</span>
                 </button>
               </div>
               <div id="sug-contributions" class="space-y-2 text-xs text-slate-700 font-medium bg-slate-50/70 p-3.5 rounded-xl border border-slate-100"></div>
@@ -354,14 +345,14 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                  <span>🛡️</span> Methodology Defense Paragraph
+                  Methodology Defense Paragraph
                 </span>
                 <button 
                   type="button" 
                   onclick="copyTextFromElement('sug-defense', this)"
                   class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 transition flex items-center gap-1.5"
                 >
-                  <span>📋 Copy</span>
+                  <span>Copy</span>
                 </button>
               </div>
               <p id="sug-defense" class="text-xs text-slate-700 leading-relaxed font-serif bg-slate-50/70 p-3.5 rounded-xl border border-slate-100"></p>
@@ -373,14 +364,14 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                  <span>⚠️</span> Limitations (Disarm Reviewers)
+                  Limitations (Disarm Reviewers)
                 </span>
                 <button 
                   type="button" 
                   onclick="copyTextFromElement('sug-limitations', this)"
                   class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 transition flex items-center gap-1.5"
                 >
-                  <span>📋 Copy</span>
+                  <span>Copy</span>
                 </button>
               </div>
               <p id="sug-limitations" class="text-xs text-slate-700 leading-relaxed font-serif bg-slate-50/70 p-3.5 rounded-xl border border-slate-100"></p>
@@ -438,7 +429,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-mono font-bold mb-1 border border-emerald-200">
-              📥 COMPLETE EDITED MANUSCRIPT
+              COMPLETE EDITED MANUSCRIPT
             </div>
             <h3 class="text-lg font-bold text-slate-900">Full Revised Document Draft</h3>
             <p class="text-xs text-slate-500">The entire paper rewritten to incorporate all ablation defenses, baseline contexts, and contribution claims.</p>
@@ -449,14 +440,14 @@
               onclick="copyFullRevisedDraft(this)"
               class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5"
             >
-              <span>📋 Copy Manuscript</span>
+              <span>Copy Manuscript</span>
             </button>
             <button 
               type="button" 
               onclick="downloadRevisedManuscript()"
               class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5"
             >
-              <span>⬇️ Download (.md)</span>
+              <span>Download (.md)</span>
             </button>
           </div>
         </div>
@@ -469,7 +460,7 @@
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-purple-50 text-purple-800 text-[11px] font-mono font-bold mb-1 border border-purple-200">
-              💬 DYNAMIC AI DEFENSE
+              DYNAMIC AI DEFENSE
             </div>
             <h3 class="text-lg font-bold text-slate-900">Live Rebuttal Coach & Reviewer #2 Q&A</h3>
             <p class="text-xs text-slate-500">Test your defense arguments in real-time or ask the coach to generate publication-grade rebuttal paragraphs.</p>
@@ -482,16 +473,16 @@
         <!-- Quick Prompt Chips -->
         <div class="flex items-center gap-2 flex-wrap">
           <button onclick="sendQuickRebuttalPrompt('How should I rebut Reviewer #2\'s critique about missing contemporary SOTA baselines?')" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-700 transition">
-            🥊 Defend against baseline critique
+            Defend against baseline critique
           </button>
           <button onclick="sendQuickRebuttalPrompt('Draft an author response defending our ablation studies and component isolation.')" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-700 transition">
-            🔬 Defend ablation studies
+            Defend ablation studies
           </button>
           <button onclick="sendQuickRebuttalPrompt('Draft the formal, respectful opening statement of our conference rebuttal letter.')" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-700 transition">
-            ✉️ Draft formal rebuttal opening
+            Draft formal rebuttal opening
           </button>
           <button onclick="sendQuickRebuttalPrompt('What lightweight experiment can we run in 48 hours to decisively flip this score to an Accept?')" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-700 transition">
-            ⚡ 48-hour experiment to flip to Accept
+            48-hour experiment to flip to Accept
           </button>
         </div>
 
@@ -710,7 +701,7 @@
       weakContainer.innerHTML = (data.critical_weaknesses || []).map(w => `
         <div class="p-4 rounded-2xl bg-white border border-rose-200/90 shadow-xs">
           <div class="flex items-center justify-between mb-1.5">
-            <h4 class="font-bold text-sm text-rose-950">⚠️ ${w.area}</h4>
+            <h4 class="font-bold text-sm text-rose-950">${w.area}</h4>
             <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded ${w.severity === 'Critical' ? 'bg-rose-100 text-rose-800 border border-rose-300' : 'bg-amber-100 text-amber-800 border border-amber-300'}">${w.severity} Severity</span>
           </div>
           <p class="text-xs text-slate-700 leading-relaxed">${w.critique}</p>
@@ -730,7 +721,7 @@
       const actionContainer = document.getElementById('action-plan-list');
       actionContainer.innerHTML = (data.concrete_action_plan_to_accept || []).map(a => `
         <div class="flex items-center gap-2 p-2 rounded-lg bg-emerald-50/60 border border-emerald-100 text-slate-700">
-          <span class="text-emerald-600 font-bold">✔</span>
+          <span class="text-emerald-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span>
           <span>${a}</span>
         </div>
       `).join('');
@@ -749,7 +740,7 @@
       const text = document.getElementById(elemId).textContent;
       navigator.clipboard.writeText(text).then(() => {
         const originalText = btn.innerHTML;
-        btn.innerHTML = `<span>✅ Copied!</span>`;
+        btn.innerHTML = `<span>Copied!</span>`;
         btn.classList.add('bg-emerald-100', 'text-emerald-800');
         setTimeout(() => {
           btn.innerHTML = originalText;
@@ -762,7 +753,7 @@
       if (!latestRevisedDraft) return;
       navigator.clipboard.writeText(latestRevisedDraft).then(() => {
         const originalText = btn.innerHTML;
-        btn.innerHTML = `<span>✅ Copied Full Draft!</span>`;
+        btn.innerHTML = `<span>Copied Full Draft!</span>`;
         setTimeout(() => {
           btn.innerHTML = originalText;
         }, 2000);

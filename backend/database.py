@@ -10,13 +10,23 @@ from sqlalchemy import create_engine, Column, Integer, String, Text, DateTime, B
 from sqlalchemy.orm import declarative_base, sessionmaker, Session, deferred
 
 try:
-    from backend.config import DATABASE_URL
+    from backend.config import DATABASE_URL, IS_SERVERLESS, BASE_DIR, IS_PERSISTENT, STORAGE_MODE
 except ImportError:
-    from config import DATABASE_URL
+    from config import DATABASE_URL, IS_SERVERLESS, BASE_DIR, IS_PERSISTENT, STORAGE_MODE
 
 import logging
 
 logger = logging.getLogger("database")
+
+# Runtime storage truth, refined once the engine is actually created. Exposed
+# via the API so the UI can warn users when papers will not survive a restart.
+STORAGE_INFO = {
+    "mode": STORAGE_MODE,
+    "durable": bool(IS_PERSISTENT),
+    "path": None,
+    "reason": "",
+}
+
 
 def _create_safe_engine(url: str):
     import os
@@ -30,8 +40,6 @@ def _create_safe_engine(url: str):
         if clean.startswith("postgres://"):
             clean = "postgresql://" + clean[len("postgres://"):]
         return clean
-
-    norm_url = _normalize_db_url(url)
 
     def _is_engine_writable(eng) -> bool:
         if eng.url.drivername.startswith("sqlite"):
@@ -68,74 +76,120 @@ def _create_safe_engine(url: str):
             finally:
                 cursor.close()
 
-    # Attempt 1: Configured database URL (Supabase PostgreSQL or SQLite)
-    if norm_url.startswith("postgresql"):
+    def _is_temp_path(path: str) -> bool:
+        """True when a SQLite file lives under a throwaway temp directory."""
         try:
-            eng = create_engine(
-                norm_url,
-                pool_pre_ping=True,
-                pool_recycle=300,
-                pool_size=10,
-                max_overflow=20
-            )
-            if _is_engine_writable(eng):
-                logger.info(f"Successfully verified writable PostgreSQL/Supabase database at {eng.url.host}")
-                return eng
-        except Exception as e:
-            logger.warning(f"PostgreSQL connection failed: {e}. Trying pg8000 dialect...")
+            rp = str(Path(path).resolve()).lower()
+        except Exception:
+            return False
+        roots = []
+        try:
+            roots.append(str(Path(tempfile.gettempdir()).resolve()).lower())
+        except Exception:
+            pass
+        try:
+            roots.append(str(Path("/tmp").resolve()).lower())
+        except Exception:
+            pass
+        return any(rp.startswith(root) for root in roots if root)
+
+    norm_url = _normalize_db_url(url)
+
+    # Attempt 1: PostgreSQL / Supabase (the only durable option on serverless).
+    if norm_url.startswith(("postgres://", "postgresql://")):
+        candidates = [norm_url]
+        if norm_url.startswith("postgresql://"):
+            candidates.append(norm_url.replace("postgresql://", "postgresql+pg8000://", 1))
+        elif "postgresql+psycopg2://" in norm_url:
+            candidates.append(norm_url.replace("postgresql+psycopg2://", "postgresql+pg8000://", 1))
+        for cand in candidates:
             try:
-                pg8000_url = norm_url.replace("postgresql://", "postgresql+pg8000://").replace("+psycopg2", "+pg8000")
-                eng = create_engine(pg8000_url, pool_pre_ping=True, pool_recycle=300)
+                eng = create_engine(
+                    cand,
+                    pool_pre_ping=True,
+                    pool_recycle=300,
+                    pool_size=10,
+                    max_overflow=20,
+                )
                 if _is_engine_writable(eng):
-                    logger.info(f"Successfully connected via pg8000 driver to {eng.url.host}")
+                    STORAGE_INFO.update(
+                        mode="postgres",
+                        durable=True,
+                        path=eng.url.host,
+                        reason="Persistent PostgreSQL / Supabase database",
+                    )
+                    logger.info(f"Using durable PostgreSQL database at {eng.url.host}")
                     return eng
-            except Exception as e2:
-                logger.warning(f"pg8000 fallback also failed: {e2}")
-    else:
+            except Exception as e:
+                logger.warning(f"PostgreSQL candidate failed: {e}")
+        logger.error(
+            "Configured cloud database is unreachable. Refusing to silently "
+            "pretend writes are durable — falling back to local ephemeral storage."
+        )
+
+    # Attempt 2: Configured SQLite (canonical local file or configured path).
+    if norm_url.startswith("sqlite") and ":memory:" not in norm_url:
         try:
             eng = create_engine(
                 norm_url,
-                connect_args={"check_same_thread": False, "timeout": 30.0} if norm_url.startswith("sqlite") else {}
+                connect_args={"check_same_thread": False, "timeout": 30.0},
             )
-            if norm_url.startswith("sqlite") and ":memory:" not in norm_url:
-                _configure_sqlite_pragmas(eng)
+            _configure_sqlite_pragmas(eng)
             if _is_engine_writable(eng):
+                db_path = eng.url.database
+                durable = bool(db_path) and bool(IS_PERSISTENT) and not IS_SERVERLESS and not _is_temp_path(db_path)
+                STORAGE_INFO.update(
+                    mode="local-sqlite" if durable else "ephemeral-sqlite",
+                    durable=durable,
+                    path=str(db_path),
+                    reason="Persistent local SQLite file" if durable else "Ephemeral SQLite — lost on restart",
+                )
+                logger.info(f"Using SQLite database at {db_path} (durable={durable})")
                 return eng
         except Exception as e:
             logger.warning(f"Failed to initialize database at {norm_url}: {e}")
 
-    # Attempt 2: Writable system temp file database
+    # Attempt 3: Process-unique writable temp DB. We NEVER reuse a stale shared
+    # temp file (that caused split-brain data loss); each process gets its own.
     try:
         tmp_dir = Path("/tmp") if (os.name != "nt" or Path("/tmp").exists()) else Path(tempfile.gettempdir())
-        tmp_db_file = tmp_dir / "zotero_audio.db"
-        if not tmp_db_file.exists():
-            base_db = _ROOT / "zotero_audio.db"
-            if base_db.exists():
-                try:
-                    import shutil
-                    shutil.copyfile(base_db, tmp_db_file)
-                    try:
-                        os.chmod(tmp_db_file, 0o666)
-                    except Exception:
-                        pass
-                except Exception:
-                    pass
+        fd, tmp_name = tempfile.mkstemp(prefix="zotero_audio_", suffix=".db", dir=str(tmp_dir))
+        os.close(fd)
+        tmp_db_file = Path(tmp_name)
+        base_db = BASE_DIR / "zotero_audio.db"
+        if base_db.exists():
+            try:
+                import shutil
+                shutil.copyfile(base_db, tmp_db_file)
+            except Exception:
+                pass
         tmp_url = f"sqlite:///{tmp_db_file.as_posix()}"
         eng = create_engine(tmp_url, connect_args={"check_same_thread": False, "timeout": 30.0})
         _configure_sqlite_pragmas(eng)
         if _is_engine_writable(eng):
-            logger.info(f"Using verified writable temporary SQLite database at {tmp_url}")
+            STORAGE_INFO.update(
+                mode="ephemeral-sqlite",
+                durable=False,
+                path=str(tmp_db_file),
+                reason="Temporary fallback database — lost on restart",
+            )
+            logger.warning(
+                f"Using EPHEMERAL temporary SQLite database at {tmp_url}. "
+                "Synced papers will NOT survive a restart."
+            )
             return eng
     except Exception as e:
         logger.warning(f"Temporary database fallback failed: {e}")
 
-    # Attempt 3: In-memory SQLite with StaticPool (only if disk is truly unavailable)
-    logger.warning("Falling back to in-memory SQLite database with StaticPool.")
+    # Attempt 4: Last-resort in-memory (never durable).
+    logger.error("Falling back to IN-MEMORY SQLite. All data is lost when the process exits.")
+    STORAGE_INFO.update(mode="memory", durable=False, path=":memory:", reason="In-memory database — lost on restart")
     return create_engine(
         "sqlite:///:memory:",
         connect_args={"check_same_thread": False, "timeout": 30.0},
-        poolclass=StaticPool
+        poolclass=StaticPool,
     )
+
 
 engine = _create_safe_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

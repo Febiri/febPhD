@@ -1,0 +1,72 @@
+- generic [active] [ref=f32e1]:
+  - banner [ref=f32e2]:
+    - generic [ref=f32e3]:
+      - link "Conference Scout" [ref=f32e4] [cursor=pointer]:
+        - /url: /
+      - button "Watchlist 0" [ref=f32e10] [cursor=pointer]:
+        - generic [ref=f32e13]: Watchlist
+        - generic [ref=f32e14]: "0"
+  - main [ref=f32e15]:
+    - generic [ref=f32e16]:
+      - generic [ref=f32e17]: Doctoral Research Venue Finder • CORE A*, IEEE, ACM & WikiCFP
+      - heading "Scout Conferences, Doctoral Consortiums & CFPs" [level=1] [ref=f32e20]
+      - paragraph [ref=f32e21]: Scan all over academic registries and research networks to discover upcoming conferences, submission deadlines, thesis mentorship tracks, and student travel grants.
+      - generic [ref=f32e22]:
+        - generic [ref=f32e23]:
+          - textbox "Type your PhD research area (e.g. African NLP, Computer Vision, Health AI)..." [ref=f32e24]
+          - button "Scout" [ref=f32e25] [cursor=pointer]
+        - generic [ref=f32e29]:
+          - generic [ref=f32e30]: "Quick Topics:"
+          - button "🇬🇭 African NLP" [ref=f32e31] [cursor=pointer]
+          - button "🤖 Deep Learning" [ref=f32e32] [cursor=pointer]
+          - button "🏥 Medical AI" [ref=f32e33] [cursor=pointer]
+          - button "⚡ Microgrids" [ref=f32e34] [cursor=pointer]
+          - button "🔒 Cybersecurity" [ref=f32e35] [cursor=pointer]
+          - button "🌐 HCI" [ref=f32e36] [cursor=pointer]
+          - button "🎓 PhD Tracks" [ref=f32e37] [cursor=pointer]
+    - generic [ref=f32e38]:
+      - generic [ref=f32e39]:
+        - generic [ref=f32e40] [cursor=pointer]:
+          - checkbox "🟢 Only Active / Future Deadlines" [checked] [ref=f32e41]
+          - generic [ref=f32e42]: 🟢 Only Active / Future Deadlines
+        - generic [ref=f32e43] [cursor=pointer]:
+          - checkbox "🎓 Doctoral Consortiums" [ref=f32e44]
+          - generic [ref=f32e45]: 🎓 Doctoral Consortiums
+        - generic [ref=f32e46] [cursor=pointer]:
+          - checkbox "✈️ Student Travel Grants" [ref=f32e47]
+          - generic [ref=f32e48]: ✈️ Student Travel Grants
+      - generic [ref=f32e49]:
+        - generic [ref=f32e50]:
+          - generic [ref=f32e51]: "Region:"
+          - combobox [ref=f32e52]:
+            - option "All Regions" [selected]
+            - option "Africa"
+            - option "North America"
+            - option "Europe"
+            - option "Asia"
+        - generic [ref=f32e53]:
+          - generic [ref=f32e54]: "Cycle:"
+          - combobox [ref=f32e55]:
+            - option "All Upcoming" [selected]
+            - option "2027 Cycle"
+            - option "2026 Cycle"
+        - button "Reset" [ref=f32e56] [cursor=pointer]
+    - generic [ref=f32e57]:
+      - generic [ref=f32e58]:
+        - heading "Featured Academic Conferences" [level=3] [ref=f32e59]
+        - paragraph [ref=f32e60]: Showing curated international and regional conferences with active Call for Papers.
+      - generic [ref=f32e61]: Loading...
+  - contentinfo [ref=f32e63]:
+    - generic [ref=f32e64]:
+      - generic [ref=f32e65]:
+        - generic [ref=f32e66]: My PhD Corner
+        - generic [ref=f32e67]: — Conference & Event Scout
+      - generic [ref=f32e68]:
+        - link "PhD Corner Home" [ref=f32e69] [cursor=pointer]:
+          - /url: /
+        - link "Paper Reader Studio" [ref=f32e70] [cursor=pointer]:
+          - /url: /app
+        - link "GitHub" [ref=f32e71] [cursor=pointer]:
+          - /url: https://github.com
+        - link "Gemini API" [ref=f32e72] [cursor=pointer]:
+          - /url: https://aistudio.google.com

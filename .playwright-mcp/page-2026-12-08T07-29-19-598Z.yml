@@ -1,0 +1,262 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "My PhD Corner" [ref=f1e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f1e10]:
+        - link "Conferences" [ref=f1e11] [cursor=pointer]:
+          - /url: /conferences
+        - link "Audio Reader" [ref=f1e15] [cursor=pointer]:
+          - /url: /app
+        - link "Digital Twin" [ref=f1e16] [cursor=pointer]:
+          - /url: /agent
+        - link "Novelty Radar" [ref=f1e20] [cursor=pointer]:
+          - /url: /radar
+        - link "Reviewer" [ref=f1e21] [cursor=pointer]:
+          - /url: /reviewer
+      - link "Open Library & Audio" [ref=f1e23] [cursor=pointer]:
+        - /url: /app
+  - main [ref=f1e27]:
+    - generic [ref=f1e28]:
+      - generic [ref=f1e29]: PhD Research Command Center
+      - heading "Make Your PhD Journey Easy, Simple & Smooth." [level=1] [ref=f1e32]
+      - paragraph [ref=f1e33]: Your dedicated doctoral workstation. Ingest and listen to dense scientific literature with natural West African voices, or scout upcoming conferences, doctoral consortiums, call-for-papers, and student travel grants tailored to your thesis research.
+      - generic [ref=f1e34]:
+        - generic [ref=f1e35]:
+          - generic [ref=f1e36]: Speaking Voice
+          - generic [ref=f1e37]: Abeo & Ezinne
+          - text: West African Cadence
+        - generic [ref=f1e41]:
+          - generic [ref=f1e42]: Academic Audio
+          - text: 100% Verbatim & Briefing Math & Symbol Phonetics
+        - generic [ref=f1e43]:
+          - generic [ref=f1e44]: Event Scout
+          - text: CFPs & Doctoral Tracks CORE A* & Travel Grants
+        - generic [ref=f1e45]:
+          - generic [ref=f1e46]: Platform Cost
+          - text: $0.00 (Zero API Fees) Community & Open Free
+    - generic [ref=f1e47]:
+      - generic [ref=f1e48]:
+        - text: Complete PhD Workstation
+        - heading "The 6 Specialized Doctoral Engines" [level=2] [ref=f1e49]
+        - paragraph [ref=f1e50]: Six purpose-built standalone modules designed to accelerate your Computer Science & Engineering PhD from literature review and novel idea validation to top-tier publications, fully-funded travel, and industry research offers.
+      - generic [ref=f1e51]:
+        - link "Engine 01 Open Workspace (/app) Paper Reader & Audio Mentor Turn dense PDFs and Zotero papers into crystal-clear spoken audio. Listen in 100% Verbatim mode or distilled into 4-part structured briefings using natural Ghanaian & West African neural voices with real-time text synchronization. Attention Is All You Need (Vaswani et al.) Abeo Voice \"We propose the Transformer, an architecture relying entirely on attention...\" 100% Verbatim 100% Verbatim narration 4-part thesis briefings Ghanaian Abeo & Ezinne Diagram & figure viewer Launch Paper Reader Studio" [ref=f1e52] [cursor=pointer]:
+          - /url: /app
+          - generic [ref=f1e54]:
+            - generic [ref=f1e55]:
+              - generic [ref=f1e61]:
+                - generic [ref=f1e62]:
+                  - generic [ref=f1e63]: Engine 01
+                  - generic [ref=f1e64]: Open Workspace (/app)
+                - heading "Paper Reader & Audio Mentor" [level=3] [ref=f1e65]
+              - paragraph [ref=f1e69]:
+                - text: Turn dense PDFs and Zotero papers into crystal-clear spoken audio. Listen in
+                - strong [ref=f1e70]: 100% Verbatim
+                - text: mode or distilled into
+                - strong [ref=f1e71]: 4-part structured briefings
+                - text: using natural Ghanaian & West African neural voices with real-time text synchronization.
+              - generic [ref=f1e72]:
+                - generic [ref=f1e73]:
+                  - generic [ref=f1e74]: Attention Is All You Need (Vaswani et al.)
+                  - generic [ref=f1e77]: Abeo Voice
+                - generic [ref=f1e80]:
+                  - generic [ref=f1e86]: "\"We propose the Transformer, an architecture relying entirely on attention...\""
+                  - generic [ref=f1e87]: 100% Verbatim
+              - generic [ref=f1e88]:
+                - generic [ref=f1e89]: 100% Verbatim narration
+                - generic [ref=f1e93]: 4-part thesis briefings
+                - generic [ref=f1e97]: Ghanaian Abeo & Ezinne
+                - generic [ref=f1e101]: Diagram & figure viewer
+            - generic [ref=f1e105]: Launch Paper Reader Studio
+        - 'link "Engine 02 Open Page (/conferences) Conference & Event Scout Dedicated doctoral venue engine. Scout academic conferences, doctoral consortiums, symposia, and call-for-papers matching your research topic across CORE rankings, IEEE, ACM, WikiCFP, and research networks with live submission countdowns. Scouted Flagship Venues: Live Registry NeurIPS 2027 (San Diego & Virtual) Open CFP PhD Track Deep Learning Indaba 2027 (Kigali, Rwanda) 100% Student Grants IndabaX Ghana 2027 (Accra & Kumasi) Local Postgraduate Track Doctoral Consortiums Student travel grants CORE A* & Flagship Deadline countdown clocks Launch Conference & Event Scout" [ref=f1e110] [cursor=pointer]':
+          - /url: /conferences
+          - generic [ref=f1e112]:
+            - generic [ref=f1e113]:
+              - generic [ref=f1e119]:
+                - generic [ref=f1e120]:
+                  - generic [ref=f1e121]: Engine 02
+                  - generic [ref=f1e122]: Open Page (/conferences)
+                - heading "Conference & Event Scout" [level=3] [ref=f1e123]
+              - paragraph [ref=f1e127]:
+                - text: Dedicated doctoral venue engine. Scout
+                - strong [ref=f1e128]: academic conferences, doctoral consortiums, symposia, and call-for-papers
+                - text: matching your research topic across CORE rankings, IEEE, ACM, WikiCFP, and research networks with live submission countdowns.
+              - generic [ref=f1e129]:
+                - generic [ref=f1e130]:
+                  - generic [ref=f1e131]: "Scouted Flagship Venues:"
+                  - generic [ref=f1e132]: Live Registry
+                - generic [ref=f1e133]:
+                  - generic [ref=f1e134]:
+                    - generic [ref=f1e135]:
+                      - strong [ref=f1e137]: NeurIPS 2027
+                      - generic [ref=f1e138]: (San Diego & Virtual)
+                    - generic [ref=f1e139]: Open CFP PhD Track
+                  - generic [ref=f1e144]:
+                    - generic [ref=f1e145]:
+                      - strong [ref=f1e147]: Deep Learning Indaba 2027
+                      - generic [ref=f1e148]: (Kigali, Rwanda)
+                    - generic [ref=f1e149]: 100% Student Grants
+                  - generic [ref=f1e152]:
+                    - generic [ref=f1e153]:
+                      - strong [ref=f1e155]: IndabaX Ghana 2027
+                      - generic [ref=f1e156]: (Accra & Kumasi)
+                    - generic [ref=f1e157]: Local Postgraduate Track
+              - generic [ref=f1e160]:
+                - generic [ref=f1e161]: Doctoral Consortiums
+                - generic [ref=f1e165]: Student travel grants
+                - generic [ref=f1e169]: CORE A* & Flagship
+                - generic [ref=f1e173]: Deadline countdown clocks
+            - generic [ref=f1e177]: Launch Conference & Event Scout
+        - link "Engine 03 Idea Validator Research Gap & Novelty Radar Never waste months on solved problems. Cross-check your thesis ideas against arXiv and state-of-the-art benchmarks to verify novelty scores, competitor baselines, and unsolved research gaps. Novelty Score Index Competitor limitations Unsolved benchmark gaps 6-Month experiment plan Launch Novelty Radar" [ref=f1e182] [cursor=pointer]:
+          - /url: /radar
+          - generic [ref=f1e184]:
+            - generic [ref=f1e185]:
+              - generic [ref=f1e191]:
+                - generic [ref=f1e192]:
+                  - generic [ref=f1e193]: Engine 03
+                  - generic [ref=f1e194]: Idea Validator
+                - heading "Research Gap & Novelty Radar" [level=3] [ref=f1e195]
+              - paragraph [ref=f1e199]:
+                - text: Never waste months on solved problems. Cross-check your thesis ideas against arXiv and state-of-the-art benchmarks to verify
+                - strong [ref=f1e200]: novelty scores, competitor baselines, and unsolved research gaps
+                - text: .
+              - generic [ref=f1e201]:
+                - generic [ref=f1e202]: Novelty Score Index
+                - generic [ref=f1e206]: Competitor limitations
+                - generic [ref=f1e210]: Unsolved benchmark gaps
+                - generic [ref=f1e214]: 6-Month experiment plan
+            - generic [ref=f1e218]: Launch Novelty Radar
+        - 'link "Engine 04 Stress Tester Reviewer #2 Simulator Eliminate fatal flaws before submission. Stress-test your draft papers against an unapologetic, rigorous Tier-1 senior reviewer to audit methodology gaps, missing ablations, and rebuttal defenses. 1-10 Acceptance verdict Critical weakness audit Tough author Q&A Diplomatic rebuttal builder Simulate Reviewer #2" [ref=f1e223] [cursor=pointer]':
+          - /url: /reviewer
+          - generic [ref=f1e225]:
+            - generic [ref=f1e226]:
+              - generic [ref=f1e232]:
+                - generic [ref=f1e233]:
+                  - generic [ref=f1e234]: Engine 04
+                  - generic [ref=f1e235]: Stress Tester
+                - 'heading "Reviewer #2 Simulator" [level=3] [ref=f1e236]'
+              - paragraph [ref=f1e240]:
+                - text: Eliminate fatal flaws before submission. Stress-test your draft papers against an unapologetic, rigorous Tier-1 senior reviewer to audit
+                - strong [ref=f1e241]: methodology gaps, missing ablations, and rebuttal defenses
+                - text: .
+              - generic [ref=f1e242]:
+                - generic [ref=f1e243]: 1-10 Acceptance verdict
+                - generic [ref=f1e247]: Critical weakness audit
+                - generic [ref=f1e251]: Tough author Q&A
+                - generic [ref=f1e255]: Diplomatic rebuttal builder
+            - generic [ref=f1e259]: "Simulate Reviewer #2"
+        - link "Engine 05 $0 Travel Fellowship & Funding Radar Never pay for international conference travel from your own pocket. Unlock Google, Meta, and Microsoft PhD Fellowships ($35k-$50k+) and student travel grants covering full flights, lodging, and visas. Google/Meta/NVIDIA Fellowships $1,500-$3,000 Flight grants African diaspora & diversity Direct application links Explore Fellowships & Grants" [ref=f1e264] [cursor=pointer]:
+          - /url: /grants
+          - generic [ref=f1e266]:
+            - generic [ref=f1e267]:
+              - generic [ref=f1e273]:
+                - generic [ref=f1e274]:
+                  - generic [ref=f1e275]: Engine 05
+                  - generic [ref=f1e276]: $0 Travel
+                - heading "Fellowship & Funding Radar" [level=3] [ref=f1e277]
+              - paragraph [ref=f1e281]:
+                - text: Never pay for international conference travel from your own pocket. Unlock
+                - strong [ref=f1e282]: Google, Meta, and Microsoft PhD Fellowships ($35k-$50k+)
+                - text: and student travel grants covering full flights, lodging, and visas.
+              - generic [ref=f1e283]:
+                - generic [ref=f1e284]: Google/Meta/NVIDIA Fellowships
+                - generic [ref=f1e288]: $1,500-$3,000 Flight grants
+                - generic [ref=f1e292]: African diaspora & diversity
+                - generic [ref=f1e296]: Direct application links
+            - generic [ref=f1e300]: Explore Fellowships & Grants
+        - link "Engine 06 Career Accelerator Tech Summit & Lab Connector Bridge your doctoral research with world-class industry impact. Connect with Google DeepMind, Meta FAIR, and Microsoft Research internships, and attend global summits like Google I/O and AWS re:Invent. DeepMind, FAIR, MSR Internships Google I/O & AWS re:Invent Compensation & GPU access Application cycle alerts Connect with Industry Labs" [ref=f1e305] [cursor=pointer]:
+          - /url: /lab-connector
+          - generic [ref=f1e307]:
+            - generic [ref=f1e308]:
+              - generic [ref=f1e314]:
+                - generic [ref=f1e315]:
+                  - generic [ref=f1e316]: Engine 06
+                  - generic [ref=f1e317]: Career Accelerator
+                - heading "Tech Summit & Lab Connector" [level=3] [ref=f1e318]
+              - paragraph [ref=f1e322]:
+                - text: Bridge your doctoral research with world-class industry impact. Connect with
+                - strong [ref=f1e323]: Google DeepMind, Meta FAIR, and Microsoft Research internships
+                - text: ", and attend global summits like Google I/O and AWS re:Invent."
+              - generic [ref=f1e324]:
+                - generic [ref=f1e325]: DeepMind, FAIR, MSR Internships
+                - generic [ref=f1e329]: Google I/O & AWS re:Invent
+                - generic [ref=f1e333]: Compensation & GPU access
+                - generic [ref=f1e337]: Application cycle alerts
+            - generic [ref=f1e341]: Connect with Industry Labs
+        - link "Engine 07 Autonomous Executive Twin febmac.vercel.app PhD Digital Twin & Executive Co-Pilot (Mark Febiri AI) Your personal AI alter ego operating in higher perfection. Ingests your entire portfolio (CTO at DevSpace Systems, Neuro-Symbolic RAG, ClawBio Multi-Omics). Autonomously writes and formats full grant and fellowship applications on your behalf, drafts cold outreach pitches to lab directors, and proactively guides your weekly doctoral roadmap. Applies on your behalf Synced with portfolio Proactive advisory radar Interactive Twin Chat Enter Digital Twin & Co-Pilot Studio (/agent)" [ref=f1e346] [cursor=pointer]:
+          - /url: /agent
+          - generic [ref=f1e348]:
+            - generic [ref=f1e349]:
+              - generic [ref=f1e356]:
+                - generic [ref=f1e357]:
+                  - generic [ref=f1e358]: Engine 07
+                  - generic [ref=f1e359]: Autonomous Executive Twin
+                  - generic [ref=f1e360]: febmac.vercel.app
+                - heading "PhD Digital Twin & Executive Co-Pilot (Mark Febiri AI)" [level=3] [ref=f1e361]
+              - paragraph [ref=f1e365]:
+                - text: Your personal AI alter ego operating in
+                - strong [ref=f1e366]: higher perfection
+                - text: . Ingests your entire portfolio (CTO at DevSpace Systems, Neuro-Symbolic RAG, ClawBio Multi-Omics).
+                - strong [ref=f1e367]: Autonomously writes and formats full grant and fellowship applications on your behalf
+                - text: ", drafts cold outreach pitches to lab directors, and proactively guides your weekly doctoral roadmap."
+              - generic [ref=f1e368]:
+                - generic [ref=f1e369]: Applies on your behalf
+                - generic [ref=f1e373]: Synced with portfolio
+                - generic [ref=f1e377]: Proactive advisory radar
+                - generic [ref=f1e381]: Interactive Twin Chat
+            - generic [ref=f1e385]: Enter Digital Twin & Co-Pilot Studio (/agent)
+    - generic [ref=f1e390]:
+      - generic [ref=f1e391]:
+        - text: PhD Research Workflow
+        - heading "From Literature Review to Publication" [level=2] [ref=f1e392]
+      - generic [ref=f1e393]:
+        - generic [ref=f1e394]:
+          - generic [ref=f1e395]:
+            - generic [ref=f1e396]: "01"
+            - heading "Scout Venues & Deadlines" [level=4] [ref=f1e397]
+            - paragraph [ref=f1e398]: Find top-tier conferences (CORE A*, IEEE, ACM) and African symposia matching your thesis topic with submission countdowns.
+          - generic [ref=f1e399]: Never miss an abstract deadline
+        - generic [ref=f1e400]:
+          - generic [ref=f1e401]:
+            - generic [ref=f1e402]: "02"
+            - heading "Sync Related Work" [level=4] [ref=f1e403]
+            - paragraph [ref=f1e404]: Connect your Zotero reference library or drag-and-drop downloaded conference PDFs for instant text and diagram parsing.
+          - generic [ref=f1e405]: Automatic figure extraction
+        - generic [ref=f1e406]:
+          - generic [ref=f1e407]:
+            - generic [ref=f1e408]: "03"
+            - heading "Listen With African Voices" [level=4] [ref=f1e409]
+            - paragraph [ref=f1e410]: Absorb papers verbatim or in 4-part senior briefings with Ghanaian Abeo & Ezinne neural voices during walks, drives, or lab sessions.
+          - generic [ref=f1e411]: Phonetic math & formulas
+        - generic [ref=f1e412]:
+          - generic [ref=f1e413]:
+            - generic [ref=f1e414]: "04"
+            - heading "Doctoral Mentorship" [level=4] [ref=f1e415]
+            - paragraph [ref=f1e416]: Target Doctoral Consortiums to receive 1-on-1 thesis reviews from distinguished faculty and apply for student travel grants.
+          - generic [ref=f1e417]: Travel funding & networking
+    - generic [ref=f1e419]:
+      - generic [ref=f1e420]:
+        - heading "Native African Spoken Accents Built-In" [level=3] [ref=f1e424]
+        - paragraph [ref=f1e425]: "Calibrated for scientific terminology and natural cadence so you can retain dense literature effortlessly:"
+        - generic [ref=f1e426]:
+          - generic [ref=f1e427]: Abeo (West Africa / Ghana - Male)
+          - generic [ref=f1e430]: Ezinne (West Africa / Ghana - Female)
+          - generic [ref=f1e433]: Chilemba (East Africa)
+          - generic [ref=f1e436]: Luke (South Africa)
+      - link "Try Voices in Audio Studio →" [ref=f1e439] [cursor=pointer]:
+        - /url: /app
+  - contentinfo [ref=f1e440]:
+    - generic [ref=f1e441]:
+      - generic [ref=f1e442]:
+        - generic [ref=f1e443]: My PhD Corner
+        - generic [ref=f1e444]: — Free Open Academic Command Center
+      - generic [ref=f1e445]:
+        - link "Conference Scout (/conferences)" [ref=f1e446] [cursor=pointer]:
+          - /url: /conferences
+        - link "Paper Reader Workspace (/app)" [ref=f1e447] [cursor=pointer]:
+          - /url: /app
+        - link "GitHub" [ref=f1e448] [cursor=pointer]:
+          - /url: https://github.com
+        - link "Gemini API" [ref=f1e449] [cursor=pointer]:
+          - /url: https://aistudio.google.com

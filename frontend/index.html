@@ -228,6 +228,14 @@
       border-color: rgba(16, 185, 129, 0.35);
       box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.1);
     }
+
+    /* Overflow menu: hide the default <details> marker */
+    .menu-summary {
+      list-style: none;
+    }
+    .menu-summary::-webkit-details-marker {
+      display: none;
+    }
   </style>
 </head>
 <body class="bg-dark-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white relative overflow-x-hidden">
@@ -236,101 +244,96 @@
   <div class="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-64 bg-gradient-to-b from-brand-500/10 via-scholar-500/5 to-transparent blur-3xl -z-10"></div>
 
   <!-- ================= TOP NAVIGATION BAR ================= -->
-  <header class="border-b border-dark-800/80 bg-dark-900/90 backdrop-blur-xl sticky top-0 z-40">
+  <header class="border-b border-dark-800 bg-dark-900 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      
-      <!-- Back to Home Page & Brand Logo -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <a href="/" class="px-2.5 py-1.5 rounded-xl bg-dark-850 hover:bg-dark-800 text-slate-300 hover:text-white border border-dark-700/80 transition flex items-center gap-1.5 text-xs font-semibold" title="Return to PhD Corner">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-          <span class="hidden sm:inline">PhD Corner</span>
+
+      <!-- Brand + primary navigation -->
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/" class="flex items-center gap-2.5 shrink-0 group" title="Return to PhD Corner">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 via-emerald-500 to-teal-400 p-0.5 shadow-lg shadow-brand-500/20 flex items-center justify-center">
+            <span class="w-full h-full bg-dark-950 rounded-[10px] flex items-center justify-center">
+              <svg class="w-5 h-5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
+              </svg>
+            </span>
+          </span>
+          <span class="font-bold text-base tracking-tight text-white whitespace-nowrap group-hover:text-brand-300 transition">Zotero Audio Mentor</span>
         </a>
-        <a href="/conferences" class="px-2.5 py-1.5 rounded-xl bg-dark-850 hover:bg-dark-800 text-indigo-300 hover:text-white border border-dark-700/80 transition flex items-center gap-1.5 text-xs font-semibold" title="Open Conference & Event Scout">
-          <span>🌐</span>
-          <span class="hidden md:inline">Event Scout</span>
-        </a>
-        <a href="/agent" class="px-2.5 py-1.5 rounded-xl bg-dark-850 hover:bg-dark-800 text-purple-300 hover:text-white border border-dark-700/80 transition flex items-center gap-1.5 text-xs font-semibold" title="PhD Digital Twin & Co-Pilot">
-          <span>🧠</span>
-          <span class="hidden md:inline">Digital Twin</span>
-        </a>
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-emerald-500 to-teal-400 p-0.5 shadow-lg shadow-brand-500/20 flex items-center justify-center">
-          <div class="w-full h-full bg-dark-950 rounded-[10px] flex items-center justify-center">
-            <svg class="w-5 h-5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
-            </svg>
-          </div>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-base sm:text-lg tracking-tight text-white">Zotero Audio Mentor</span>
-            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded-full bg-brand-500/15 text-brand-400 border border-brand-500/30 font-semibold hidden sm:inline">Research Studio</span>
-          </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Conversational AI Research Briefings & Spoken Mentorship</p>
-        </div>
+
+        <nav class="hidden lg:flex items-center gap-4 text-xs font-semibold text-slate-400 pl-3 ml-1 border-l border-dark-700 whitespace-nowrap">
+          <a href="/" class="hover:text-white transition whitespace-nowrap">Corner</a>
+          <a href="/conferences" class="hover:text-white transition whitespace-nowrap">Conferences</a>
+          <a href="/agent" class="hover:text-white transition whitespace-nowrap">Digital Twin</a>
+          <a href="/radar" class="hover:text-white transition whitespace-nowrap">Radar</a>
+          <a href="/reviewer" class="hover:text-white transition whitespace-nowrap">Reviewer</a>
+        </nav>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Speaking Voice Pill (Ghana / West Africa prominent) -->
-        <div class="flex items-center gap-1.5 bg-dark-850 hover:bg-dark-800 border border-dark-700/80 rounded-xl px-2.5 py-1.5 text-xs transition shadow-sm" title="Choose Speaking Voice Accent">
-          <span class="text-sm">🇬🇭</span>
-          <select id="quick-voice-select" onchange="handleQuickVoiceChange(this.value)" class="bg-transparent text-xs font-semibold text-slate-200 focus:outline-none cursor-pointer pr-1">
-            <optgroup label="🇬🇭 West African (Ghanaian & Nigerian Accent)">
-              <option value="en-NG-AbeoNeural" selected>🇬🇭 Abeo (West Africa - Male)</option>
-              <option value="en-NG-EzinneNeural">🇬🇭 Ezinne (West Africa - Female)</option>
-            </optgroup>
-            <optgroup label="🌍 Other African Accents">
-              <option value="en-KE-ChilembaNeural">🇰🇪 Chilemba (East Africa - Male)</option>
-              <option value="en-KE-AsiliaNeural">🇰🇪 Asilia (East Africa - Female)</option>
-              <option value="en-ZA-LukeNeural">🇿🇦 Luke (South Africa - Male)</option>
-              <option value="en-ZA-LeahNeural">🇿🇦 Leah (South Africa - Female)</option>
-              <option value="en-TZ-ElimuNeural">🇹🇿 Elimu (Tanzania - Male)</option>
-            </optgroup>
-            <optgroup label="International Scholarly Voices">
-              <option value="en-US-ChristopherNeural">🇺🇸 Christopher (US Male)</option>
-              <option value="en-US-JennyNeural">🇺🇸 Jenny (US Female)</option>
-              <option value="en-GB-RyanNeural">🇬🇧 Ryan (UK Male)</option>
-            </optgroup>
-          </select>
-        </div>
-
-        <!-- Load Sample Papers Button -->
-        <button id="btn-load-samples" onclick="loadSamplePapers()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-dark-850 hover:bg-dark-800 text-slate-300 hover:text-white border border-dark-700/80 transition">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
-          <span>Demo Papers</span>
-        </button>
-
-        <!-- Direct PDF Upload Button (Hero Accent) -->
-        <button onclick="openUploadModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-gradient-to-r from-brand-600 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-white shadow-lg shadow-brand-500/20 transition active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          <span>Upload PDF</span>
-        </button>
-
-        <!-- Sync Zotero Button -->
-        <button id="btn-sync-zotero" onclick="triggerZoteroSync()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-dark-850 hover:bg-dark-800 text-slate-200 border border-dark-700/80 transition active:scale-95">
+      <!-- Right actions: max 2 primary + overflow menu -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Sync Zotero -->
+        <button id="btn-sync-zotero" onclick="triggerZoteroSync()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-dark-850 hover:bg-dark-800 text-slate-200 border border-dark-700 transition active:scale-95 whitespace-nowrap">
           <svg id="sync-spinner" class="w-3.5 h-3.5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           <span id="sync-btn-text" class="hidden sm:inline">Sync Zotero</span>
         </button>
 
-        <!-- Shortcuts Guide Button -->
-        <button onclick="toggleShortcutsModal()" title="Keyboard Shortcuts (?)" class="hidden lg:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-dark-850 hover:bg-dark-800 text-slate-300 hover:text-white border border-dark-700/80 text-xs transition">
-          <span class="text-xs">⌨️</span>
-          <span class="text-[11px] font-mono">Shortcuts</span>
+        <!-- Upload PDF (primary) -->
+        <button onclick="openUploadModal()" class="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-brand-600 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-white shadow-lg shadow-brand-500/20 transition active:scale-95 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Upload PDF</span>
         </button>
 
-        <!-- Settings Button -->
-        <button onclick="openSettingsModal()" title="API & Voice Settings" class="p-2 rounded-xl bg-dark-850 hover:bg-dark-800 text-slate-400 hover:text-white border border-dark-700/80 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-        </button>
+        <!-- Overflow menu: voice, demo papers, shortcuts, settings -->
+        <details class="relative">
+          <summary class="menu-summary flex items-center justify-center w-9 h-9 rounded-xl bg-dark-850 hover:bg-dark-800 text-slate-300 hover:text-white border border-dark-700 cursor-pointer transition" title="Workspace tools" aria-label="Workspace tools">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </summary>
+          <div class="absolute right-0 mt-2 w-64 rounded-xl bg-dark-850 border border-dark-700 shadow-2xl p-3 space-y-2 z-50">
+            <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">Speaking Voice</label>
+            <select id="quick-voice-select" onchange="handleQuickVoiceChange(this.value)" class="w-full bg-dark-900 border border-dark-700 rounded-lg px-2 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
+              <optgroup label="West African (Ghana &amp; Nigeria)">
+                <option value="en-NG-AbeoNeural" selected>Abeo (West Africa - Male)</option>
+                <option value="en-NG-EzinneNeural">Ezinne (West Africa - Female)</option>
+              </optgroup>
+              <optgroup label="Other African Accents">
+                <option value="en-KE-ChilembaNeural">Chilemba (East Africa - Male)</option>
+                <option value="en-KE-AsiliaNeural">Asilia (East Africa - Female)</option>
+                <option value="en-ZA-LukeNeural">Luke (South Africa - Male)</option>
+                <option value="en-ZA-LeahNeural">Leah (South Africa - Female)</option>
+                <option value="en-TZ-ElimuNeural">Elimu (Tanzania - Male)</option>
+              </optgroup>
+              <optgroup label="International Scholarly Voices">
+                <option value="en-US-ChristopherNeural">Christopher (US Male)</option>
+                <option value="en-US-JennyNeural">Jenny (US Female)</option>
+                <option value="en-GB-RyanNeural">Ryan (UK Male)</option>
+              </optgroup>
+            </select>
+            <button id="btn-load-samples" onclick="loadSamplePapers()" class="w-full flex items-center gap-2 px-2 py-2 text-xs font-medium rounded-lg bg-dark-900 hover:bg-dark-800 text-slate-300 hover:text-white border border-dark-700 transition">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span>Load Demo Papers</span>
+            </button>
+            <button onclick="toggleShortcutsModal()" class="w-full flex items-center gap-2 px-2 py-2 text-xs font-medium rounded-lg bg-dark-900 hover:bg-dark-800 text-slate-300 hover:text-white border border-dark-700 transition">
+              <span class="font-mono text-[11px] text-slate-400">?</span>
+              <span>Keyboard Shortcuts</span>
+            </button>
+            <button onclick="openSettingsModal()" class="w-full flex items-center gap-2 px-2 py-2 text-xs font-medium rounded-lg bg-dark-900 hover:bg-dark-800 text-slate-300 hover:text-white border border-dark-700 transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>API &amp; Voice Settings</span>
+            </button>
+          </div>
+        </details>
       </div>
 
     </div>
@@ -345,10 +348,12 @@
       <!-- Top Metrics Strip -->
       <div class="glass-card rounded-2xl p-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
         
-        <div class="flex items-center gap-6 sm:gap-8 divide-x divide-dark-800">
-          
+        <div class="flex items-center flex-wrap gap-x-6 gap-y-3 sm:gap-8">
+
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-xs">📚</div>
+            <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            </div>
             <div>
               <div class="flex items-baseline gap-1.5">
                 <span id="stat-total-papers" class="text-base font-bold text-white">0</span>
@@ -358,8 +363,10 @@
             </div>
           </div>
 
-          <div class="pl-6 sm:pl-8 flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs">🎧</div>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 18v-6a9 9 0 0118 0v6M3 18a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H4M21 18a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h2" /></svg>
+            </div>
             <div>
               <div class="flex items-baseline gap-1.5">
                 <span id="stat-ready-briefings" class="text-base font-bold text-brand-400">0</span>
@@ -369,8 +376,10 @@
             </div>
           </div>
 
-          <div class="pl-6 sm:pl-8 flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-xs">⏱️</div>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
             <div>
               <div class="flex items-baseline gap-1.5">
                 <span id="stat-audio-time" class="text-base font-bold text-white">0.0 min</span>
@@ -388,7 +397,7 @@
             <span>Edge-TTS Free</span>
           </div>
           <div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-xl bg-dark-950/60 border border-dark-800 text-slate-300">
-            <span>⚡ Gemini Flash</span>
+            <span>Gemini Flash</span>
           </div>
         </div>
 
@@ -411,7 +420,8 @@
           </div>
         </div>
         <button onclick="resumeLastPlayedPaper()" class="shrink-0 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-dark-950 text-xs font-bold shadow-md transition active:scale-95 flex items-center gap-1.5">
-          <span>▶ Resume Listening</span>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span>Resume Listening</span>
         </button>
       </div>
 
@@ -440,10 +450,10 @@
         <!-- Default Mode Switcher -->
         <div class="flex items-center bg-dark-950 p-1 rounded-xl border border-dark-700 shrink-0">
           <button id="pref-mode-summary" onclick="setPreferredMode('summary')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-brand-600 text-white flex items-center gap-1 transition" title="Default to 4-part conversational summary briefing">
-            <span>📝 Summary</span>
+            <span>Summary</span>
           </button>
           <button id="pref-mode-full" onclick="setPreferredMode('full_paper')" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-400 hover:text-white flex items-center gap-1 transition" title="Default to 100% verbatim full paper reading">
-            <span>📖 Read Full Paper</span>
+            <span>Read Full Paper</span>
           </button>
         </div>
 
@@ -453,13 +463,13 @@
             All
           </button>
           <button onclick="setFilter('ready')" id="filter-ready" class="filter-tab px-3 py-1 text-xs font-medium rounded-lg text-slate-400 hover:text-slate-200">
-            🎧 Audio Ready
+            Audio Ready
           </button>
           <button onclick="setFilter('pending')" id="filter-pending" class="filter-tab px-3 py-1 text-xs font-medium rounded-lg text-slate-400 hover:text-slate-200">
-            ⏳ Pending
+            Pending
           </button>
           <button onclick="setFilter('has_pdf')" id="filter-has_pdf" class="filter-tab px-3 py-1 text-xs font-medium rounded-lg text-slate-400 hover:text-slate-200">
-            📄 Has PDF
+            Has PDF
           </button>
         </div>
 
@@ -475,7 +485,7 @@
 
         <!-- Batch Process -->
         <button onclick="processAllPending()" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-dark-850 hover:bg-dark-800 text-slate-300 border border-dark-700 flex items-center gap-1.5 transition shrink-0" title="Process all pending papers">
-          <span class="text-amber-400">⚡</span>
+          <span class="text-amber-400"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg></span>
           <span id="batch-btn-label">Batch Generate</span>
         </button>
 
@@ -547,11 +557,11 @@
     <div id="player-chapters-popover" class="hidden absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-full max-w-lg bg-dark-900/98 border border-dark-700 rounded-2xl shadow-2xl p-4 z-50 backdrop-blur-2xl">
       <div class="flex items-center justify-between pb-2.5 border-b border-dark-800 mb-3">
         <div class="flex items-center gap-2">
-          <div class="w-6 h-6 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center text-xs font-bold font-mono">📑</div>
+          <div class="w-6 h-6 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></div>
           <span class="text-xs font-bold text-white">Specific Parts & Chapters</span>
           <span id="chapters-mode-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-brand-500/10 text-brand-400 border border-brand-500/20"></span>
         </div>
-        <button onclick="toggleChaptersPopover(false)" class="text-slate-400 hover:text-white p-1 rounded hover:bg-dark-800 text-xs transition">✕</button>
+        <button onclick="toggleChaptersPopover(false)" class="text-slate-400 hover:text-white p-1 rounded hover:bg-dark-800 transition" aria-label="Close"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
       </div>
       <div id="player-chapters-list" class="max-h-64 overflow-y-auto space-y-1 pr-1 divide-y divide-dark-800/40">
         <!-- Rendered chapters dynamically -->
@@ -636,14 +646,14 @@
 
           <!-- Specific Part / Chapters Popover Button -->
           <button id="player-chapters-btn" onclick="toggleChaptersPopover()" class="px-2.5 py-1 text-xs font-semibold rounded-xl bg-dark-800 hover:bg-dark-750 text-brand-400 hover:text-brand-300 border border-brand-500/30 flex items-center gap-1.5 shadow-sm transition active:scale-95" title="Choose specific section / chapter to listen to">
-            <span>📑</span>
+            <span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
             <span class="hidden md:inline">Parts</span>
           </button>
 
           <!-- Sleep Timer Button & Dropdown -->
           <div class="relative">
             <button id="player-sleep-btn" onclick="toggleSleepTimerMenu()" class="px-2 py-1 rounded-xl bg-dark-800 hover:bg-dark-750 text-slate-300 hover:text-amber-300 border border-dark-700 text-xs flex items-center gap-1 transition" title="Audio Sleep Timer">
-              <span>🌙</span>
+              <span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg></span>
               <span id="player-sleep-badge" class="hidden text-[10px] font-mono font-bold text-amber-400">Off</span>
             </button>
             <div id="sleep-timer-menu" class="hidden absolute bottom-full mb-2 right-0 w-36 bg-dark-900 border border-dark-700 rounded-2xl shadow-2xl py-1.5 text-xs z-50">
@@ -668,7 +678,7 @@
             <div class="flex items-center gap-2">
               <!-- Resume pill -->
               <button id="player-resume-pill" onclick="resumeSavedPlayback()" class="hidden text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-md border border-amber-500/30 hover:bg-amber-500/30 transition text-[9px] font-mono">
-                📍 Resume from <span id="player-resume-time-str">0:00</span>
+                Resume from <span id="player-resume-time-str">0:00</span>
               </button>
               <span id="player-total-time">0:00</span>
             </div>
@@ -700,7 +710,7 @@
         <!-- Volume Slider & Mute Toggle -->
         <div class="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-dark-800 border border-dark-700/80">
           <button id="player-mute-btn" onclick="toggleMuteAudio()" class="text-slate-400 hover:text-white text-xs" title="Mute/Unmute (M)">
-            <span id="player-mute-icon">🔊</span>
+            <span id="player-mute-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H3v6h3l5 4V5z" /></svg></span>
           </button>
           <input 
             id="player-volume" 
@@ -757,7 +767,7 @@
               Research Studio Briefing
             </span>
             <span id="modal-voice-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-dark-800 text-slate-300 border border-dark-700">
-              Voice: 🇬🇭 Abeo
+              Voice: Abeo
             </span>
           </div>
           <h2 id="modal-paper-title" class="text-base sm:text-lg font-bold text-white line-clamp-2 leading-snug">
@@ -773,26 +783,26 @@
           <div class="relative" id="save-paper-dropdown-container">
             <button id="save-paper-btn" onclick="toggleSavePaperDropdown(event)" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5" title="Save or Export Paper to your Computer">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              <span>📥 Save Paper</span>
+              <span>Save Paper</span>
               <svg class="w-3 h-3 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div id="save-paper-menu" class="hidden absolute right-0 mt-1.5 w-64 rounded-2xl bg-dark-900 border border-dark-750 shadow-2xl py-1.5 z-50 text-xs">
               <button onclick="downloadOriginalPdf()" class="w-full text-left px-3.5 py-2.5 hover:bg-dark-800 text-slate-200 hover:text-white flex items-center gap-2.5 transition">
-                <span class="text-base">📄</span>
+                <span class="text-base"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
                 <div>
                   <div class="font-bold text-white">Download Original PDF</div>
                   <div class="text-[10px] text-slate-400">Save attachment to computer</div>
                 </div>
               </button>
               <button onclick="exportAnnotatedPaperHtml()" class="w-full text-left px-3.5 py-2.5 hover:bg-dark-800 text-slate-200 hover:text-white flex items-center gap-2.5 transition">
-                <span class="text-base">🌐</span>
+                <span class="text-base"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg></span>
                 <div>
                   <div class="font-bold text-emerald-400">Export Annotated Paper (.html)</div>
                   <div class="text-[10px] text-slate-400">Includes all highlights & notes</div>
                 </div>
               </button>
               <button onclick="exportResearchDossierMarkdown()" class="w-full text-left px-3.5 py-2.5 hover:bg-dark-800 text-slate-200 hover:text-white flex items-center gap-2.5 transition">
-                <span class="text-base">📑</span>
+                <span class="text-base"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
                 <div>
                   <div class="font-bold text-blue-400">Export Research Dossier (.md)</div>
                   <div class="text-[10px] text-slate-400">Ready for Obsidian & Notion</div>
@@ -800,7 +810,7 @@
               </button>
               <div class="border-t border-dark-800 my-1"></div>
               <button onclick="window.print()" class="w-full text-left px-3.5 py-2.5 hover:bg-dark-800 text-slate-200 hover:text-white flex items-center gap-2.5 transition">
-                <span class="text-base">🖨️</span>
+                <span class="text-base"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" /></svg></span>
                 <div>
                   <div class="font-bold text-slate-300">Print / Save as PDF</div>
                   <div class="text-[10px] text-slate-400">Standard browser print preview</div>
@@ -846,7 +856,7 @@
 
           <!-- Resume from Last Stopped Position Button -->
           <button id="modal-resume-btn" onclick="resumeModalPaperTrack()" class="hidden items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 shadow-sm transition">
-            <span>📍 Resume (<span id="modal-resume-time">0:00</span>)</span>
+            <span>Resume (<span id="modal-resume-time">0:00</span>)</span>
           </button>
 
           <!-- Re-Generate Audio -->
@@ -867,8 +877,8 @@
           <!-- Voice Accent Switcher in Reader Studio -->
           <div class="relative">
             <button id="reader-voice-btn" onclick="toggleReaderVoiceMenu()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-dark-800 hover:bg-dark-750 text-slate-200 border border-dark-700 shadow-sm transition" title="Choose Voice & Accent for reading this paper">
-              <span>🗣️</span>
-              <span id="reader-voice-label">🇬🇭 Abeo</span>
+              <span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-14 0m7 7v3m-3 0h6" /></svg></span>
+              <span id="reader-voice-label">Abeo</span>
               <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div id="reader-voice-menu" class="hidden absolute left-0 mt-1.5 w-72 rounded-2xl bg-dark-900 border border-dark-750 shadow-2xl p-2 z-50 text-xs max-h-80 overflow-y-auto">
@@ -889,10 +899,10 @@
             4-Part Breakdown
           </button>
           <button id="tab-fulltext" onclick="switchModalTab('fulltext')" class="px-3 py-1 text-xs font-medium rounded-lg text-slate-400 hover:text-white shrink-0 transition">
-            📖 Full Paper Text
+            Full Paper Text
           </button>
           <button id="tab-figures" onclick="switchModalTab('figures')" class="px-3 py-1 text-xs font-medium rounded-lg text-slate-400 hover:text-white shrink-0 transition">
-            🖼 Figures (<span id="drawer-figures-count">0</span>)
+            Figures (<span id="drawer-figures-count">0</span>)
           </button>
           <button id="tab-script" onclick="switchModalTab('script')" class="px-3 py-1 text-xs font-medium rounded-lg text-slate-400 hover:text-white shrink-0 transition">
             Summary Script
@@ -901,10 +911,10 @@
             Abstract & PDF
           </button>
           <button id="tab-notes" onclick="switchModalTab('notes')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-amber-500/15 text-amber-300 hover:text-white shrink-0 transition flex items-center gap-1">
-            <span>📝 Notes (<span id="drawer-notes-count">0</span>)</span>
+            <span>Notes (<span id="drawer-notes-count">0</span>)</span>
           </button>
           <button id="tab-chat" onclick="switchModalTab('chat')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-brand-500/20 text-brand-300 hover:text-white shrink-0 transition flex items-center gap-1">
-            <span>💬 Ask Prof. Feb</span>
+            <span>Ask Prof. Feb</span>
           </button>
         </div>
       </div>
@@ -920,13 +930,13 @@
             <div class="flex items-center gap-2">
               <span class="text-xs text-slate-400 font-medium">Card View:</span>
               <button id="breakdown-mode-summary-btn" onclick="setBreakdownDisplayMode('summary')" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-brand-600 text-white shadow-sm transition">
-                ⚡ Summary View
+                Summary View
               </button>
               <button id="breakdown-mode-detailed-btn" onclick="setBreakdownDisplayMode('detailed')" class="px-2.5 py-1 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition">
-                🔬 Detailed Exposition
+                Detailed Exposition
               </button>
             </div>
-            <span class="text-[11px] text-slate-500 font-mono hidden sm:inline">💡 Click any card to view full detailed breakdown & insights</span>
+            <span class="text-[11px] text-slate-500 font-mono hidden sm:inline">Click any card to view full detailed breakdown &amp; insights</span>
           </div>
 
           <!-- Section 1: The Core Problem -->
@@ -938,7 +948,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-[10px] text-slate-400 font-mono group-hover:text-rose-300 transition flex items-center gap-1">
-                  🔍 Details &rarr;
+                  Details &rarr;
                 </span>
                 <button onclick="event.stopPropagation(); playPaperSection('problem')" class="text-[11px] font-mono text-rose-300 hover:text-white px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 flex items-center gap-1.5 transition" title="Start audio from this section">
                   <span>▶ Jump here</span>
@@ -960,7 +970,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-[10px] text-slate-400 font-mono group-hover:text-indigo-300 transition flex items-center gap-1">
-                  🔍 Details &rarr;
+                  Details &rarr;
                 </span>
                 <button onclick="event.stopPropagation(); playPaperSection('methodology')" class="text-[11px] font-mono text-indigo-300 hover:text-white px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 flex items-center gap-1.5 transition" title="Start audio from this section">
                   <span>▶ Jump here</span>
@@ -982,7 +992,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-[10px] text-slate-400 font-mono group-hover:text-emerald-300 transition flex items-center gap-1">
-                  🔍 Details &rarr;
+                  Details &rarr;
                 </span>
                 <button onclick="event.stopPropagation(); playPaperSection('results')" class="text-[11px] font-mono text-emerald-300 hover:text-white px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 flex items-center gap-1.5 transition" title="Start audio from this section">
                   <span>▶ Jump here</span>
@@ -1004,7 +1014,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-[10px] text-slate-400 font-mono group-hover:text-amber-300 transition flex items-center gap-1">
-                  🔍 Details &rarr;
+                  Details &rarr;
                 </span>
                 <button onclick="event.stopPropagation(); playPaperSection('limitations')" class="text-[11px] font-mono text-amber-300 hover:text-white px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 flex items-center gap-1.5 transition" title="Start audio from this section">
                   <span>▶ Jump here</span>
@@ -1041,7 +1051,7 @@
 
               <!-- Autoscroll Toggle -->
               <button id="reader-autoscroll-btn" onclick="toggleReaderAutoscroll()" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/30 flex items-center gap-1.5 transition" title="Auto-scroll as audio reads">
-                <span>🔄</span>
+                <span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg></span>
                 <span id="reader-autoscroll-text">Auto-scroll ON</span>
               </button>
             </div>
@@ -1049,10 +1059,10 @@
             <div class="flex items-center gap-2 sm:gap-3">
               <span id="fulltext-stats" class="text-[11px] font-mono text-slate-400 hidden sm:inline"></span>
               <button onclick="switchModalTab('chat')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-500/15 text-brand-300 border border-brand-500/30 hover:bg-brand-500/25 flex items-center gap-1 transition" title="Ask Prof. Feb about this paper">
-                <span>💬 Ask Prof. Feb</span>
+                <span>Ask Prof. Feb</span>
               </button>
               <button onclick="switchModalTab('notes')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 flex items-center gap-1 transition" title="View or take notes on this paper">
-                <span>📝 Notes (<span id="sticky-notes-count">0</span>)</span>
+                <span>Notes (<span id="sticky-notes-count">0</span>)</span>
               </button>
               <button onclick="copyFullPaperText()" class="text-xs text-blue-400 hover:text-blue-300 hover:underline flex items-center gap-1 transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1068,7 +1078,7 @@
           <div id="fullpaper-chapters-container" class="hidden glass-card rounded-2xl p-3">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-mono text-brand-400 font-semibold flex items-center gap-1.5">
-                <span>📑 Jump to Chapter:</span>
+                <span>Jump to Chapter:</span>
               </span>
               <span class="text-[10px] text-slate-500 font-mono">Click chapter to seek audio</span>
             </div>
@@ -1133,7 +1143,7 @@
           <div class="flex items-center justify-between pb-3 border-b border-dark-800">
             <div>
               <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                <span>💬 Prof. Feb • Senior Research Mentor & Paper Co-Pilot</span>
+                <span>Prof. Feb • Senior Research Mentor & Paper Co-Pilot</span>
                 <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30">Prof. Feb AI</span>
               </h3>
               <p class="text-[11px] text-slate-400">Ask Prof. Feb anything about mathematical proofs, algorithmic formulations, Figure diagrams, or PhD extensions.</p>
@@ -1146,22 +1156,22 @@
           <!-- Quick Suggestion Chips -->
           <div class="flex items-center gap-1.5 flex-wrap">
             <button onclick="sendQuickPaperPrompt('Explain the scientific mathematical equations and loss functions in this paper.')" class="px-2.5 py-1 rounded-lg bg-dark-850 hover:bg-dark-800 border border-dark-750 text-[11px] text-slate-300 hover:text-white transition">
-              📐 Mathematical equations ($...$)
+              Mathematical equations ($...$)
             </button>
             <button onclick="sendQuickPaperPrompt('Explain the architecture and Figure 1 pipeline diagram in this paper.')" class="px-2.5 py-1 rounded-lg bg-dark-850 hover:bg-dark-800 border border-dark-750 text-[11px] text-slate-300 hover:text-white transition">
-              🖼️ Figure 1 & diagrams
+              Figure 1 & diagrams
             </button>
             <button onclick="sendQuickPaperPrompt('Explain the core methodology and theoretical intuition in simple terms.')" class="px-2.5 py-1 rounded-lg bg-dark-850 hover:bg-dark-800 border border-dark-750 text-[11px] text-slate-300 hover:text-white transition">
-              💡 Explain methodology simply
+              Explain methodology simply
             </button>
             <button onclick="sendQuickPaperPrompt('Summarize the empirical results, baselines, and statistical variance.')" class="px-2.5 py-1 rounded-lg bg-dark-850 hover:bg-dark-800 border border-dark-750 text-[11px] text-slate-300 hover:text-white transition">
-              📊 Empirical results & baselines
+              Empirical results & baselines
             </button>
             <button onclick="sendQuickPaperPrompt('What are the critical limitations and unstated assumptions in this paper?')" class="px-2.5 py-1 rounded-lg bg-dark-850 hover:bg-dark-800 border border-dark-750 text-[11px] text-slate-300 hover:text-white transition">
-              ⚖️ Critical limitations
+              Critical limitations
             </button>
             <button onclick="sendQuickPaperPrompt('How could I extend this paper\'s architecture into my own PhD research?')" class="px-2.5 py-1 rounded-lg bg-dark-850 hover:bg-dark-800 border border-dark-750 text-[11px] text-slate-300 hover:text-white transition">
-              🔬 Ideas to extend for my PhD
+              Ideas to extend for my PhD
             </button>
           </div>
 
@@ -1199,7 +1209,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-dark-800">
             <div>
               <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                <span>📝 Professional Research Notes & Highlighted Passages</span>
+                <span>Professional Research Notes & Highlighted Passages</span>
                 <span id="notes-badge-count" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">0 Notes</span>
               </h3>
               <p class="text-[11px] text-slate-400">Structured annotations, critical commentary, and theoretical evaluations recorded by Mark Febiri.</p>
@@ -1209,7 +1219,7 @@
                 <span>+ Take Note</span>
               </button>
               <button onclick="exportResearchDossierMarkdown()" class="px-3 py-1.5 rounded-xl bg-dark-800 hover:bg-dark-750 text-slate-300 text-xs font-bold border border-dark-700 transition flex items-center gap-1">
-                <span>⬇️ Export Notes (.md)</span>
+                <span>Export Notes (.md)</span>
               </button>
             </div>
           </div>
@@ -1311,34 +1321,34 @@
         <div class="pt-3 border-t border-dark-800">
           <div class="flex items-center justify-between mb-1.5">
             <label class="text-xs font-semibold text-slate-200">Default Speaking Voice (Edge Neural TTS)</label>
-            <span class="text-[10px] font-mono text-emerald-400">🇬🇭 African Accents Featured</span>
+            <span class="text-[10px] font-mono text-emerald-400">African Accents Featured</span>
           </div>
           <select id="setting-voice" class="w-full bg-dark-950 border border-dark-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-brand-500">
-            <optgroup label="🇬🇭 West African (Ghana & Nigeria)">
-              <option value="en-NG-AbeoNeural" selected>🇬🇭 Abeo (West Africa / Ghana - Male, Expressive & Natural)</option>
-              <option value="en-NG-EzinneNeural">🇬🇭 Ezinne (West Africa / Ghana - Female, Melodic & Clear)</option>
+            <optgroup label="West African (Ghana & Nigeria)">
+              <option value="en-NG-AbeoNeural" selected>Abeo (West Africa / Ghana - Male, Expressive & Natural)</option>
+              <option value="en-NG-EzinneNeural">Ezinne (West Africa / Ghana - Female, Melodic & Clear)</option>
             </optgroup>
-            <optgroup label="🌍 Other African Voices">
-              <option value="en-KE-ChilembaNeural">🇰🇪 Chilemba (East Africa / Kenya - Male, Scholarly)</option>
-              <option value="en-KE-AsiliaNeural">🇰🇪 Asilia (East Africa / Kenya - Female, Articulate)</option>
-              <option value="en-ZA-LukeNeural">🇿🇦 Luke (South Africa - Male, Crisp & Modern)</option>
-              <option value="en-ZA-LeahNeural">🇿🇦 Leah (South Africa - Female, Warm)</option>
-              <option value="en-TZ-ElimuNeural">🇹🇿 Elimu (Tanzania - Male, Calm & Clear)</option>
+            <optgroup label="Other African Voices">
+              <option value="en-KE-ChilembaNeural">Chilemba (East Africa / Kenya - Male, Scholarly)</option>
+              <option value="en-KE-AsiliaNeural">Asilia (East Africa / Kenya - Female, Articulate)</option>
+              <option value="en-ZA-LukeNeural">Luke (South Africa - Male, Crisp & Modern)</option>
+              <option value="en-ZA-LeahNeural">Leah (South Africa - Female, Warm)</option>
+              <option value="en-TZ-ElimuNeural">Elimu (Tanzania - Male, Calm & Clear)</option>
             </optgroup>
             <optgroup label="US, UK & Australia">
-              <option value="en-US-ChristopherNeural">🇺🇸 Christopher (US - Authoritative, Mentor)</option>
-              <option value="en-US-JennyNeural">🇺🇸 Jenny (US - Warm, Engaging)</option>
-              <option value="en-US-GuyNeural">🇺🇸 Guy (US - Natural, Conversational)</option>
-              <option value="en-US-AriaNeural">🇺🇸 Aria (US - Professional, Clear)</option>
-              <option value="en-GB-RyanNeural">🇬🇧 Ryan (UK - Academic, Articulate)</option>
-              <option value="en-GB-SoniaNeural">🇬🇧 Sonia (UK - Formal, Scholarly)</option>
-              <option value="en-AU-WilliamNeural">🇦🇺 William (Australia - Relaxed, Direct)</option>
+              <option value="en-US-ChristopherNeural">Christopher (US - Authoritative, Mentor)</option>
+              <option value="en-US-JennyNeural">Jenny (US - Warm, Engaging)</option>
+              <option value="en-US-GuyNeural">Guy (US - Natural, Conversational)</option>
+              <option value="en-US-AriaNeural">Aria (US - Professional, Clear)</option>
+              <option value="en-GB-RyanNeural">Ryan (UK - Academic, Articulate)</option>
+              <option value="en-GB-SoniaNeural">Sonia (UK - Formal, Scholarly)</option>
+              <option value="en-AU-WilliamNeural">William (Australia - Relaxed, Direct)</option>
             </optgroup>
             <optgroup label="India, Canada & Ireland">
-              <option value="en-IN-PrabhatNeural">🇮🇳 Prabhat (India - Professional, Articulate)</option>
-              <option value="en-IN-NeerjaNeural">🇮🇳 Neerja (India - Melodic, Clear)</option>
-              <option value="en-CA-LiamNeural">🇨🇦 Liam (Canada - Calm & Modern)</option>
-              <option value="en-IE-ConnorNeural">🇮🇪 Connor (Ireland - Scholarly & Warm)</option>
+              <option value="en-IN-PrabhatNeural">Prabhat (India - Professional, Articulate)</option>
+              <option value="en-IN-NeerjaNeural">Neerja (India - Melodic, Clear)</option>
+              <option value="en-CA-LiamNeural">Liam (Canada - Calm & Modern)</option>
+              <option value="en-IE-ConnorNeural">Connor (Ireland - Scholarly & Warm)</option>
             </optgroup>
           </select>
         </div>
@@ -1347,8 +1357,8 @@
         <div class="pt-3 border-t border-dark-800">
           <label class="text-xs font-semibold text-slate-200 block mb-1.5">Default Audio Generation Mode</label>
           <select id="setting-default-mode" class="w-full bg-dark-950 border border-dark-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-brand-500">
-            <option value="summary">📝 Conversational Summary (Senior Mentor 4-Part Briefing)</option>
-            <option value="full_paper">📖 Full Paper Reading (100% Verbatim Cleaned Document)</option>
+            <option value="summary">Conversational Summary (Senior Mentor 4-Part Briefing)</option>
+            <option value="full_paper">Full Paper Reading (100% Verbatim Cleaned Document)</option>
           </select>
         </div>
 
@@ -1437,14 +1447,14 @@
             <label class="flex items-start gap-2 p-2.5 rounded-xl border border-dark-700 bg-dark-950/60 cursor-pointer hover:border-brand-500/60 transition">
               <input type="radio" name="upload-mode" value="summary" checked class="mt-0.5 text-brand-500 focus:ring-0 bg-dark-900 border-dark-700">
               <div>
-                <span class="text-xs font-semibold text-white block">📝 Summary Briefing</span>
+                <span class="text-xs font-semibold text-white block">Summary Briefing</span>
                 <span class="text-[10px] text-slate-400 block leading-tight mt-0.5">4-part conversational mentor breakdown</span>
               </div>
             </label>
             <label class="flex items-start gap-2 p-2.5 rounded-xl border border-dark-700 bg-dark-950/60 cursor-pointer hover:border-brand-500/60 transition">
               <input type="radio" name="upload-mode" value="full_paper" class="mt-0.5 text-brand-500 focus:ring-0 bg-dark-900 border-dark-700">
               <div>
-                <span class="text-xs font-semibold text-white block">📖 Read Full Paper</span>
+                <span class="text-xs font-semibold text-white block">Read Full Paper</span>
                 <span class="text-[10px] text-slate-400 block leading-tight mt-0.5">100% verbatim narrated document</span>
               </div>
             </label>
@@ -1471,7 +1481,7 @@
     <div class="bg-dark-900 border border-dark-750 w-full max-w-md rounded-2xl shadow-2xl p-6" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between pb-3 border-b border-dark-800 mb-4">
         <div class="flex items-center gap-2">
-          <span class="text-base">⌨️</span>
+          <span class="text-base text-slate-300"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6" /></svg></span>
           <h3 class="text-sm font-bold text-white">Keyboard Shortcuts Reference</h3>
         </div>
         <button onclick="toggleShortcutsModal(false)" class="text-slate-400 hover:text-white transition">&times;</button>
@@ -1536,7 +1546,7 @@
         </div>
       </div>
       <div class="overflow-auto max-h-[80vh] w-full flex items-center justify-center">
-        <img id="lightbox-img" src="" class="max-h-[78vh] w-auto rounded-xl shadow-lg object-contain" />
+        <img id="lightbox-img" alt="" class="max-h-[78vh] w-auto rounded-xl shadow-lg object-contain" />
       </div>
     </div>
   </div>
@@ -1545,20 +1555,20 @@
   <!-- ================= FLOATING TEXT SELECTION POPOVER ================= -->
   <div id="paper-selection-popover" class="hidden fixed z-50 bg-dark-900/95 border border-dark-700 shadow-2xl rounded-2xl p-1.5 flex items-center gap-1 text-xs backdrop-blur-xl animate-in fade-in duration-150 select-none">
     <button onclick="applyHighlight('yellow')" class="p-1.5 rounded-xl hover:bg-amber-500/20 text-amber-300 transition" title="Highlight Yellow (Key Finding)">
-      🟡
+      <span class="block w-4 h-4 rounded-full bg-amber-400"></span>
     </button>
     <button onclick="applyHighlight('green')" class="p-1.5 rounded-xl hover:bg-emerald-500/20 text-emerald-300 transition" title="Highlight Green (Methodology)">
-      🟢
+      <span class="block w-4 h-4 rounded-full bg-emerald-400"></span>
     </button>
     <button onclick="applyHighlight('purple')" class="p-1.5 rounded-xl hover:bg-purple-500/20 text-purple-300 transition" title="Highlight Purple (Limitation / Gap)">
-      🟣
+      <span class="block w-4 h-4 rounded-full bg-purple-400"></span>
     </button>
     <div class="h-4 w-px bg-dark-750 mx-0.5"></div>
     <button onclick="openNoteModalForSelection()" class="px-2.5 py-1 rounded-xl bg-dark-800 hover:bg-dark-750 text-slate-200 font-semibold flex items-center gap-1 transition" title="Add Professional Research Note on this selection">
-      <span>📝 Note</span>
+      <span>Note</span>
     </button>
     <button onclick="askAiAboutSelection()" class="px-2.5 py-1 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold flex items-center gap-1 transition shadow-sm" title="Ask AI Mentor to explain this excerpt from the paper">
-      <span>🤖 Ask AI</span>
+      <span>Ask AI</span>
     </button>
   </div>
 
@@ -1568,15 +1578,15 @@
     <div class="bg-dark-900 border border-dark-750 w-full max-w-lg rounded-3xl shadow-2xl p-6 space-y-4 animate-in fade-in duration-150" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between border-b border-dark-800 pb-3">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-sm font-bold">
-            📝
+          <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
           </div>
           <div>
             <h3 class="text-sm font-bold text-white">Add Professional Research Note</h3>
             <p class="text-[11px] text-slate-400">Structured annotation linked to this paper</p>
           </div>
         </div>
-        <button onclick="closePaperNoteModal()" class="text-slate-400 hover:text-white text-base">✕</button>
+        <button onclick="closePaperNoteModal()" class="text-slate-400 hover:text-white" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
       </div>
 
       <!-- Quoted Excerpt Preview -->
@@ -1605,11 +1615,11 @@
             id="note-input-category"
             class="w-full px-3.5 py-2.5 rounded-xl bg-dark-850 border border-dark-750 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium"
           >
-            <option value="Methodology">📐 Methodology & Architectural Formulation</option>
-            <option value="Finding">💡 Empirical Finding & Benchmark Result</option>
-            <option value="Limitation">⚖️ Critical Limitation & Unsolved Research Gap</option>
-            <option value="Extension">🔬 PhD Research Extension / Innovation Opportunity</option>
-            <option value="General">📝 General Analytical Reflection</option>
+            <option value="Methodology">Methodology & Architectural Formulation</option>
+            <option value="Finding">Empirical Finding & Benchmark Result</option>
+            <option value="Limitation">Critical Limitation & Unsolved Research Gap</option>
+            <option value="Extension">PhD Research Extension / Innovation Opportunity</option>
+            <option value="General">General Analytical Reflection</option>
           </select>
         </div>
 
@@ -1631,7 +1641,7 @@
           Cancel
         </button>
         <button onclick="saveProfessionalNote()" id="save-note-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition flex items-center gap-1.5">
-          <span>💾 Save Note</span>
+          <span>Save Note</span>
         </button>
       </div>
     </div>
@@ -1649,16 +1659,16 @@
             <p id="section-modal-subtitle" class="text-[11px] text-slate-400 font-mono">Detailed Analysis & Key Insights</p>
           </div>
         </div>
-        <button onclick="closeSectionDetailModal()" class="text-slate-400 hover:text-white text-base">✕</button>
+        <button onclick="closeSectionDetailModal()" class="text-slate-400 hover:text-white" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
       </div>
 
       <!-- Segmented View Toggle in Section Modal -->
       <div class="flex items-center gap-2 bg-dark-950 p-1 rounded-xl border border-dark-800 text-xs">
         <button id="sec-modal-tab-summary" onclick="switchSectionModalTab('summary')" class="flex-1 py-1.5 rounded-lg bg-dark-800 text-white font-semibold shadow-sm transition">
-          ⚡ Executive Highlights
+          Executive Highlights
         </button>
         <button id="sec-modal-tab-detailed" onclick="switchSectionModalTab('detailed')" class="flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white transition font-medium">
-          🔬 Comprehensive Exposition
+          Comprehensive Exposition
         </button>
       </div>
 
@@ -1676,10 +1686,10 @@
             <span>▶ Listen to Section</span>
           </button>
           <button onclick="askAiAboutCurrentSection()" class="px-3 py-1.5 rounded-xl bg-brand-600/20 text-brand-300 border border-brand-500/30 hover:bg-brand-600/30 text-xs font-semibold flex items-center gap-1.5 transition">
-            <span>💬 Ask AI Mentor</span>
+            <span>Ask AI Mentor</span>
           </button>
           <button onclick="takeNoteOnCurrentSection()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 text-xs font-semibold flex items-center gap-1.5 transition">
-            <span>📝 Take Note</span>
+            <span>Take Note</span>
           </button>
         </div>
         <button onclick="closeSectionDetailModal()" class="px-4 py-1.5 rounded-xl bg-dark-800 hover:bg-dark-750 text-slate-300 text-xs font-medium transition">
@@ -1714,24 +1724,24 @@
     let sectionModalDisplayMode = 'summary';
 
     const AVAILABLE_VOICES_LIST = [
-      { id: "en-NG-AbeoNeural", name: "🇬🇭 Abeo (West Africa / Ghana - Male, Expressive & Natural)", region: "Africa" },
-      { id: "en-NG-EzinneNeural", name: "🇬🇭 Ezinne (West Africa / Ghana - Female, Melodic & Clear)", region: "Africa" },
-      { id: "en-KE-ChilembaNeural", name: "🇰🇪 Chilemba (East Africa / Kenya - Male, Scholarly)", region: "Africa" },
-      { id: "en-KE-AsiliaNeural", name: "🇰🇪 Asilia (East Africa / Kenya - Female, Articulate)", region: "Africa" },
-      { id: "en-ZA-LukeNeural", name: "🇿🇦 Luke (South Africa - Male, Crisp & Modern)", region: "Africa" },
-      { id: "en-ZA-LeahNeural", name: "🇿🇦 Leah (South Africa - Female, Warm)", region: "Africa" },
-      { id: "en-TZ-ElimuNeural", name: "🇹🇿 Elimu (Tanzania - Male, Calm & Clear)", region: "Africa" },
-      { id: "en-US-ChristopherNeural", name: "🇺🇸 Christopher (US - Authoritative, Mentor)", region: "US" },
-      { id: "en-US-JennyNeural", name: "🇺🇸 Jenny (US - Warm, Engaging)", region: "US" },
-      { id: "en-US-GuyNeural", name: "🇺🇸 Guy (US - Natural, Conversational)", region: "US" },
-      { id: "en-US-AriaNeural", name: "🇺🇸 Aria (US - Professional, Clear)", region: "US" },
-      { id: "en-GB-RyanNeural", name: "🇬🇧 Ryan (UK - Academic, Articulate)", region: "UK" },
-      { id: "en-GB-SoniaNeural", name: "🇬🇧 Sonia (UK - Formal, Scholarly)", region: "UK" },
-      { id: "en-AU-WilliamNeural", name: "🇦🇺 William (Australia - Relaxed, Direct)", region: "Australia" },
-      { id: "en-IN-PrabhatNeural", name: "🇮🇳 Prabhat (India - Professional, Articulate)", region: "India" },
-      { id: "en-IN-NeerjaNeural", name: "🇮🇳 Neerja (India - Melodic, Clear)", region: "India" },
-      { id: "en-CA-LiamNeural", name: "🇨🇦 Liam (Canada - Calm & Modern)", region: "Canada" },
-      { id: "en-IE-ConnorNeural", name: "🇮🇪 Connor (Ireland - Scholarly & Warm)", region: "Ireland" }
+      { id: "en-NG-AbeoNeural", name: "Abeo (West Africa / Ghana - Male, Expressive & Natural)", region: "Africa" },
+      { id: "en-NG-EzinneNeural", name: "Ezinne (West Africa / Ghana - Female, Melodic & Clear)", region: "Africa" },
+      { id: "en-KE-ChilembaNeural", name: "Chilemba (East Africa / Kenya - Male, Scholarly)", region: "Africa" },
+      { id: "en-KE-AsiliaNeural", name: "Asilia (East Africa / Kenya - Female, Articulate)", region: "Africa" },
+      { id: "en-ZA-LukeNeural", name: "Luke (South Africa - Male, Crisp & Modern)", region: "Africa" },
+      { id: "en-ZA-LeahNeural", name: "Leah (South Africa - Female, Warm)", region: "Africa" },
+      { id: "en-TZ-ElimuNeural", name: "Elimu (Tanzania - Male, Calm & Clear)", region: "Africa" },
+      { id: "en-US-ChristopherNeural", name: "Christopher (US - Authoritative, Mentor)", region: "US" },
+      { id: "en-US-JennyNeural", name: "Jenny (US - Warm, Engaging)", region: "US" },
+      { id: "en-US-GuyNeural", name: "Guy (US - Natural, Conversational)", region: "US" },
+      { id: "en-US-AriaNeural", name: "Aria (US - Professional, Clear)", region: "US" },
+      { id: "en-GB-RyanNeural", name: "Ryan (UK - Academic, Articulate)", region: "UK" },
+      { id: "en-GB-SoniaNeural", name: "Sonia (UK - Formal, Scholarly)", region: "UK" },
+      { id: "en-AU-WilliamNeural", name: "William (Australia - Relaxed, Direct)", region: "Australia" },
+      { id: "en-IN-PrabhatNeural", name: "Prabhat (India - Professional, Articulate)", region: "India" },
+      { id: "en-IN-NeerjaNeural", name: "Neerja (India - Melodic, Clear)", region: "India" },
+      { id: "en-CA-LiamNeural", name: "Liam (Canada - Calm & Modern)", region: "Canada" },
+      { id: "en-IE-ConnorNeural", name: "Connor (Ireland - Scholarly & Warm)", region: "Ireland" }
     ];
 
     // Reader Studio, Typography & Sleep Timer State
@@ -2210,14 +2220,14 @@
         // Status badge
         let statusBadge = '';
         if (hasSummary && hasFull) {
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">✨ Summary & Full Ready</span>`;
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">Summary & Full Ready</span>`;
         } else if (hasFull) {
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30 flex items-center gap-1">📖 Full Paper Ready</span>`;
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30 flex items-center gap-1">Full Paper Ready</span>`;
         } else if (hasSummary) {
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">🎧 Summary Ready</span>`;
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">Summary Ready</span>`;
         } else if (isProcessing) {
           const prog = paper.synthesis_progress;
-          const progText = prog && prog.total > 1 ? `⚡ Audio ${prog.percent}% (${prog.current}/${prog.total})` : '⚡ Synthesizing Audio...';
+          const progText = prog && prog.total > 1 ? `Audio ${prog.percent}% (${prog.current}/${prog.total})` : 'Synthesizing Audio...';
           statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1 animate-pulse">${progText}</span>`;
         } else if (isFailed) {
           statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">Failed</span>`;
@@ -2245,10 +2255,10 @@
               ${escapeHtml(paper.title)}
             </h3>
 
-            <p class="text-xs text-slate-400 line-clamp-1 mb-2.5 font-medium flex items-center gap-1.5">
-              <span class="text-slate-500">✍️</span>
-              <span>${escapeHtml(paper.authors || 'Unknown Authors')}</span>
-            </p>
+              <span class="text-xs text-slate-400 line-clamp-1 mb-2.5 font-medium flex items-center gap-1.5">
+                <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                <span>${escapeHtml(paper.authors || 'Unknown Authors')}</span>
+              </span>
 
             <p class="text-xs text-slate-400 line-clamp-3 mb-3 leading-relaxed">
               ${escapeHtml(paper.abstract || 'No abstract preview available for this document.')}
@@ -2287,7 +2297,7 @@
               }">
                 ${hasSummary
                   ? (isPlayingSummary ? '<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause' : '<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> ' + (paper.summary_audio_duration ? formatSeconds(paper.summary_audio_duration) : 'Summary'))
-                  : '⚡ Gen Summary'}
+                  : 'Gen Summary'}
               </button>
 
               <button onclick="handlePaperAction(${paper.id}, 'full_paper')" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-xl transition active:scale-95 ${
@@ -2297,7 +2307,7 @@
               }">
                 ${hasFull
                   ? (isPlayingFull ? '<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause' : '<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> ' + (paper.full_audio_duration ? formatSeconds(paper.full_audio_duration) : 'Full Paper'))
-                  : '📖 Read Full'}
+                  : 'Read Full'}
               </button>
             </div>
 
@@ -2331,8 +2341,8 @@
             <div class="flex items-center justify-end gap-1.5">
               <button onclick="handlePaperAction(${paper.id}, 'summary')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-dark-800 text-brand-400 border border-brand-500/20">Summary</button>
               <button onclick="handlePaperAction(${paper.id}, 'full_paper')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-dark-800 text-blue-400 border border-blue-500/20">Full</button>
-              <button onclick="openBriefingModal(${paper.id})" class="p-1 rounded text-slate-400 hover:text-white">📖</button>
-              <button onclick="deletePaper(${paper.id})" class="p-1 rounded text-slate-600 hover:text-rose-400">🗑</button>
+              <button onclick="openBriefingModal(${paper.id})" class="p-1 rounded text-slate-400 hover:text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg></button>
+              <button onclick="deletePaper(${paper.id})" class="p-1 rounded text-slate-600 hover:text-rose-400"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg></button>
             </div>
           </td>
         `;
@@ -2666,7 +2676,7 @@
       const chapters = isFull ? (activePaperChapters.full_paper_chapters || []) : (activePaperChapters.summary_chapters || []);
 
       if (badgeEl) {
-        badgeEl.textContent = isFull ? '📖 Full Paper' : '📝 Summary';
+        badgeEl.textContent = isFull ? 'Full Paper' : 'Summary';
       }
 
       if (chapters.length === 0) {
@@ -2735,12 +2745,12 @@
       const quickSelect = document.getElementById('quick-voice-select');
       if (quickSelect) quickSelect.value = val;
 
-      const voiceName = val.includes('Abeo') ? 'Abeo (Ghana & West Africa 🇬🇭)' :
-                        val.includes('Ezinne') ? 'Ezinne (Ghana & West Africa 🇬🇭)' :
-                        val.includes('Chilemba') ? 'Chilemba (Kenya 🇰🇪)' :
-                        val.includes('Luke') ? 'Luke (South Africa 🇿🇦)' : val.split('-')[2];
+      const voiceName = val.includes('Abeo') ? 'Abeo (Ghana & West Africa)' :
+                        val.includes('Ezinne') ? 'Ezinne (Ghana & West Africa)' :
+                        val.includes('Chilemba') ? 'Chilemba (Kenya)' :
+                        val.includes('Luke') ? 'Luke (South Africa)' : val.split('-')[2];
 
-      showToast(`🗣️ Speaking voice set to ${voiceName}!`, 'success');
+      showToast(`Speaking voice set to ${voiceName}!`, 'success');
     }
 
     // ================= AUDIO PLAYBACK ENGINE =================
@@ -2782,10 +2792,10 @@
       const modeBadge = document.getElementById('player-mode-badge');
       if (modeBadge) {
         if (mode === 'full_paper') {
-          modeBadge.textContent = '📖 Full Paper';
+          modeBadge.textContent = 'Full Paper';
           modeBadge.className = 'px-1.5 py-0.5 rounded text-[9px] font-mono bg-blue-500/15 text-blue-300 border border-blue-500/30 shrink-0';
         } else {
-          modeBadge.textContent = '📝 Summary';
+          modeBadge.textContent = 'Summary';
           modeBadge.className = 'px-1.5 py-0.5 rounded text-[9px] font-mono bg-brand-500/15 text-brand-300 border border-brand-500/30 shrink-0';
         }
       }
@@ -2876,7 +2886,7 @@
       updateSpeedUI();
       const menu = document.getElementById('player-speed-menu');
       if (menu) menu.classList.add('hidden');
-      showToast(`⚡ Playback speed: ${currentPlaybackSpeed}x`, 'info');
+      showToast(`Playback speed: ${currentPlaybackSpeed}x`, 'info');
     }
 
     function adjustPlaybackSpeed(delta) {
@@ -2935,12 +2945,10 @@
 
     function updateVoiceBadgeUI(voiceId) {
       const v = AVAILABLE_VOICES_LIST.find(x => x.id === voiceId) || { name: voiceId, id: voiceId };
-      const flag = v.name.split(' ')[0] || '🗣️';
-      const shortName = v.name.split(' ')[1] || voiceId;
       const badge = document.getElementById('modal-voice-badge');
       const rLabel = document.getElementById('reader-voice-label');
-      if (badge) badge.textContent = `Voice: ${flag} ${shortName}`;
-      if (rLabel) rLabel.textContent = `${flag} ${shortName}`;
+      if (badge) badge.textContent = `Voice: ${v.name}`;
+      if (rLabel) rLabel.textContent = v.name;
     }
 
     async function selectReaderVoice(voiceId) {
@@ -3133,7 +3141,7 @@
         const keyPoints = sentences.slice(0, 3).map(s => `<li class="mb-2 pl-1">${escapeHtml(s)}</li>`).join('');
         container.innerHTML = `
           <div class="p-4 rounded-2xl bg-dark-950 border border-dark-800 space-y-3">
-            <div class="text-xs uppercase font-bold tracking-wider text-slate-400">⚡ Core Executive Takeaways</div>
+            <div class="text-xs uppercase font-bold tracking-wider text-slate-400">Core Executive Takeaways</div>
             <ul class="list-disc list-inside text-xs sm:text-sm text-slate-200 leading-relaxed space-y-1">
               ${keyPoints || `<li>${escapeHtml(raw)}</li>`}
             </ul>
@@ -3194,13 +3202,14 @@
         const settings = await res.json();
         const badge = document.getElementById('setting-db-badge');
         if (badge) {
-          if (settings.is_cloud_database) {
-            badge.textContent = `🟢 ${settings.database_type}`;
-            badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold';
-          } else {
-            badge.textContent = `⚪ Local SQLite`;
-            badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-dark-800 text-slate-400 border border-dark-700';
-          }
+            if (settings.is_cloud_database) {
+              badge.textContent = `${settings.database_type}`;
+              badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold flex items-center gap-1';
+              badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ' + settings.database_type;
+            } else {
+              badge.textContent = `Local SQLite`;
+              badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-dark-800 text-slate-400 border border-dark-700';
+            }
         }
       } catch (e) {}
     }
@@ -3224,8 +3233,9 @@
           showToast(data.message, 'success');
           const badge = document.getElementById('setting-db-badge');
           if (badge) {
-            badge.textContent = `🟢 ${data.database_type}`;
-            badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            badge.textContent = `${data.database_type}`;
+            badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1';
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ' + data.database_type;
           }
         } else {
           showToast(data.message || 'Connection failed', 'error');
@@ -3240,7 +3250,13 @@
       audioElement.volume = parseFloat(val);
       const icon = document.getElementById('player-mute-icon');
       if (icon) {
-        icon.textContent = audioElement.volume === 0 ? '🔇' : (audioElement.volume < 0.5 ? '🔉' : '🔊');
+        if (audioElement.volume === 0) {
+          icon.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9l-6 6M9 9l6 6" /></svg>';
+        } else if (audioElement.volume < 0.5) {
+          icon.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 10a3 3 0 00-3 3" /></svg>';
+        } else {
+          icon.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 10a5.5 5.5 0 010 4" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.5 8a7.5 7.5 0 010 8" /></svg>';
+        }
       }
     }
 
@@ -3249,9 +3265,13 @@
       audioElement.muted = !audioElement.muted;
       const icon = document.getElementById('player-mute-icon');
       if (icon) {
-        icon.textContent = audioElement.muted ? '🔇' : '🔊';
+        if (audioElement.muted) {
+          icon.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9l-6 6M9 9l6 6" /></svg>';
+        } else {
+          icon.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 10a5.5 5.5 0 010 4" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.5 8a7.5 7.5 0 010 8" /></svg>';
+        }
       }
-      showToast(audioElement.muted ? '🔇 Audio muted' : '🔊 Audio unmuted', 'info');
+      showToast(audioElement.muted ? 'Audio muted' : 'Audio unmuted', 'info');
     }
 
     function closeAudioPlayer() {
@@ -3315,7 +3335,7 @@
           sleepTimerType = null;
           const badge = document.getElementById('player-sleep-badge');
           if (badge) badge.classList.add('hidden');
-          showToast('🌙 Sleep timer: Paper ended, playback stopped.', 'info');
+          showToast('Sleep timer: Paper ended, playback stopped.', 'info');
         }
         renderPapers();
       });
@@ -3447,7 +3467,7 @@
         sleepTimerEndTime = null;
         sleepTimerType = null;
         if (badge) badge.classList.add('hidden');
-        showToast('🌙 Sleep timer turned off', 'info');
+        showToast('Sleep timer turned off', 'info');
         return;
       }
 
@@ -3457,7 +3477,7 @@
           badge.textContent = 'End';
           badge.classList.remove('hidden');
         }
-        showToast('🌙 Sleep timer set to pause at end of paper', 'info');
+        showToast('Sleep timer set to pause at end of paper', 'info');
         return;
       }
 
@@ -3470,7 +3490,7 @@
         badge.classList.remove('hidden');
       }
 
-      showToast(`🌙 Sleep timer set for ${minutes} minutes`, 'info');
+      showToast(`Sleep timer set for ${minutes} minutes`, 'info');
 
       sleepTimerId = setInterval(() => {
         if (!sleepTimerEndTime) {
@@ -3488,7 +3508,7 @@
             isPlaying = false;
             updatePlayIcons(false);
           }
-          showToast('🌙 Sleep timer elapsed: playback paused', 'info');
+          showToast('Sleep timer elapsed: playback paused', 'info');
         } else {
           const remainingMins = Math.ceil(remainingMs / 60000);
           if (badge) badge.textContent = `${remainingMins}m`;
@@ -3647,12 +3667,10 @@
       document.getElementById('modal-paper-title').textContent = paper.title;
       document.getElementById('modal-paper-authors').textContent = paper.authors || 'Unknown Authors';
 
-      const vObj = AVAILABLE_VOICES_LIST.find(x => x.id === (paper.voice_used || localStorage.getItem('zam_voice'))) || { name: '🇬🇭 Abeo', id: 'en-NG-AbeoNeural' };
-      const flag = vObj.name.split(' ')[0] || '🗣️';
-      const shortName = vObj.name.split(' ')[1] || (paper.voice_used ? paper.voice_used.split('-')[2] : 'Abeo');
-      document.getElementById('modal-voice-badge').textContent = `Voice: ${flag} ${shortName}`;
+      const vObj = AVAILABLE_VOICES_LIST.find(x => x.id === (paper.voice_used || localStorage.getItem('zam_voice'))) || { name: 'Abeo', id: 'en-NG-AbeoNeural' };
+      document.getElementById('modal-voice-badge').textContent = `Voice: ${vObj.name}`;
       const rVoiceLabel = document.getElementById('reader-voice-label');
-      if (rVoiceLabel) rVoiceLabel.textContent = `${flag} ${shortName}`;
+      if (rVoiceLabel) rVoiceLabel.textContent = vObj.name;
       const rSpeedLabel = document.getElementById('reader-speed-label');
       if (rSpeedLabel) rSpeedLabel.textContent = `${currentPlaybackSpeed}x`;
 
@@ -3680,7 +3698,7 @@
           sumBtnText.textContent = `▶ Play Summary (${formatSeconds(paper.summary_audio_duration)})`;
           sumBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-500 text-white shadow-sm transition';
         } else {
-          sumBtnText.textContent = '⚡ Generate Summary Audio';
+          sumBtnText.textContent = 'Generate Summary Audio';
           sumBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-dark-800 hover:bg-dark-750 text-brand-400 border border-brand-500/30 transition';
         }
       }
@@ -3690,13 +3708,13 @@
       if (fullBtn && fullBtnText) {
         if (paper.status === 'Processing') {
           const prog = paper.synthesis_progress;
-          fullBtnText.textContent = prog ? `⚡ Synthesizing (${prog.percent}% • ${prog.current}/${prog.total})` : '⚡ Synthesizing Audio...';
+          fullBtnText.textContent = prog ? `Synthesizing (${prog.percent}% • ${prog.current}/${prog.total})` : 'Synthesizing Audio...';
           fullBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 transition animate-pulse';
         } else if (hasFull) {
           fullBtnText.textContent = `▶ Play Full Audio (${formatSeconds(paper.full_audio_duration)})`;
           fullBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition';
         } else {
-          fullBtnText.textContent = '🎧 Generate Full Paper Audio';
+          fullBtnText.textContent = 'Generate Full Paper Audio';
           fullBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-dark-800 hover:bg-dark-750 text-blue-400 border border-blue-500/30 transition';
         }
       }
@@ -3722,7 +3740,7 @@
             <div class="py-12 text-center flex flex-col items-center justify-center gap-3">
               <p class="text-slate-400 text-xs">Full verbatim text can be extracted immediately from the attached PDF.</p>
               <button onclick="extractTextNow(${paper.id})" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow transition active:scale-95">
-                ⚡ Extract Full Text Now (Instant • &lt; 1s)
+                Extract Full Text Now (Instant • &lt; 1s)
               </button>
             </div>
           `;
@@ -3841,7 +3859,7 @@
               <div class="h-44 w-full bg-dark-950 rounded-xl overflow-hidden flex items-center justify-center p-1 relative">
                 <img src="${fig.url}" alt="${fig.title}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-200" loading="lazy" />
                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
-                  <span class="text-[11px] font-semibold text-white bg-dark-900/90 px-2.5 py-1 rounded-xl border border-dark-700">🔍 Click to Enlarge</span>
+                  <span class="text-[11px] font-semibold text-white bg-dark-900/90 px-2.5 py-1 rounded-xl border border-dark-700">Click to Enlarge</span>
                 </div>
               </div>
               <div class="mt-2.5 flex items-center justify-between text-xs px-1">
@@ -3960,7 +3978,7 @@
         <div class="flex items-start gap-2.5">
           <span class="w-7 h-7 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0 font-mono shadow-sm border border-brand-400/40" title="Prof. Feb (Academic Research Mentor)">FEB</span>
           <div class="p-4 rounded-2xl bg-dark-850 text-slate-200 border border-dark-750 leading-relaxed max-w-xl academic-prose text-xs shadow-sm">
-            <p class="font-bold text-brand-300 text-[13px] mb-1">🎓 Academic Mentorship Session with Prof. Feb</p>
+            <p class="font-bold text-brand-300 text-[13px] mb-1">Academic Mentorship Session with Prof. Feb</p>
             <p class="text-slate-300">I am <strong>Prof. Feb</strong> (Professor Febiri), your Senior Research Mentor for <em>"${escapeHtml(title.slice(0, 90))}${title.length > 90 ? '...' : ''}"</em>.</p>
             <p class="mt-2 text-slate-400">Ask me to break down mathematical formulas ($...$, $$...$$), deconstruct architectural figures and diagrams, analyze baseline benchmarks, or brainstorm extensions for your thesis. Every conversation is automatically saved so you can resume where you left off.</p>
           </div>
@@ -4096,8 +4114,8 @@
     function reprocessModalPaperPrompt() {
       if (!activeModalPaper) return;
       const currentVoice = localStorage.getItem('zam_voice') || 'en-NG-AbeoNeural';
-      const voiceLabel = currentVoice.includes('Abeo') ? '🇬🇭 Abeo (West Africa - Male)' :
-                         currentVoice.includes('Ezinne') ? '🇬🇭 Ezinne (West Africa - Female)' : currentVoice.split('-')[2];
+      const voiceLabel = currentVoice.includes('Abeo') ? 'Abeo (West Africa - Male)' :
+                         currentVoice.includes('Ezinne') ? 'Ezinne (West Africa - Female)' : currentVoice.split('-')[2];
       const choice = confirm(`Re-generate audio for "${activeModalPaper.title.slice(0, 35)}..." using Voice: ${voiceLabel}?\n\n• Click OK for "Full Paper Reading" (100% Verbatim)\n• Click CANCEL for "Summary Briefing" (4-Part Mentor Overview)`);
       const targetMode = choice ? 'full_paper' : 'summary';
       processPaper(activeModalPaper.id, targetMode);
@@ -4166,15 +4184,15 @@
     function getCategoryBadge(cat) {
       switch(cat) {
         case 'Methodology':
-          return '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 font-semibold">📐 Methodology</span>';
+          return '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 font-semibold">Methodology</span>';
         case 'Finding':
-          return '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25 font-semibold">💡 Key Finding</span>';
+          return '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25 font-semibold">Key Finding</span>';
         case 'Limitation':
-          return '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/25 font-semibold">⚖️ Limitation</span>';
+          return '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/25 font-semibold">Limitation</span>';
         case 'Extension':
-          return '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/25 font-semibold">🔬 PhD Extension</span>';
+          return '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/25 font-semibold">PhD Extension</span>';
         default:
-          return '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/25 font-semibold">📝 Note</span>';
+          return '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/25 font-semibold">Note</span>';
       }
     }
 
@@ -4202,7 +4220,7 @@
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="p-8 text-center rounded-2xl bg-dark-850/60 border border-dark-800 text-slate-400">
-            <div class="text-3xl mb-2">📝</div>
+            <div class="text-3xl mb-2"><svg class="w-8 h-8 mx-auto text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg></div>
             <div class="text-sm font-semibold text-slate-200">No notes yet in this category</div>
             <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
               Highlight any passage in the <button onclick="switchModalTab('fulltext')" class="text-brand-400 hover:underline">Full Paper Text</button> to highlight in color, save a professional research note, or ask AI.
@@ -4231,10 +4249,10 @@
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="text-[10px] font-mono text-slate-500">${dateStr}</span>
                 <button onclick="askAiAboutNote('${note.id}')" class="p-1 rounded-lg text-brand-400 hover:bg-brand-500/10 transition" title="Ask AI Mentor about this note">
-                  💬
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
                 </button>
                 <button onclick="deleteProfessionalNote('${note.id}')" class="p-1 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Delete note">
-                  🗑️
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                 </button>
               </div>
             </div>

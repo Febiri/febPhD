@@ -41,12 +41,24 @@
               700: '#4338ca',
               800: '#3730a3',
               900: '#312e81',
+            },
+            dark: {
+              950: '#070a12',
+              900: '#0c111d',
+              850: '#111726',
+              800: '#172033',
+              750: '#1d2940',
+              700: '#253452',
+              600: '#34476e',
             }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             serif: ['Newsreader', 'Georgia', 'Cambria', 'serif'],
             mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+          },
+          spacing: {
+            18: '4.5rem'
           }
         }
       }
@@ -89,6 +101,16 @@
       background-image: radial-gradient(#e2e8f0 1.2px, transparent 1.2px);
       background-size: 28px 28px;
     }
+
+    /* Checkmark icon for lists */
+    .check-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body class="bg-white text-slate-800 font-sans selection:bg-brand-500 selection:text-white min-h-screen flex flex-col relative overflow-x-hidden">
@@ -98,55 +120,78 @@
   <div class="pointer-events-none fixed inset-0 bg-grid-pattern opacity-[0.45] -z-20"></div>
 
   <!-- ================= TOP NAVIGATION BAR ================= -->
-  <header class="border-b border-slate-200/80 bg-white/90 backdrop-blur-xl sticky top-0 z-40 transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+  <header class="border-b border-slate-200/80 bg-white sticky top-0 z-40 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
       
       <!-- Brand Logo -->
-      <a href="/" class="flex items-center gap-3 group">
+      <a href="/" class="flex items-center gap-3 group shrink-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-emerald-500 to-scholar-600 p-0.5 shadow-md shadow-brand-500/15 flex items-center justify-center transition-transform group-hover:scale-105">
           <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
-            <span class="text-lg">🎓</span>
+            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
           </div>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-lg tracking-tight text-slate-900 group-hover:text-brand-700 transition">My PhD Corner</span>
-            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200 font-bold">Command Center</span>
-          </div>
-          <p class="text-[11px] text-slate-500 font-medium">Intelligent Engines for Smooth, Focused Doctoral Research</p>
-        </div>
+        <span class="font-extrabold text-lg tracking-tight text-slate-900 group-hover:text-brand-700 transition whitespace-nowrap">My PhD Corner</span>
       </a>
 
-      <!-- Center Navigation Links -->
+      <!-- Center Navigation Links (max 5, whitespace-nowrap) -->
       <nav class="hidden lg:flex items-center gap-4 text-xs font-semibold text-slate-600">
-        <a href="#phd-engines" class="hover:text-brand-600 transition flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          <span>7 PhD Engines</span>
+        <a href="/conferences" class="hover:text-brand-600 transition whitespace-nowrap flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-scholar-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9 3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+          </svg>
+          <span>Conferences</span>
         </a>
-        <a href="/agent" class="text-brand-700 font-bold hover:text-brand-800 transition flex items-center gap-1 bg-brand-50 px-2.5 py-1 rounded-lg border border-brand-200">
-          <span>🧠 Digital Twin</span>
+        <a href="/app" class="hover:text-brand-600 transition whitespace-nowrap">Audio Reader</a>
+        <a href="/agent" class="text-brand-700 font-bold hover:text-brand-800 transition whitespace-nowrap flex items-center gap-1 bg-brand-50 px-2.5 py-1 rounded-lg border border-brand-200">
+          <svg class="w-3.5 h-3.5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          <span>Digital Twin</span>
         </a>
-        <a href="/app" class="hover:text-brand-600 transition">📖 Audio Reader</a>
-        <a href="/conferences" class="hover:text-scholar-600 transition">🌐 Conference Scout</a>
-        <a href="/radar" class="hover:text-purple-600 transition">🔬 Novelty Radar</a>
-        <a href="/reviewer" class="hover:text-rose-600 transition">⚖️ Reviewer #2</a>
-        <a href="/grants" class="hover:text-emerald-600 transition">💰 Funding Radar</a>
-        <a href="/lab-connector" class="hover:text-indigo-600 transition">🚀 Lab Connector</a>
+        <a href="/radar" class="hover:text-purple-600 transition whitespace-nowrap">Novelty Radar</a>
+        <a href="/reviewer" class="hover:text-rose-600 transition whitespace-nowrap">Reviewer</a>
       </nav>
 
-      <!-- Right Action CTA -->
-      <div class="flex items-center gap-3">
+      <!-- Right Action CTA (max 2) -->
+      <div class="flex items-center gap-2 sm:gap-3">
         <a 
           href="/app" 
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-white text-xs sm:text-sm font-semibold shadow-md shadow-brand-500/20 hover:shadow-lg hover:shadow-brand-500/30 transition transform active:scale-95"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-white text-xs sm:text-sm font-semibold shadow-md shadow-brand-500/20 hover:shadow-lg hover:shadow-brand-500/30 transition transform active:scale-95 whitespace-nowrap"
         >
-          <span>Open Library & Audio</span>
+          <span>Open Library &amp; Audio</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
         </a>
+        <!-- Mobile menu toggle -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
 
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-200 bg-white">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col text-sm font-semibold text-slate-700">
+        <a href="/conferences" class="py-2.5 border-b border-slate-100 hover:text-brand-600 transition whitespace-nowrap">Conferences</a>
+        <a href="/app" class="py-2.5 border-b border-slate-100 hover:text-brand-600 transition whitespace-nowrap">Audio Reader</a>
+        <a href="/agent" class="py-2.5 border-b border-slate-100 text-brand-700 transition whitespace-nowrap">Digital Twin</a>
+        <a href="/radar" class="py-2.5 border-b border-slate-100 hover:text-purple-600 transition whitespace-nowrap">Novelty Radar</a>
+        <a href="/reviewer" class="py-2.5 border-b border-slate-100 hover:text-rose-600 transition whitespace-nowrap">Reviewer</a>
+        <a href="/app" class="mt-3 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition whitespace-nowrap">Open Library &amp; Audio</a>
+      </nav>
     </div>
   </header>
 
@@ -155,20 +200,16 @@
     
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 sm:pt-16 sm:pb-12 text-center flex flex-col items-center">
       
-      <!-- Pill Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200/90 text-xs font-semibold text-slate-700 shadow-sm mb-6 animate-fade-in">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span class="font-bold text-slate-800">PhD Research Command Center</span>
-        <span class="text-slate-300">•</span>
-        <span class="text-brand-700 font-mono">100% Free Forever</span>
-        <span class="text-slate-300">•</span>
-        <span class="text-scholar-700 font-mono">Gemini & Edge-TTS</span>
+      <!-- Eyebrow -->
+      <div class="inline-flex items-center gap-2 mb-6 text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-slate-500">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        <span>PhD Research Command Center</span>
       </div>
 
       <!-- Main Headline -->
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] max-w-4xl">
         Make Your PhD Journey <br class="hidden sm:inline" />
-        <span class="bg-gradient-to-r from-brand-600 via-emerald-600 to-scholar-600 bg-clip-text text-transparent">Easy, Simple & Smooth</span>.
+        <span class="text-brand-700">Easy, Simple &amp; Smooth</span>.
       </h1>
 
       <!-- Subtitle -->
@@ -176,12 +217,15 @@
         Your dedicated doctoral workstation. Ingest and listen to dense scientific literature with natural West African voices, or scout upcoming conferences, doctoral consortiums, call-for-papers, and student travel grants tailored to your thesis research.
       </p>
 
-      <!-- Quick Metrics Strip -->
-      <div class="mt-10 w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-4 rounded-2xl bg-white/80 backdrop-blur border border-slate-200 shadow-sm text-left">
+      <!-- Quick Metrics Strip (no emojis in UI controls) -->
+      <div class="mt-10 w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left">
         <div class="p-2 sm:p-3">
           <span class="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold block">Speaking Voice</span>
           <span class="text-sm sm:text-base font-bold text-slate-900 mt-1 flex items-center gap-1.5">
-            <span>🇬🇭 Abeo & Ezinne</span>
+            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
+            </svg>
+            <span>Abeo & Ezinne</span>
           </span>
           <span class="text-[11px] text-slate-400">West African Cadence</span>
         </div>
@@ -208,7 +252,7 @@
     <section id="phd-engines" class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       
       <div class="text-center mb-10">
-        <span class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <span class="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-slate-500">
           Complete PhD Workstation
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">
@@ -248,7 +292,7 @@
                         Engine 01
                       </span>
                       <span class="text-[11px] font-mono text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded">
-                        ● Open Workspace (/app)
+                        Open Workspace (/app)
                       </span>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-brand-700 transition mt-1">
@@ -275,7 +319,8 @@
                     <span class="truncate">Attention Is All You Need (Vaswani et al.)</span>
                   </div>
                   <span class="font-mono text-[11px] text-brand-700 font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">
-                    🇬🇭 Abeo Voice
+                    <svg class="w-3 h-3 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" /></svg>
+                    Abeo Voice
                   </span>
                 </div>
                 <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-xs">
@@ -294,22 +339,22 @@
                 </div>
               </div>
 
-              <!-- Highlights Checklist -->
+              <!-- Highlights Checklist (SVG checkmarks) -->
               <div class="grid grid-cols-2 gap-2.5 text-xs text-slate-700 mb-6">
                 <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                  <span class="text-emerald-500">✔</span>
+                  <svg class="check-icon text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
                   <span class="font-medium">100% Verbatim narration</span>
                 </div>
                 <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                  <span class="text-emerald-500">✔</span>
+                  <svg class="check-icon text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
                   <span class="font-medium">4-part thesis briefings</span>
                 </div>
                 <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                  <span class="text-emerald-500">✔</span>
+                  <svg class="check-icon text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
                   <span class="font-medium">Ghanaian Abeo & Ezinne</span>
                 </div>
                 <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                  <span class="text-emerald-500">✔</span>
+                  <svg class="check-icon text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
                   <span class="font-medium">Diagram & figure viewer</span>
                 </div>
               </div>
@@ -345,7 +390,7 @@
                 <div class="flex items-center gap-3">
                   <div class="w-12 h-12 rounded-2xl bg-scholar-50 border border-scholar-200 flex items-center justify-center text-scholar-600 shadow-sm group-hover:bg-scholar-600 group-hover:text-white transition duration-300">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9 3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                     </svg>
                   </div>
                   <div>
@@ -354,7 +399,7 @@
                         Engine 02
                       </span>
                       <span class="text-[11px] font-mono text-indigo-700 font-semibold bg-indigo-50 px-2 py-0.5 rounded">
-                        ● Open Page (/conferences)
+                        Open Page (/conferences)
                       </span>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-scholar-700 transition mt-1">
@@ -387,10 +432,13 @@
                     <div class="flex items-center gap-2">
                       <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
                       <strong class="text-slate-900">NeurIPS 2027</strong>
-                      <span class="text-[10px] font-mono text-slate-400">(San Diego & Virtual)</span>
+                      <span class="text-[10px] font-mono text-slate-400">(San Diego &amp; Virtual)</span>
                     </div>
                     <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      🟢 Open CFP • 🎓 PhD Track
+                      <svg class="check-icon inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                      Open CFP
+                      <svg class="check-icon inline-block ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                      PhD Track
                     </span>
                   </div>
 
@@ -401,7 +449,8 @@
                       <span class="text-[10px] font-mono text-slate-400">(Kigali, Rwanda)</span>
                     </div>
                     <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      ✈️ 100% Student Grants
+                      <svg class="check-icon inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                      100% Student Grants
                     </span>
                   </div>
 
@@ -409,10 +458,11 @@
                     <div class="flex items-center gap-2">
                       <span class="w-2 h-2 rounded-full bg-brand-500"></span>
                       <strong class="text-slate-900">IndabaX Ghana 2027</strong>
-                      <span class="text-[10px] font-mono text-slate-400">(Accra & Kumasi)</span>
+                      <span class="text-[10px] font-mono text-slate-400">(Accra &amp; Kumasi)</span>
                     </div>
                     <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200">
-                      🇬🇭 Local Postgraduate Track
+                      <svg class="w-3 h-3 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20l5-10l5 10m-5-10l-5 10m5-10v-2a3 3 0 00-5.356-1.857" /></svg>
+                      Local Postgraduate Track
                     </span>
                   </div>
                 </div>
@@ -421,19 +471,19 @@
               <!-- Highlights Checklist -->
               <div class="grid grid-cols-2 gap-2.5 text-xs text-slate-700 mb-6">
                 <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                  <span class="text-scholar-600">✔</span>
+                  <svg class="check-icon text-scholar-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
                   <span class="font-medium">Doctoral Consortiums</span>
                 </div>
                 <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                  <span class="text-scholar-600">✔</span>
+                  <svg class="check-icon text-scholar-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
                   <span class="font-medium">Student travel grants</span>
                 </div>
                 <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                  <span class="text-scholar-600">✔</span>
-                  <span class="font-medium">CORE A* & Flagship</span>
+                  <svg class="check-icon text-scholar-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                  <span class="font-medium">CORE A* &amp; Flagship</span>
                 </div>
                 <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                  <span class="text-scholar-600">✔</span>
+                  <svg class="check-icon text-scholar-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
                   <span class="font-medium">Deadline countdown clocks</span>
                 </div>
               </div>
@@ -442,7 +492,7 @@
             <!-- Big Action Button (Click leads directly to /conferences) -->
             <div class="mt-4 pt-4 border-t border-slate-100">
               <div class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 group-hover:bg-scholar-600 text-white font-semibold text-sm shadow-md transition-colors">
-                <span>Launch Conference & Event Scout</span>
+                <span>Launch Conference &amp; Event Scout</span>
                 <svg class="w-4 h-4 text-indigo-400 group-hover:text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -463,14 +513,17 @@
               <div class="flex items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-3">
                   <div class="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-600 shadow-sm group-hover:bg-purple-600 group-hover:text-white transition duration-300">
-                    <span class="text-xl">🔬</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </path>
+                  </svg>
                   </div>
                   <div>
                     <div class="flex items-center gap-2">
                       <span class="text-[11px] font-mono uppercase font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">Engine 03</span>
-                      <span class="text-[11px] font-mono text-fuchsia-700 font-semibold bg-fuchsia-50 px-2 py-0.5 rounded">● Idea Validator</span>
+                      <span class="text-[11px] font-mono text-fuchsia-700 font-semibold bg-fuchsia-50 px-2 py-0.5 rounded">Idea Validator</span>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-purple-700 transition mt-1">Research Gap & Novelty Radar</h3>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-purple-700 transition mt-1">Research Gap &amp; Novelty Radar</h3>
                   </div>
                 </div>
                 <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-purple-50 flex items-center justify-center text-slate-400 group-hover:text-purple-600 transition">
@@ -483,10 +536,10 @@
               </p>
 
               <div class="grid grid-cols-2 gap-2 text-xs text-slate-700 mb-6">
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-purple-600">✔</span><span>Novelty Score Index</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-purple-600">✔</span><span>Competitor limitations</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-purple-600">✔</span><span>Unsolved benchmark gaps</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-purple-600">✔</span><span>6-Month experiment plan</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Novelty Score Index</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Competitor limitations</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Unsolved benchmark gaps</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>6-Month experiment plan</span></div>
               </div>
             </div>
 
@@ -510,12 +563,15 @@
               <div class="flex items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-3">
                   <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 shadow-sm group-hover:bg-rose-600 group-hover:text-white transition duration-300">
-                    <span class="text-xl">⚖️</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </path>
+                  </svg>
                   </div>
                   <div>
                     <div class="flex items-center gap-2">
                       <span class="text-[11px] font-mono uppercase font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">Engine 04</span>
-                      <span class="text-[11px] font-mono text-amber-700 font-semibold bg-amber-50 px-2 py-0.5 rounded">● Stress Tester</span>
+                      <span class="text-[11px] font-mono text-amber-700 font-semibold bg-amber-50 px-2 py-0.5 rounded">Stress Tester</span>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-rose-700 transition mt-1">Reviewer #2 Simulator</h3>
                   </div>
@@ -530,10 +586,10 @@
               </p>
 
               <div class="grid grid-cols-2 gap-2 text-xs text-slate-700 mb-6">
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-rose-600">✔</span><span>1-10 Acceptance verdict</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-rose-600">✔</span><span>Critical weakness audit</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-rose-600">✔</span><span>Tough author Q&A</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-rose-600">✔</span><span>Diplomatic rebuttal builder</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>1-10 Acceptance verdict</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Critical weakness audit</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Tough author Q&amp;A</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Diplomatic rebuttal builder</span></div>
               </div>
             </div>
 
@@ -557,14 +613,16 @@
               <div class="flex items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-3">
                   <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shadow-sm group-hover:bg-emerald-600 group-hover:text-white transition duration-300">
-                    <span class="text-xl">💰</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+                    </svg>
                   </div>
                   <div>
                     <div class="flex items-center gap-2">
                       <span class="text-[11px] font-mono uppercase font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Engine 05</span>
-                      <span class="text-[11px] font-mono text-teal-700 font-semibold bg-teal-50 px-2 py-0.5 rounded">● $0 Travel</span>
+                      <span class="text-[11px] font-mono text-teal-700 font-semibold bg-teal-50 px-2 py-0.5 rounded">$0 Travel</span>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-emerald-700 transition mt-1">Fellowship & Funding Radar</h3>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-emerald-700 transition mt-1">Fellowship &amp; Funding Radar</h3>
                   </div>
                 </div>
                 <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-emerald-50 flex items-center justify-center text-slate-400 group-hover:text-emerald-600 transition">
@@ -577,16 +635,16 @@
               </p>
 
               <div class="grid grid-cols-2 gap-2 text-xs text-slate-700 mb-6">
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-emerald-600">✔</span><span>Google/Meta/NVIDIA Fellowships</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-emerald-600">✔</span><span>$1,500-$3,000 Flight grants</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-emerald-600">✔</span><span>African diaspora & diversity</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-emerald-600">✔</span><span>Direct application links</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Google/Meta/NVIDIA Fellowships</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>$1,500-$3,000 Flight grants</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>African diaspora &amp; diversity</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Direct application links</span></div>
               </div>
             </div>
 
             <div class="mt-4 pt-4 border-t border-slate-100">
               <div class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 group-hover:bg-emerald-600 text-white font-semibold text-sm shadow-md transition-colors">
-                <span>Explore Fellowships & Grants</span>
+                <span>Explore Fellowships &amp; Grants</span>
                 <svg class="w-4 h-4 text-emerald-400 group-hover:text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
               </div>
             </div>
@@ -604,14 +662,16 @@
               <div class="flex items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-3">
                   <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 shadow-sm group-hover:bg-indigo-600 group-hover:text-white transition duration-300">
-                    <span class="text-xl">🚀</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
                   </div>
                   <div>
                     <div class="flex items-center gap-2">
                       <span class="text-[11px] font-mono uppercase font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">Engine 06</span>
-                      <span class="text-[11px] font-mono text-sky-700 font-semibold bg-sky-50 px-2 py-0.5 rounded">● Career Accelerator</span>
+                      <span class="text-[11px] font-mono text-sky-700 font-semibold bg-sky-50 px-2 py-0.5 rounded">Career Accelerator</span>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-indigo-700 transition mt-1">Tech Summit & Lab Connector</h3>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-indigo-700 transition mt-1">Tech Summit &amp; Lab Connector</h3>
                   </div>
                 </div>
                 <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-indigo-50 flex items-center justify-center text-slate-400 group-hover:text-indigo-600 transition">
@@ -624,10 +684,10 @@
               </p>
 
               <div class="grid grid-cols-2 gap-2 text-xs text-slate-700 mb-6">
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-indigo-600">✔</span><span>DeepMind, FAIR, MSR Internships</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-indigo-600">✔</span><span>Google I/O & AWS re:Invent</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-indigo-600">✔</span><span>Compensation & GPU access</span></div>
-                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="text-indigo-600">✔</span><span>Application cycle alerts</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>DeepMind, FAIR, MSR Internships</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Google I/O &amp; AWS re:Invent</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Compensation &amp; GPU access</span></div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><svg class="check-icon text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span>Application cycle alerts</span></div>
               </div>
             </div>
 
@@ -651,18 +711,20 @@
               <div class="flex items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-3">
                   <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-600 via-cyan-500 to-emerald-500 p-0.5 shadow-md flex items-center justify-center group-hover:scale-105 transition duration-300">
-                    <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center text-2xl">
-                      🧠
+                    <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
+                      <svg class="w-7 h-7 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                      </svg>
                     </div>
                   </div>
                   <div>
                     <div class="flex items-center gap-2">
                       <span class="text-[11px] font-mono uppercase font-bold text-brand-700 bg-brand-100 px-2.5 py-0.5 rounded border border-brand-200">Engine 07</span>
-                      <span class="text-[11px] font-mono text-cyan-700 font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">● Autonomous Executive Twin</span>
+                      <span class="text-[11px] font-mono text-cyan-700 font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">Autonomous Executive Twin</span>
                       <span class="hidden sm:inline-block text-[10px] font-mono text-slate-500">febmac.vercel.app</span>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-black text-slate-900 group-hover:text-brand-700 transition mt-1">
-                      PhD Digital Twin & Executive Co-Pilot <span class="text-brand-600 font-light text-base">(Mark Febiri AI)</span>
+                      PhD Digital Twin &amp; Executive Co-Pilot <span class="text-brand-600 font-light text-base">(Mark Febiri AI)</span>
                     </h3>
                   </div>
                 </div>
@@ -676,16 +738,16 @@
               </p>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-slate-700 mb-6">
-                <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs"><span class="text-brand-600 font-bold">✔</span><span class="font-medium">Applies on your behalf</span></div>
-                <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs"><span class="text-brand-600 font-bold">✔</span><span class="font-medium">Synced with portfolio</span></div>
-                <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs"><span class="text-brand-600 font-bold">✔</span><span class="font-medium">Proactive advisory radar</span></div>
-                <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs"><span class="text-brand-600 font-bold">✔</span><span class="font-medium">Interactive Twin Chat</span></div>
+                <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs"><svg class="check-icon text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span class="font-medium">Applies on your behalf</span></div>
+                <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs"><svg class="check-icon text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span class="font-medium">Synced with portfolio</span></div>
+                <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs"><svg class="check-icon text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span class="font-medium">Proactive advisory radar</span></div>
+                <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs"><svg class="check-icon text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg><span class="font-medium">Interactive Twin Chat</span></div>
               </div>
             </div>
 
             <div class="mt-2 pt-4 border-t border-slate-200/60">
               <div class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 group-hover:bg-brand-600 text-white font-bold text-sm shadow-md shadow-brand-500/10 transition-colors">
-                <span>Enter Digital Twin & Co-Pilot Studio (/agent)</span>
+                <span>Enter Digital Twin &amp; Co-Pilot Studio (/agent)</span>
                 <svg class="w-4 h-4 text-cyan-400 group-hover:text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
               </div>
             </div>
@@ -713,7 +775,7 @@
             <div class="w-9 h-9 rounded-xl bg-scholar-50 text-scholar-600 font-bold font-mono flex items-center justify-center text-xs mb-3 border border-scholar-200">
               01
             </div>
-            <h4 class="text-sm font-bold text-slate-900 mb-1">Scout Venues & Deadlines</h4>
+            <h4 class="text-sm font-bold text-slate-900 mb-1">Scout Venues &amp; Deadlines</h4>
             <p class="text-xs text-slate-600 leading-relaxed">
               Find top-tier conferences (CORE A*, IEEE, ACM) and African symposia matching your thesis topic with submission countdowns.
             </p>
@@ -745,11 +807,11 @@
             </div>
             <h4 class="text-sm font-bold text-slate-900 mb-1">Listen With African Voices</h4>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Absorb papers verbatim or in 4-part senior briefings with Ghanaian Abeo & Ezinne neural voices during walks, drives, or lab sessions.
+              Absorb papers verbatim or in 4-part senior briefings with Ghanaian Abeo &amp; Ezinne neural voices during walks, drives, or lab sessions.
             </p>
           </div>
           <div class="mt-3 pt-2.5 border-t border-slate-100 text-[10px] font-mono text-slate-400">
-            Phonetic math & formulas
+            Phonetic math &amp; formulas
           </div>
         </div>
 
@@ -764,7 +826,7 @@
             </p>
           </div>
           <div class="mt-3 pt-2.5 border-t border-slate-100 text-[10px] font-mono text-slate-400">
-            Travel funding & networking
+            Travel funding &amp; networking
           </div>
         </div>
 
@@ -778,17 +840,31 @@
       <div class="p-6 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <div class="flex items-center gap-2 mb-2">
-            <span class="text-xl">🇬🇭</span>
+            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
+            </svg>
             <h3 class="text-lg font-bold text-slate-900">Native African Spoken Accents Built-In</h3>
           </div>
           <p class="text-sm text-slate-600 max-w-xl">
             Calibrated for scientific terminology and natural cadence so you can retain dense literature effortlessly:
           </p>
           <div class="mt-3 flex flex-wrap gap-2 text-xs font-medium">
-            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs font-mono">🇬🇭 Abeo (West Africa / Ghana - Male)</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs font-mono">🇬🇭 Ezinne (West Africa / Ghana - Female)</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs font-mono">🇰🇪 Chilemba (East Africa)</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs font-mono">🇿🇦 Luke (South Africa)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs font-mono">
+              <svg class="w-3 h-3 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" /></svg>
+              Abeo (West Africa / Ghana - Male)
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs font-mono">
+              <svg class="w-3 h-3 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" /></svg>
+              Ezinne (West Africa / Ghana - Female)
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs font-mono">
+              <svg class="w-3 h-3 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" /></svg>
+              Chilemba (East Africa)
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs font-mono">
+              <svg class="w-3 h-3 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" /></svg>
+              Luke (South Africa)
+            </span>
           </div>
         </div>
         <a 
@@ -818,6 +894,28 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (!btn || !menu) return;
+      function setOpen(open) {
+        menu.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      }
+      btn.addEventListener('click', function () {
+        setOpen(menu.classList.contains('hidden'));
+      });
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    })();
+  </script>
 
 </body>
 </html>
