@@ -450,7 +450,10 @@ CONVERSATION HISTORY:
 Student Researcher: {user_question}
 Prof. Feb:"""
 
-        models_to_try = [self.model, "gemini-2.5-flash", "gemini-3.5-flash-lite"]
+        models_to_try = []
+        for m in [self.model, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-3.5-flash-lite"]:
+            if m and m not in models_to_try:
+                models_to_try.append(m)
         if self.client and self.api_key:
             for m in models_to_try:
                 try:

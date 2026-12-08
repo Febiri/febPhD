@@ -916,7 +916,10 @@ def chat_with_paper_endpoint(paper_id: int, payload: PaperChatRequest, db: Sessi
     if not paper:
         raise HTTPException(status_code=404, detail="Paper not found")
 
-    summarizer = GeminiSummarizer(api_key=GEMINI_API_KEY, model=GEMINI_MODEL)
+    summarizer = GeminiSummarizer(
+        api_key=os.getenv("GEMINI_API_KEY", GEMINI_API_KEY),
+        model=os.getenv("GEMINI_MODEL", GEMINI_MODEL)
+    )
     breakdown = {
         "problem": paper.summary_problem or "",
         "methodology": paper.summary_methodology or "",
