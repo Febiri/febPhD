@@ -919,6 +919,16 @@ def chat_with_paper_endpoint(paper_id: int, payload: PaperChatRequest, db: Sessi
         history=payload.history or [],
         figures=figures
     )
+    
+    # Ensure non-empty response
+    if not reply or not reply.strip():
+        reply = (
+            f"Prof. Feb here. I'm ready to analyze *{paper.title}* with you. "
+            "Could you rephrase your question or specify which aspect you'd like me to deconstruct — "
+            "the mathematical formulation, the experimental methodology, the benchmark results, "
+            "or the theoretical limitations?"
+        )
+    
     return {"reply": reply, "paper_title": paper.title, "figures_available": len(figures)}
 
 
