@@ -204,6 +204,14 @@ class TwinApplyLabRequest(BaseModel):
 class TwinChatRequest(BaseModel):
     message: str
     history: Optional[List[Dict[str, str]]] = []
+    use_tools: bool = False  # Enable tool use for complex tasks
+
+
+class TwinAdvancedChatRequest(BaseModel):
+    message: str
+    history: Optional[List[Dict[str, str]]] = []
+    tools: Optional[List[str]] = []  # ["web_search", "code_gen", "math_derive", "doc_draft", "strategic_plan", "code_review"]
+    output_format: Optional[str] = "markdown"  # "markdown", "json", "code"
 
 
 class GitHubConnectRequest(BaseModel):
@@ -1916,6 +1924,49 @@ def chat_with_twin(payload: TwinChatRequest):
     service = TwinAgentService(api_key=GEMINI_API_KEY, model=GEMINI_MODEL)
     response_text = service.chat_with_twin(user_message=payload.message, chat_history=payload.history or [])
     return {"reply": response_text}
+
+
+@app.post("/api/twin/chat/advanced")
+def chat_with_twin_advanced(payload: TwinAdvancedChatRequest):
+    """Advanced chat with tool use, structured output, and chain-of-thought reasoning."""
+    if not TwinAgentService:
+        raise HTTPException(status_code=503, detail="TwinAgentService unavailable")
+    service = TwinAgentService(api_key=GEMINI_API_KEY, model=GEMINI_MODEL)
+    
+    # Build enhanced prompt with tool instructions
+    tools_instruction = ""
+    if payload.tools:
+        tool_descriptions = {
+            "web_search": "Search for latest funding calls, lab openings, paper benchmarks, conference deadlines",
+            "code_gen": "Generate production-ready Python/TypeScript/Next.js code for research pipelines",
+            "math_derive": "Derive formulas, loss functions, architectural equations with LaTeX",
+            "doc_draft": "Draft grant applications, cover letters, rebuttals, research statements",
+            "strategic_plan": "Create prioritized roadmaps with timelines and impact scores",
+            "code_review": "Analyze codebases for bugs, optimizations, best practices"
+        }
+        tools_instruction = "\n\nAVAILABLE TOOLS (use when relevant):\n" + "\n".join(
+            f"- {tool}: {tool_descriptions.get(tool, '')}" for tool in payload.tools
+        )
+    
+    # Use the existing chat_with_twin but with enhanced context
+    enhanced_message = f"""[Advanced Mode: {payload.output_format} output{tools_instruction}]
+    
+{payload.message}"""
+    
+    response_text = service.chat_with_twin(user_message=enhanced_message, chat_history=payload.history or [])
+    
+    # If JSON output requested, try to extract/structure
+    if payload.output_format == "json":
+        try:
+            # Try to parse as JSON if it looks like JSON
+            if response_text.strip().startswith("{"):
+                import json as json_lib
+                parsed = json_lib.loads(response_text)
+                return {"reply": response_text, "structured": parsed, "format": "json"}
+        except Exception:
+            pass
+    
+    return {"reply": response_text, "format": payload.output_format}
 
 
 @app.get("/api/twin/github/status")

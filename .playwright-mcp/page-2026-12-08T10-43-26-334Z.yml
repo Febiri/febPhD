@@ -1,0 +1,80 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "PhD Digital Twin" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=e10]:
+        - link "Reader" [ref=e11] [cursor=pointer]:
+          - /url: /app
+        - link "Conferences" [ref=e12] [cursor=pointer]:
+          - /url: /conferences
+        - link "Radar" [ref=e13] [cursor=pointer]:
+          - /url: /radar
+        - link "Reviewer" [ref=e14] [cursor=pointer]:
+          - /url: /reviewer
+        - link "Grants" [ref=e15] [cursor=pointer]:
+          - /url: /grants
+        - link "Labs" [ref=e16] [cursor=pointer]:
+          - /url: /lab-connector
+  - main [ref=e17]:
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]: AUTONOMOUS EXECUTIVE TWIN
+          - generic [ref=e24]: Linked to febmac.vercel.app & github.com/Febiri
+        - heading "Mark Febiri Digital Twin Studio" [level=1] [ref=e25]
+        - paragraph [ref=e26]:
+          - text: Your personal AI executive alter ego operating in
+          - strong [ref=e27]: higher perfection
+          - text: ". Autonomous human-in-the-loop pipeline: pre-fills online applications, presents them for your review, and dispatches tracking issues directly to your GitHub ("
+          - code [ref=e28]: github.com/Febiri/febPhD
+          - text: ) upon your
+          - strong [ref=e29]: "\"Proceed\""
+          - text: command.
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - generic [ref=e32]: "Knowledge Brain:"
+          - generic [ref=e33]: 100% Synced
+        - generic [ref=e34]:
+          - generic [ref=e35]: febmac.vercel.app
+          - generic [ref=e36]: CTO Profile
+        - generic [ref=e37]:
+          - generic [ref=e38]: "GitHub Pipeline:"
+          - generic [ref=e39]: Checking...
+        - generic [ref=e41]:
+          - button "Re-Sync" [ref=e42] [cursor=pointer]
+          - button "GitHub PAT" [ref=e44] [cursor=pointer]
+    - generic [ref=e46]:
+      - button "Apply On My Behalf" [ref=e47] [cursor=pointer]
+      - button "Dispatch Audit Log" [ref=e49] [cursor=pointer]
+      - button "Strategic Advisory" [ref=e51] [cursor=pointer]
+      - button "Knowledge Brain & Repos" [ref=e53] [cursor=pointer]
+      - button "Talk to Your Twin" [ref=e55] [cursor=pointer]
+    - generic [ref=e58]:
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - heading "Autonomous Application & Pre-Fill Engine" [level=3] [ref=e61]
+          - paragraph [ref=e62]:
+            - text: Your Twin compiles the entire application package, enters your information, and prepares it for your
+            - strong [ref=e63]: "\"Check & Proceed\""
+            - text: review.
+        - generic [ref=e64]:
+          - button "Grants & Fellowships" [ref=e65] [cursor=pointer]
+          - button "Industry Labs & Summits" [ref=e66] [cursor=pointer]
+      - generic [ref=e67]:
+        - generic [ref=e68]:
+          - generic [ref=e69]: Target Opportunity Title or Scheme
+          - textbox "e.g. Google PhD Fellowship, SIGCOMM Travel Grant, DeepMind Internship..." [ref=e70]
+        - generic [ref=e71]:
+          - generic [ref=e72]: Quick Select Preset Opportunity
+          - combobox [ref=e73]:
+            - option "-- Choose from Presets --" [selected]
+            - option "Google PhD Fellowship Program (Google Research)"
+            - option "Microsoft Research PhD Fellowship (Microsoft Research)"
+            - option "Meta Research PhD Fellowship (Meta AI (FAIR))"
+            - option "NeurIPS Scholar & Student Travel Support (NeurIPS Foundation)"
+            - option "ACM SIGCOMM Student Travel Grants (ACM SIGCOMM)"
+            - option "Black in AI Travel & Registration Grants (Black in AI)"
+      - generic [ref=e74]:
+        - generic [ref=e75]: "Pre-fills: Mark Febiri • DevSpace Systems CTO • Neuro-Symbolic RAG • ClawBio"
+        - button "Autonomous Pre-Fill & Review (\"Check & Proceed\")" [ref=e79] [cursor=pointer]

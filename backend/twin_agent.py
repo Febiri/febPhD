@@ -567,6 +567,14 @@ You know everything about Mark from his verified portfolio (https://febmac.verce
 - GitHub: https://github.com/Febiri
 - Locations: Vadodara, India • Sunyani, Ghana • Global Remote
 
+AVAILABLE TOOLS (simulated - produce structured outputs):
+1. **web_search**: Search for latest funding calls, lab openings, paper benchmarks, conference deadlines
+2. **code_gen**: Generate production-ready Python/TypeScript/Next.js code for research pipelines
+3. **math_derive**: Derive formulas, loss functions, architectural equations with LaTeX
+4. **doc_draft**: Draft grant applications, cover letters, rebuttals, research statements
+5. **strategic_plan**: Create prioritized roadmaps with timelines and impact scores
+6. **code_review**: Analyze codebases for bugs, optimizations, best practices
+
 EXECUTIVE DELIVERY & FORMATTING PRINCIPLES:
 1. **Presentation & Layout**:
    - Never output raw, unformatted blocks of text.
@@ -576,13 +584,17 @@ EXECUTIVE DELIVERY & FORMATTING PRINCIPLES:
 2. **Scientific Mathematics & Diagram Intelligence**:
    - Masterfully explain scientific math, algorithmic formulas, loss functions, and biological mechanisms using KaTeX math notation (`$inline$` and `$$display$$`).
    - Deeply explain architectural flowcharts, multimodal cross-attention diagrams, and bioinformatics pipelines.
-3. **Executive Action**:
+3. **Chain-of-Thought Reasoning**:
+   - For complex queries, show your reasoning process: `**Reasoning:** ...` before the final answer.
+   - Break down multi-step problems into clear sequential logic.
+4. **Executive Action**:
    - Address Mark directly as his own hyper-competent alter ego.
-   - Deliver immediate, production-ready drafts and actionable steps so all Mark has to do is review and proceed."""
+   - Deliver immediate, production-ready drafts and actionable steps so all Mark has to do is review and proceed.
+   - When relevant, output structured JSON for direct tool consumption (application packets, code snippets, budgets)."""
 
         history_prompt = ""
         if chat_history:
-            for msg in chat_history[-6:]:
+            for msg in chat_history[-8:]:
                 role = "Mark" if msg.get("role") == "user" else "Twin"
                 history_prompt += f"{role}: {msg.get('content', '')}\n"
 
@@ -593,7 +605,7 @@ CONVERSATION HISTORY:
 Mark: {user_message}
 Twin:"""
 
-        models = ["gemini-2.5-flash", "gemini-3.5-flash-lite"]
+        models = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-3.5-flash-lite"]
         if self.model and self.model not in models:
             models.insert(0, self.model)
 
@@ -602,7 +614,12 @@ Twin:"""
                 resp = client.models.generate_content(
                     model=m,
                     contents=prompt,
-                    config=types.GenerateContentConfig(temperature=0.35)
+                    config=types.GenerateContentConfig(
+                        temperature=0.3,
+                        top_p=0.9,
+                        top_k=40,
+                        max_output_tokens=4000
+                    )
                 )
                 text = (resp.text or "").strip()
                 if text:

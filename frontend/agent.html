@@ -1418,11 +1418,11 @@
       }
     }
 
-    async function sendChatMessage() {
+    async function sendChatMessage(overrideText = null) {
       const input = document.getElementById('chat-input');
-      const text = input.value.trim();
+      const text = overrideText || input.value.trim();
       if (!text) return;
-      input.value = '';
+      if (!overrideText) input.value = '';
 
       appendMessage('user', text);
       const btn = document.getElementById('chat-send-btn');
@@ -1537,8 +1537,8 @@
                 <button onclick="clearChat()" class="text-[10px] text-purple-600 hover:text-rose-600 transition font-medium px-2 py-0.5 rounded bg-white border border-purple-200">Clear Chat</button>
               </div>
             `;
-            chatHistory.forEach(msg => {
-              renderTwinChatBubble(msg.role, msg.content, container, false);
+            chatHistory.forEach((msg, idx) => {
+              renderTwinChatBubble(msg.role, msg.content, container, false, idx);
             });
             container.scrollTop = container.scrollHeight;
             return;
@@ -1562,7 +1562,7 @@
       `;
     }
 
-    function renderTwinChatBubble(role, content, container, scroll = true) {
+    function renderTwinChatBubble(role, content, container, scroll = true, messageIndex = null) {
       const isUser = role === 'user';
       const div = document.createElement('div');
       div.className = `flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`;
@@ -1570,7 +1570,17 @@
       if (isUser) {
         div.innerHTML = `
           <span class="w-6 h-6 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-[10px] shrink-0 font-mono">YOU</span>
-          <div class="p-3.5 rounded-2xl bg-brand-600 text-white max-w-xl leading-relaxed whitespace-pre-wrap text-xs shadow-sm">${escapeHtml(content)}</div>
+          <div class="group relative p-3.5 rounded-2xl bg-brand-600 text-white max-w-xl leading-relaxed whitespace-pre-wrap text-xs shadow-sm">
+            ${escapeHtml(content)}
+            <div class="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+              <button onclick="copyMessage(${messageIndex})" class="p-1 rounded text-white/80 hover:text-white hover:bg-white/10 transition" title="Copy message" aria-label="Copy">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 002 2v8a2 2 0 002 2z" /></svg>
+              </button>
+              <button onclick="editMessage(${messageIndex})" class="p-1 rounded text-white/80 hover:text-white hover:bg-white/10 transition" title="Edit & resend" aria-label="Edit">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+              </button>
+            </div>
+          </div>
         `;
       } else {
         const formattedHtml = window.marked ? marked.parse(content) : `<p>${escapeHtml(content)}</p>`;
@@ -1596,7 +1606,58 @@
       } catch (e) {}
       const container = document.getElementById('chat-messages');
       if (!container) return;
-      renderTwinChatBubble(role, content, container, true);
+      renderTwinChatBubble(role, content, container, true, chatHistory.length - 1);
+    }
+
+    function copyMessage(index) {
+      const msg = chatHistory[index];
+      if (!msg) return;
+      navigator.clipboard.writeText(msg.content).then(() => {
+        showToast('Message copied to clipboard', 'success');
+      }).catch(() => {
+        showToast('Failed to copy', 'error');
+      });
+    }
+
+    function editMessage(index) {
+      const msg = chatHistory[index];
+      if (!msg || msg.role !== 'user') return;
+      document.getElementById('chat-input').value = msg.content;
+      document.getElementById('chat-input').focus();
+      // Remove this and all subsequent messages from history
+      chatHistory.splice(index);
+      try {
+        localStorage.setItem('zam_twin_chat_history', JSON.stringify(chatHistory));
+      } catch (e) {}
+      // Re-render chat from history
+      loadTwinChatHistory();
+    }
+
+    function resendMessage(index) {
+      const msg = chatHistory[index];
+      if (!msg || msg.role !== 'user') return;
+      // Remove this and all subsequent messages
+      chatHistory.splice(index);
+      try {
+        localStorage.setItem('zam_twin_chat_history', JSON.stringify(chatHistory));
+      } catch (e) {}
+      loadTwinChatHistory();
+      // Send the message again
+      setTimeout(() => sendChatMessage(msg.content), 100);
+    }
+
+    function showToast(message, type = 'info') {
+      const existing = document.querySelector('.twin-toast');
+      if (existing) existing.remove();
+      const toast = document.createElement('div');
+      toast.className = `twin-toast fixed bottom-4 right-4 px-4 py-2 rounded-xl text-xs font-medium shadow-lg z-50 animate-in slide-in-from-bottom-2 ${
+        type === 'success' ? 'bg-emerald-600 text-white' :
+        type === 'error' ? 'bg-rose-600 text-white' :
+        'bg-brand-600 text-white'
+      }`;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2500);
     }
 
     function clearChat() {

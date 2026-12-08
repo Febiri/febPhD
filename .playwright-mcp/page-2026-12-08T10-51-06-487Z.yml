@@ -1,0 +1,80 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "PhD Digital Twin" [ref=f1e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f1e10]:
+        - link "Reader" [ref=f1e11] [cursor=pointer]:
+          - /url: /app
+        - link "Conferences" [ref=f1e12] [cursor=pointer]:
+          - /url: /conferences
+        - link "Radar" [ref=f1e13] [cursor=pointer]:
+          - /url: /radar
+        - link "Reviewer" [ref=f1e14] [cursor=pointer]:
+          - /url: /reviewer
+        - link "Grants" [ref=f1e15] [cursor=pointer]:
+          - /url: /grants
+        - link "Labs" [ref=f1e16] [cursor=pointer]:
+          - /url: /lab-connector
+  - main [ref=f1e17]:
+    - generic [ref=f1e18]:
+      - generic [ref=f1e19]:
+        - generic [ref=f1e20]:
+          - generic [ref=f1e21]: AUTONOMOUS EXECUTIVE TWIN
+          - generic [ref=f1e24]: Linked to febmac.vercel.app & github.com/Febiri
+        - heading "Mark Febiri Digital Twin Studio" [level=1] [ref=f1e25]
+        - paragraph [ref=f1e26]:
+          - text: Your personal AI executive alter ego operating in
+          - strong [ref=f1e27]: higher perfection
+          - text: ". Autonomous human-in-the-loop pipeline: pre-fills online applications, presents them for your review, and dispatches tracking issues directly to your GitHub ("
+          - code [ref=f1e28]: github.com/Febiri/febPhD
+          - text: ) upon your
+          - strong [ref=f1e29]: "\"Proceed\""
+          - text: command.
+      - generic [ref=f1e30]:
+        - generic [ref=f1e31]:
+          - generic [ref=f1e32]: "Knowledge Brain:"
+          - generic [ref=f1e33]: 100% Synced
+        - generic [ref=f1e34]:
+          - generic [ref=f1e35]: febmac.vercel.app
+          - generic [ref=f1e36]: CTO Profile
+        - generic [ref=f1e37]:
+          - generic [ref=f1e38]: "GitHub Pipeline:"
+          - generic [ref=f1e39]: Checking...
+        - generic [ref=f1e41]:
+          - button "Re-Sync" [ref=f1e42] [cursor=pointer]
+          - button "GitHub PAT" [ref=f1e44] [cursor=pointer]
+    - generic [ref=f1e46]:
+      - button "Apply On My Behalf" [ref=f1e47] [cursor=pointer]
+      - button "Dispatch Audit Log" [ref=f1e49] [cursor=pointer]
+      - button "Strategic Advisory" [ref=f1e51] [cursor=pointer]
+      - button "Knowledge Brain & Repos" [ref=f1e53] [cursor=pointer]
+      - button "Talk to Your Twin" [ref=f1e55] [cursor=pointer]
+    - generic [ref=f1e58]:
+      - generic [ref=f1e59]:
+        - generic [ref=f1e60]:
+          - heading "Autonomous Application & Pre-Fill Engine" [level=3] [ref=f1e61]
+          - paragraph [ref=f1e62]:
+            - text: Your Twin compiles the entire application package, enters your information, and prepares it for your
+            - strong [ref=f1e63]: "\"Check & Proceed\""
+            - text: review.
+        - generic [ref=f1e64]:
+          - button "Grants & Fellowships" [ref=f1e65] [cursor=pointer]
+          - button "Industry Labs & Summits" [ref=f1e66] [cursor=pointer]
+      - generic [ref=f1e67]:
+        - generic [ref=f1e68]:
+          - generic [ref=f1e69]: Target Opportunity Title or Scheme
+          - textbox "e.g. Google PhD Fellowship, SIGCOMM Travel Grant, DeepMind Internship..." [ref=f1e70]
+        - generic [ref=f1e71]:
+          - generic [ref=f1e72]: Quick Select Preset Opportunity
+          - combobox [ref=f1e73]:
+            - option "-- Choose from Presets --" [selected]
+            - option "Google PhD Fellowship Program (Google Research)"
+            - option "Microsoft Research PhD Fellowship (Microsoft Research)"
+            - option "Meta Research PhD Fellowship (Meta AI (FAIR))"
+            - option "NeurIPS Scholar & Student Travel Support (NeurIPS Foundation)"
+            - option "ACM SIGCOMM Student Travel Grants (ACM SIGCOMM)"
+            - option "Black in AI Travel & Registration Grants (Black in AI)"
+      - generic [ref=f1e74]:
+        - generic [ref=f1e75]: "Pre-fills: Mark Febiri • DevSpace Systems CTO • Neuro-Symbolic RAG • ClawBio"
+        - button "Autonomous Pre-Fill & Review (\"Check & Proceed\")" [ref=f1e79] [cursor=pointer]
