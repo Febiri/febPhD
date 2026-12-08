@@ -4042,18 +4042,29 @@
         container.scrollTop = container.scrollHeight;
       }
 
+      // Add timeout controller (120 seconds for complex responses)
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 120000);
+
       try {
         const res = await fetch(`/api/papers/${activeModalPaper.id}/chat`, {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({ message: text, history: paperChatHistory })
+          body: JSON.stringify({ message: text, history: paperChatHistory }),
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
         const data = await res.json();
         document.getElementById('paper-chat-loading')?.remove();
         appendPaperChatMessage('assistant', data.reply || 'No response generated.');
       } catch (err) {
+        clearTimeout(timeoutId);
         document.getElementById('paper-chat-loading')?.remove();
-        appendPaperChatMessage('assistant', 'Error communicating with Prof. Feb: ' + err.message);
+        if (err.name === 'AbortError') {
+          appendPaperChatMessage('assistant', 'Response timed out. Prof. Feb is still thinking — please try a shorter question or wait a moment and resend.');
+        } else {
+          appendPaperChatMessage('assistant', 'Error communicating with Prof. Feb: ' + err.message);
+        }
       } finally {
         document.getElementById('paper-chat-loading')?.remove();
         if (btn) {
