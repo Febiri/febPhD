@@ -4056,7 +4056,11 @@
         clearTimeout(timeoutId);
         const data = await res.json();
         document.getElementById('paper-chat-loading')?.remove();
-        appendPaperChatMessage('assistant', data.reply || 'No response generated.');
+        if (!res.ok) {
+          appendPaperChatMessage('assistant', data.detail || data.message || `Server error (HTTP ${res.status}).`);
+        } else {
+          appendPaperChatMessage('assistant', data.reply || data.detail || 'No response generated.');
+        }
       } catch (err) {
         clearTimeout(timeoutId);
         document.getElementById('paper-chat-loading')?.remove();
