@@ -16,10 +16,12 @@ if str(_CURRENT_DIR) not in sys.path:
     sys.path.insert(0, str(_CURRENT_DIR))
 
 from typing import List, Optional, Dict, Any
-from fastapi import FastAPI, Depends, HTTPException, Query, UploadFile, File, Form, BackgroundTasks
+from fastapi import FastAPI, Depends, HTTPException, Query, UploadFile, File, Form, BackgroundTasks, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse, HTMLResponse, Response
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from sqlalchemy import or_, desc, func
@@ -104,6 +106,26 @@ app = FastAPI(
     description="Transforms Zotero reference library research papers into conversational audio briefings.",
     version="1.0.0"
 )
+
+# Exception handlers for proper JSON error responses
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    if exc.status_code == 413:
+        return JSONResponse(
+            status_code=413,
+            content={"success": False, "detail": "File too large. Maximum upload size is 100MB."}
+        )
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"success": False, "detail": exc.detail}
+    )
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    return JSONResponse(
+        status_code=422,
+        content={"success": False, "detail": "Invalid request data", "errors": exc.errors()}
+    )
 
 # Enable CORS for frontend integrations
 app.add_middleware(
@@ -1205,14 +1227,19 @@ async def upload_pdf(
     if not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are supported.")
 
+    # Check file size (max 100MB)
+    MAX_FILE_SIZE = 100 * 1024 * 1024  # 100MB
+    file_content = await file.read()
+    if len(file_content) > MAX_FILE_SIZE:
+        raise HTTPException(status_code=413, detail=f"File too large. Maximum upload size is 100MB. Your file: {len(file_content) / (1024*1024):.1f}MB")
+
     import uuid
     file_id = f"upload_{uuid.uuid4().hex[:8]}"
     saved_filename = f"{file_id}_{file.filename}"
     target_path = PDFS_DIR / saved_filename
 
     with open(target_path, "wb") as buffer:
-        while chunk := await file.read(1024 * 1024):
-            buffer.write(chunk)
+        buffer.write(file_content)
 
     # Inspect PDF metadata or first page to infer title if not provided
     doc_title = title
